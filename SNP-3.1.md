@@ -39,10 +39,11 @@ The client and server may be on the same physical machine, or they may be on dif
 
 ## Other Metrics
 
-|Metric|Description|
-|---------------------------|-----------|
-|Port|SNP 3.1 does not define a standard port.  The end user (or system administrator) is free create listeners on any port.|
-|Text encoding|Content values should be encoded as UTF-8.|
+### Default Port
+SNP 3.1 does not define a standard port.  The end user (or system administrator) is free create SNP 3.1 servers on any valid TCP port.
+
+### Text Encoding
+Content values should be encoded as UTF-8.
 
 # Message Structure
 A SNP 3.1 request comprises of a _header_, zero or more lines of _content_, and a _terminator_.  Like SNP 3.0, a SNP 3.1 message spans multiple lines and can be a variable number of lines.  The terminator is always `END`.  Each line, including the terminator, must end with a **`CRLF`**.
@@ -91,7 +92,10 @@ The response header is as follows:
 |`authentication`|The algorithm, key hash and salt used if authentication is required.|
 |`encryption`|The encryption algorithm and initialisation value used to secure the message content if it's encrypted.|
 
+# Forwarding
 
+
+# Subscriptions
 
 ## Handling Subscribers
 
