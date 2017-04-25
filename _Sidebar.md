@@ -2,6 +2,7 @@
 
 SNP 3.1
 * [Overview](SNP-3.1)
+* [Message Reference](SNP-3.1-Message-Reference)
 
 SNP/HTTP
 * [Developer Guide](SNP-HTTP-Developer-Guide)  
