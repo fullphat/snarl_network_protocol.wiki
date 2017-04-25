@@ -3,12 +3,13 @@
 1. [Message Structure](#message-structure)  
    i. [Requests](#request-structure)  
    ii. [Responses](#response-structure)
+1. [Forwarding](#forwarding)
+1. [Subscriptions](#subscriptions)
 1. [Security](#security)  
    i. [Authentication](#authentication)  
    ii. [Encryption](#encryption)
 
 # Introduction
-
 SNP 3.1 adds a number of improvements to SNP 3.0 while maintaining several of the features the earlier version of the protocol introduced.  Among the changes introduced in SNP 3.1 are:
 
 * **Standardised processing:** every SNP 3.1 request _must_ be accompanied by a resulting SNP 3.1 response.  Furthermore, spurious responses (e.g. forwarded notifications and callbacks) should be sent to a different port that has been created specifically to receive these out-of-cycle messages;
