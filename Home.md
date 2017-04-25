@@ -1,6 +1,6 @@
 # Introduction
 
-The Snarl Network Protocol (SNP) provides simple access to both local and remote instances of Snarl via TCP.  As it is a network protocol, neither the sending or receiving computers need to be running Snarl, or even Windows for that matter; so long as a connection can be made, applications will be able to send notifications.
+The Snarl Network Protocol (pronounced as "snap", abbreviated to "SNP") provides simple access to both local and remote instances of Snarl via a simple to use and easy to understand network protocol.  As it is a network protocol, the client and server can both be platform-agnostic.
 
 ## Communication Overview
 
