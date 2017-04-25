@@ -1,23 +1,15 @@
 # Introduction
-
-The Snarl Network Protocol (pronounced as "snap", abbreviated to "SNP") provides simple access to both local and remote instances of Snarl via a simple to use and easy to understand network protocol.  As it is a network protocol, the client and server can both be platform-agnostic.
+The Snarl Network Protocol (pronounced as "snap", abbreviated to "SNP") is a platform-agnostic network protocol used to transmit notifications between computers on the same network, or even across the Internet.  It's highly extensible and is both easy to read and easy to implement.  (There are libraries available for .net and Python.)
 
 ## Communication Overview
+Communication takes place between a client and server over TCP.  Typically it is down to the client to manage the connection and terminate it when no further communication is required, however in some cases the server may terminate the connection.  The communication process is as follows:
 
-Prior to Snarl R4.0, communication took place using TCP on specific ports, depending on the variation of the protocol used.  Starting with Snarl R4.0, communication can take place over any valid TCP port using any variation of SNP.  It should be noted however, that applications – especially older ones – may still expect communication to occur across a specific port.
-
-Typically it is down to the client to manage the connection and terminate it when no further communication is required, however in some cases the server may terminate the connection.
-
-The communication process is as follows:
-
-* Client creates a socket
-* Client connects to a server running on a remote computer
-* Client sends a request to the server
-* Client receives a reply from the server
-* Steps 3 and 4 repeat until either the client or server ends the connection
-* Callback events and notifications forwarded as the result of a subscription will also be received by the client on the port specified, or at the URL specified
-
-The client may choose to create a new socket for each request, or re-use an existing socket (preferred, as it saves on resources).  If the client is expecting to handle callbacks then it must ensure the socket remains open at least until the callback is received, or is no longer required.  If a client has subscribed for notifications from a remote computer, it must leave the socket open in order to receive notifications sent by the remote computer.
+1. Client creates a socket
+1. Client connects to a server running on a remote computer
+1. Client sends a request to the server
+1. Client receives a reply from the server
+1. Steps 3 and 4 repeat until either the client or server ends the connection
+1. Out-of-cycle responses, such as callback events and notifications forwarded as the result of a subscription will be received by the client, but on a different port specified when the subscription was created, or the notification was sent.
 
 ## Protocol Versions
 
