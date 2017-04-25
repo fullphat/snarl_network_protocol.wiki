@@ -15,7 +15,7 @@ Communication takes place between a client and server over TCP.  Typically it is
 
 |Version|Details|
 |-------|-------|
-|[SNP 1](SNP-1)|The original version of the protocol. It is no longer in development and should be considered deprecated.  Any applications using SNP 1.x should be migrated to [SNP 2](SNP-2).|
+|[SNP 1](SNP-1)|**_Deprecated._** The original version of the protocol.  Any applications still using SNP 1.x should be migrated to [SNP 2](SNP-2) if at all possible.|
 |[SNP 2](SNP-2)|SNP 2 enhances SNP 1 by using a more traditional URL format for each request.  SNP 2 also allows for full access (with some limitations) to the raw Snarl API, making it largely future-proof.|
 |SNP 3.0|This variant is considered deprecated (see here for commentary on why we've made this decision).  Applications should target SNP 3.1 once it is released, and SNP 2.0 in the meantime.|
 |[SNP 3.1](SNP-3.1)|This will be introduced in Snarl 5.0 and features a much more structured request/response cycle.  You are strongly advised to target this variant over 3.0.|
