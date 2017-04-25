@@ -1,4 +1,4 @@
-[Overview](SNP-Overview)
+[Overview](/)
 
 Variants
 * [SNP 1](SNP-1)
