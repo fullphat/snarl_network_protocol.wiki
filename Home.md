@@ -1,25 +1,44 @@
 # Introduction
-The Snarl Network Protocol (pronounced as "snap", abbreviated to "SNP") is a platform-agnostic network protocol used to transmit notifications between computers on the same network, or even across the Internet.  It's highly extensible and is both easy to read and easy to implement.  (There are libraries available for .net and Python.)
+The Snarl Network Protocol (pronounced as "snap", abbreviated to "SNP") is a platform-agnostic network protocol used to transmit notifications between computers on the same network, or even across the Internet.  It's highly extensible and is both easy to read and easy to implement.  (There are libraries available for .net and Python.).
+
+This is an example SNP 3.1 request:
+
+    SNP/3.1 NOTIFY
+    title: Hello, world!
+    text: Notifications are easy...
+    icon: stock:system-info
+    END
+
+And this is an example response:
+
+    SNP/3.1 SUCCESS
+    END
 
 ## Communication Overview
-Communication takes place between a client and server over TCP.  Typically it is down to the client to manage the connection and terminate it when no further communication is required, however in some cases the server may terminate the connection.  The communication process is as follows:
+Communication takes place between a _client_ and _server_ over TCP and works almost exactly the same way as a browser and web server works in that the client initiates a connection to the server, sends a request and receives a response.  Because Snarl allows for applications to receive feedback on whether the user acknowledged the notification, the protocol includes the ability to receive out-of-cycle responses from the server - more on that below...
+
+In summary, the low-level communication process is therfore:
 
 1. Client creates a socket
 1. Client connects to a server running on a remote computer
 1. Client sends a request to the server
 1. Client receives a reply from the server
-1. Steps 3 and 4 repeat until either the client or server ends the connection
+1. Client ends the connection
+1. Steps 3 and 4 repeat
 1. Out-of-cycle responses, such as callback events and notifications forwarded as the result of a subscription will be received by the client, but on a different port specified when the subscription was created, or the notification was sent.
 
 ## Protocol Versions
+There are various versions of SNP available, however only SNP 3.1 and SNP/HTTP v2 are in active development.  Both of these will feature in Snarl R5.0, which itself is currently in Beta release.  New applications which are able to target Snarl R5.0 (that is, those which are suitable for use with beta software) are strongly encouraged to target SNP 3.1 or SNP/HTTP v2 if at all possible.
+
+Previous versions of SNP will remain supported for now, however all but SNP 2.0 are deprecated:
 
 |Version|Details|
 |-------|-------|
-|[SNP 1](SNP-1)|**_Deprecated._** The original version of the protocol.  Any applications still using SNP 1.x should be migrated to [SNP 2](SNP-2) if at all possible.|
-|[SNP 2](SNP-2)|SNP 2 enhances SNP 1 by using a more traditional URL format for each request.  SNP 2 also allows for full access (with some limitations) to the raw Snarl API, making it largely future-proof.|
+|[SNP 1](SNP-1)|The original version of the protocol.  Any applications still using SNP 1.x should be migrated to SNP 3.1 if possible, with an alternative of SNP 2.|
+|[SNP 2](SNP-2)|This replaced SNP 1 when the Snarl API was revised to use a URL path?query format.  SNP 2 simply wraps the raw API with a network protocol.  This has advantages - it allows for full access to the raw Snarl API, making it largely future-proof - but also some challenges - it does not support authorisation or encryption.|
 |SNP 3.0|This variant is considered deprecated (see here for commentary on why we've made this decision).  Applications should target SNP 3.1 once it is released, and SNP 2.0 in the meantime.|
 |[SNP 3.1](SNP-3.1)|This will be introduced in Snarl 5.0 and features a much more structured request/response cycle.  You are strongly advised to target this variant over 3.0.|
-|[SNP/HTTP](SNP-HTTP-Developer-Guide)|This is a spin-off protocol designed for use with web-based applications.  There are three iterations of SNP/HTTP: v0, v1 and v2.|
+|[SNP/HTTP](SNP-HTTP-Developer-Guide)|An HTTP-based variant.  There are three iterations of SNP/HTTP: v0, v1 and v2 with version 2 following a RESTful approach.  SNP/HTTP is considered the platform of choice for applications which work better using HTTP rather than raw TCP/IP sockets.|
 
 # Message Structure
 
