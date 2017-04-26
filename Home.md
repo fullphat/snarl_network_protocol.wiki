@@ -27,6 +27,12 @@ In summary, the low-level communication process is therefore:
 1. Steps 3, 4 and 5 repeat
 1. Out-of-cycle responses, such as whether the notification expired or was actioned by the user are received on a different port specified by the client when the notification request was sent.
 
+- - - diagram showing simple client/server requests - - -
+
+- - - diagram showing client/server request with reply-port - - -
+
+- - - diagram showing client/server request with forward-to - - -
+
 ## Protocol Versions
 There are various versions of SNP available, however only SNP 3.1 and SNP/HTTP v2 are in active development.  Both of these will feature in Snarl R5.0, which itself is currently in Beta release.  New applications which are able to target Snarl R5.0 (that is, those which are suitable for use with beta software) are strongly encouraged to target SNP 3.1 or SNP/HTTP v2 if at all possible.
 
