@@ -6,10 +6,12 @@
    iv. [`SUBSCRIBE`](#subscribe)  
    v. [`UNSUBSCRIBE`](#unsubscribe)
 1. [Responses](#responses)  
+   i. [`FAILED`](#failed)  
+   ii. [`SUCCESS`](#success)
+1. [Out-of-Cycle](#out-of-cycle)
    i. [`CALLBACK`](#callback)  
    ii. [`GOODBYE`](#goodbye)  
-   iii. [`FAILED`](#failed)  
-   iv. [`SUCCESS`](#success)
+
 
 # Introduction
 Re-cap...
