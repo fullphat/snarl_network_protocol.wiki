@@ -64,14 +64,14 @@ Four types of message are currently defined:
 * Callback
 * Goodbye
 
-### Request Message
+### Request
 A SNP request is sent _from_ a client _to_ a server.  A request requires the server to take some of action, however the server may choose to accept or reject it.  Either way, the server sends a _response_ message indicating success or failure.
 
-### Response Message
+### Response
 A SNP response is received _by_ a client _from_ a server in response to a previous request.  The response will typically indicate the result (success or failure) of a previous request and may provide further information (for example, extended error information in the case of a failure) depending on the nature of the request.
 
 ### Callback
-A callback is sent either when the user takes action on a notification, or when another event occurs - for example, a notification expires without any user interaction.  Because notifications may be interacted with in any order, callbacks may therefore arrive at the client in any order and at any time.  
+A callback is an out-of-cycle message sent when the user takes action on a notification, or when another event occurs - for example, a notification expires without any user interaction.  Callbacks are sent either to a listening TCP port, or to a URL, either of which specified by the client when the request that created the notification was sent.
 
 ### Goodbye
 Goodbye messages are received by clients that are subscribed to notifications.  See subscriptions for more details.
@@ -82,7 +82,3 @@ Goodbye messages are received by clients that are subscribed to notifications.  
 - - - just a request - - - 
 
 A forward message is sent once a client has successfully subscribed to notifications from a server.  The message will contain information about the notification, where it came from, and the notification's content.  Like callbacks, forwarded messages can arrive at any time and need special consideration.
-
-
-
-
