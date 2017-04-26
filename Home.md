@@ -15,7 +15,9 @@ And this is an example response:
     END
 
 ## Communication Overview
-Communication takes place between a _client_ and _server_ over TCP and follows the standard approach of a client initiating a connection to a server, sending a request, receiving a response and then closing the connection.  Unlike most client/server communications however, Snarl provides the ability for applications to receive feedback on whether the user acknowledged the notification or not.  These "out-of-cycle" messages can be received by the client separately, or can be sent to a web server in the form of an HTTP `POST`.
+Communication takes place between a _client_ and _server_ over TCP and follows the standard approach of a client initiating a connection to a server, sending a request, receiving a response and then closing the connection.
+
+Unlike most client/server communications however, Snarl provides the ability for applications to receive feedback on whether the user acknowledged the notification or not.  These "out-of-cycle" messages can be received by the client separately, or can be sent to a web server in the form of an HTTP `POST`.
 
 In summary, the low-level communication process is therefore:
 
