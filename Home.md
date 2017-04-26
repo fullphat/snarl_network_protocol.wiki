@@ -50,13 +50,13 @@ Previous versions of SNP will remain supported for now, however all but SNP 2.0 
 |[SNP/HTTP](SNP-HTTP-Developer-Guide)|An HTTP-based variant.  There are three iterations of SNP/HTTP: v0, v1 and v2 with version 2 following a RESTful approach.  SNP/HTTP is considered the platform of choice for applications which work better using HTTP rather than raw TCP/IP sockets.|
 
 # Message Structure
-A SNP message consists of lines of UTF-8 encoded text separated by **`CRLF`** (`\r\n`) pairs.  Each message contains:
+Each message contains:
 
 * A header
 * Some content (optional for some messages)
 * A terminator
 
-The header, content and terminator vary depending on the version of the protocol used.
+The header, content and terminator, as well as the layout of the message itself, vary depending on the version of the protocol used.
 
 ## Message Types
 Four types of message are currently defined:
