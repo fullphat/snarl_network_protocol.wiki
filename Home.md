@@ -66,11 +66,11 @@ Four types of message are currently defined:
 * Out-of-Cycle (OoC)
 
 ### Request
-A SNP [request](https://github.com/fullphat/snarl_network_protocol/wiki/SNP-3.1-Message-Reference#requests) is sent _from_ a client _to_ a server.  A request requires the server to take some of action, however the server may choose to accept or reject it.  Either way, the server sends a _response_ message indicating success or failure.
+A request is sent _from_ a client _to_ a server.  A request requires the server to take some of action, however the server may choose to accept or reject it.  Either way, the server sends a _response_ message indicating success or failure.
 
 ### Response
-A SNP [response](https://github.com/fullphat/snarl_network_protocol/wiki/SNP-3.1-Message-Reference#responses) is received _by_ a client _from_ a server in response to a previous request.  The response will typically indicate the result (success or failure) of a previous request and may provide further information (for example, extended error information in the case of a failure) depending on the nature of the request.
+A response is received _by_ a client _from_ a server in response to a previous request.  The response will typically indicate the result (success or failure) of a previous request and may provide further information (for example, extended error information in the case of a failure) depending on the nature of the request.
 
 ### Out-of-Cycle
-[Out-of-Cycle](https://github.com/fullphat/snarl_network_protocol/wiki/SNP-3.1-Message-Reference#out-of-cycle-messages) messages are just that: they can be received at any time due to the asynchronous nature of when a notification may expire, or when the user may react to a notification.  Out-of-cycle messages may be received on a listening TCP port or to a URL, either of which is specified by the client when the request that created the notification was sent.  Out of cycle messages do not need to be responded to.
+These messages are just that: they can be received at any time due to the asynchronous nature of when a notification may expire, or when the user may react to a notification.  Out-of-cycle messages may be received on a listening TCP port or `POST`ed to a URL, either of which is specified by the client when the request that created the notification was sent.  Out of cycle messages do not need to be responded to.
 
