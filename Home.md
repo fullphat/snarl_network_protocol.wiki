@@ -24,7 +24,7 @@ In summary, the low-level communication process is therefore:
 1. Client sends a request to the server
 1. Client receives a reply from the server
 1. Client ends the connection
-1. Steps 3, 4 and 5 repeat
+1. Steps 2, 3, 4 and 5 repeat
 
 Out-of-cycle responses, such as whether the notification expired or was actioned by the user, are received on a different port specified by the client when the notification request was sent.
 
