@@ -8,7 +8,7 @@
 1. [Responses](#responses)  
    i. [`FAILED`](#failed)  
    ii. [`SUCCESS`](#success)
-1. [Out-of-Cycle](#out-of-cycle)
+1. [Out-of-Cycle](#out-of-cycle)  
    i. [`CALLBACK`](#callback)  
    ii. [`GOODBYE`](#goodbye)  
 
