@@ -20,7 +20,7 @@ Communication takes place between a _client_ and _server_ over TCP and follows t
 In summary, the low-level communication process is therefore:
 
 1. Client creates a socket
-1. Client connects to a server running on a remote computer
+1. Client connects to a server
 1. Client sends a request to the server
 1. Client receives a reply from the server
 1. Client ends the connection
