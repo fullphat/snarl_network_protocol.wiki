@@ -8,13 +8,10 @@
 1. [Responses](#responses)  
    i. [`FAILED`](#failed)  
    ii. [`SUCCESS`](#success)
-1. [Out-of-Cycle](#out-of-cycle)  
+1. [Out-of-Cycle Messages](#out-of-cycle)  
    i. [`CALLBACK`](#callback)  
    ii. [`GOODBYE`](#goodbye)  
 
-
-# Introduction
-Re-cap...
 
 # Requests
 
@@ -127,27 +124,6 @@ None.
 
 # Responses
 
-## `CALLBACK`
-### Standard Content
-If a `reply-port` or `forward-to` URL is specified in a `NOTIFY` request, resulting callbacks will be sent to the port or URL provided as a `callback` response.  The following will be included in the response:
-
-### Optional Content
-### Notes
-
-* If a `uid` was supplied when the notification was created, the same `uid` will be returned in the callback
-* Any `data-*` parameters supplied when the notification was created will also be returned in the callback
-* The server may also include additional information in terms of `x-` headers
-
-### Example
-The following callback message indicates that a notification was closed by the end user.  The notification was created with a `uid` of `my_lame_uid` and included some additional `data-` parameters:
-
-    SNP/3.1 CALLBACK
-    uid: my_lame_uid
-    data-guardian: Len
-    data-wossname: cheese
-    data-place: On The Bus
-    END
-
 ## `FAILED`
 A `FAILED` response indicates the request could not be processed by the server for some reason.
 
@@ -175,25 +151,6 @@ None.
 
 
 
-## `GOODBYE`
-
-Sent by a subscription server when it is closing.  This can be used to notify subscribers that they should no longer expect to received forwarded notifications.  The subscriber is free to attempt to reconnect (as the server may be restarting), but should wait a short period of time (at least 30 seconds) before doing so.
-
-### Standard Content
-
-
-### Optional Content
-
-### Notes
-
-> TBC: Response should include the `UID` of the subscription.
-
-### Example
-
-    SNP/3.1 GOODBYE
-    uid: some_uid
-    END
-
 
 ## `SUCCESS`
 
@@ -219,6 +176,63 @@ Example returning some data:
 Example returning no extra data:
 
     SNP/3.1 SUCCESS
+    END
+
+
+# Out-of-Cycle Messages
+
+## `CALLBACK`
+A callback message is sent either to a listening TCP port on the client machine that created the notification, or to a URL as an HTTP `POST` request.
+
+Due to the asynchronous nature that notifications may appear, and when a user may react to a notification (if at all), callback messages can arrive at any time and in any sequence.  The receiving client can determine which callback message refers to which notification using the `uid` parameter, any `data-` values included in the notification, or a combination of the two.
+
+### Standard Content
+None.
+
+### Optional Content
+
+|Name|Value|
+|----|-----|
+|`uid`|The uid supplied when the notification was created (if one was provided)|
+|`data-*`|Any data parameters supplied when the notification was created|
+
+### Notes
+
+* The server may also include additional metadata in terms of `x-` headers.
+
+### Example
+The following callback message indicates that a notification was closed by the end user.  The notification was created with a `uid` of `my_lame_uid` and included some additional `data-` parameters:
+
+    SNP/3.1 CALLBACK
+    uid: my_lame_uid
+    data-guardian: Len
+    data-wossname: cheese
+    data-place: On The Bus
+    END
+
+## `GOODBYE`
+A `GOODBYE` message is sent by a subscription server when it is closing.  This can be used to notify subscribers that they should no longer expect to received forwarded notifications from the server.  The subscriber is free to attempt to reconnect (as the server may simply be restarting), but should wait a short period of time (at least 30 seconds) before doing so.
+
+### Standard Content
+
+|Name|Value|
+|----|-----|
+|`uid`|The UID specified by the subscriber when it originally subscribed.|
+
+### Optional Content
+
+|Name|Value|
+|----|-----|
+|`x-reason`|Human readable text indicating why the server is stopping|
+|`x-retry-after`|Number of seconds clients should wait before retrying a connection to the server|
+
+### Notes
+None.
+
+### Example
+
+    SNP/3.1 GOODBYE
+    uid: some_uid
     END
 
 
