@@ -13,7 +13,11 @@ Despite having the most catchiest name ever, `snp31server.py` is also amazingly 
 snp31server.py requires Python 3 to run, so you need to make sure that's installed first.  Once that's done, you should be good to go.
 
 # Launching
-From a Terminal window, run: python3.**X** snp31server.py **[port]** where **X** is the version of Python 3 you downloaded, and **[port]** is the port to listen for incoming connections on.  If no port is specified, 9887 is used.
+From a Terminal window, run:
+
+_python3.**X** snp31server.py **[port]**_
+
+Where **X** is the version of Python 3 you downloaded, and **[port]** is the port to listen for incoming connections on.  If no port is specified, 9887 is used.
 
 So, if you're using Python 3.6 and you want to listen on port 6060, you'd enter:
 
