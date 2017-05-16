@@ -6,7 +6,7 @@ This is an example SNP 3.1 request:
     SNP/3.1 NOTIFY
     title: Hello, world!
     text: Notifications are easy...
-    icon: stock:system-info
+    icon: !system-info
     END
 
 And this is an example response:
