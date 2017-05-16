@@ -5,16 +5,16 @@ SNP 3.1
 * [Message Reference](SNP-3.1-Message-Reference)
 * [Advanced Topics](SNP-3.1-Advanced-Topics)
 
-SNP/HTTP
-* [Developer Guide](SNP-HTTP-Developer-Guide)  
-* [API Reference](SNP-HTTP-API)
-* [Advanced Topics](SNP-HTTP-Advanced-Topics)
+Oxide (SNP/HTTP)
+* [Developer Guide](Oxide-Developer-Guide)  
+* [API Reference](Oxide-HTTP-API)
+* [Advanced Topics](Oxide-HTTP-Advanced-Topics)
 
 Legacy Information
 * [SNP 1](SNP-1)
 * [SNP 2](SNP-2)
 * [SNP 3](SNP-3)
-* [SNP/HTTP]
+
 
 Tutorials
 * [Subscribing to notifications](Subscribing-to-notifications)
