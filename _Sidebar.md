@@ -7,7 +7,7 @@ SNP 3.1
 
 Oxide (SNP/HTTP)
 * [Developer Guide](Oxide-Developer-Guide)  
-* [API Reference](Oxide-HTTP-API)
+* [API Reference](Oxide-API-Reference)
 * [Advanced Topics](Oxide-HTTP-Advanced-Topics)
 
 Legacy Information
