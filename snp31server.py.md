@@ -38,6 +38,9 @@ You can also configure the [Notification Pump](https://github.com/fullphat/snarl
 
 Note that neither of these examples need Snarl to be installed!
 
+# Limitations
+Only forwarded and anonymous notifications are supported, all other commands will be ignored.  On macOS, the server relies on private Apple APIs to replace the application icon with its own - this functionality may be removed in subsequently releases of macOS.
+
 
 
 
