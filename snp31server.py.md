@@ -10,7 +10,7 @@
 Despite having the most catchiest name ever, `snp31server.py` is also amazingly impressive.  Not only does it run a small SNP 3.1 server, if you run it on MacOS or certain supported variants of Linux, it will display actual on-screen notifications using the operating system's native tools as well.
 
 # Setting Up
-snp31server.py requires Python 3 to run, so you need to make sure that's installed first.  Once that's done, you should be good to go.
+snp31server.py can be [cloned from GitHub](https://github.com/fullphat/snarl_network_protocol/tree/master/snp31server.py).  It requires Python 3 to run, so you need to make sure that's installed first.  Once that's done, you should be good to go.
 
 # Launching
 From a Terminal window, run:
