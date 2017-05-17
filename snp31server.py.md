@@ -26,7 +26,7 @@ So, if you're using Python 3.6 and you want to listen on port 6060, you'd enter:
 # Testing
 You can use various different tools to test connectivity.  If you have a Windows machine available, you could try [SNP31send](https://github.com/fullphat/snarl_network_protocol/wiki/SNP31send) (included with Snarl 5.0), as follows:
 
-`snp31send -F 192.168.1.1 6060 -F -s "Sent from my Windows 7 PC" -t "Hello, world!"`
+`snp31send -F 192.168.1.1 6060 -F -s "Sent from my Windows 7 PC" -t "Hello, world!" -i stock:misc-chair`
 
 Will, on macOS, generate something like this:
 
