@@ -30,11 +30,11 @@ You can use various different tools to test connectivity.  If you have a Windows
 
 Will, on macOS, generate something like this:
 
-![Hello, world!](http://fullphat.net/docs/snp31server/from_windows_1.png)
+![Hello, world!](http://fullphat.net/docs/snp31server/from_windows_2.png)
 
 You can also configure the [Notification Pump](https://github.com/fullphat/snarl/tree/master/5.0/demos/NotificationPump) demo (also included with Snarl 5.0) to forward notifications to the server.
 
-![Quote Of The Day](http://fullphat.net/docs/snp31server/quote_of_the_day.png)
+![Quote Of The Day](http://fullphat.net/docs/snp31server/quote_of_the_day_2.png)
 
 Note that neither of these examples need Snarl to be installed!
 
