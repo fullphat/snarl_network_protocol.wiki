@@ -108,7 +108,7 @@ Not currently implemented.  However, the hash algorithm, key hash and salt would
 
 Using an icon that's stored on the machine displaying the notification:
 
-`curl -H "Content-Type: application/json" "http://192.168.1.10:8080/v2/notifications" -d '{ "title": "Hello, world", "icon": "c:/icons/home.png" }'`
+`curl -H "Content-Type: application/json" "http://server:8080/v2/notifications" -d '{ "title": "Hello, world", "icon": "c:/icons/home.png" }'`
 
 
 
