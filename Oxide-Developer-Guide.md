@@ -6,6 +6,11 @@ Oxide is the new name for our SNP/HTTP API.  SNP/HTTP stands for "Snarl Network 
 
 > This guide covers Oxide v2, a completely revised version of SNP/HTTP that follows a RESTful approach and uses a more structured request and response format.  For earlier versions of SNP/HTTP see (here).
 
+At this time, version 2 is a developing specification.  We welcome contributions and suggestions to the specification but we strongly advise against attempting to implement it in anything other than a test application.
+
+Oxide v2 was first introduced in Snarl 5.0 Beta 2.
+
+
 ## Benefits
 
 Compared to previous versions of SNP/HTTP, Oxide v2:
@@ -16,7 +21,6 @@ Compared to previous versions of SNP/HTTP, Oxide v2:
 * Uses JSON as the mechanism of choice for passing data back and forth
 * Requires that `POST` methods use `application/json` as the content type
 
-> At this time, version 2 is a developing specification.  We welcome contributions and suggestions to the specification but we strongly advise against attempting to implement it in anything other than a test application.  Oxide v2 was first introduced in Snarl 5.0 Beta 2.
 
 # Getting Started
 Most applications will use an existing wrapper library in the language of your choice, but it's important to familiarise yourself with the underlying API HTTP methods first.
@@ -111,5 +115,4 @@ So, why the need for an access token?  Well, in v2, admittedly it's an extra ste
 
 
 # Tidying up
-
 
