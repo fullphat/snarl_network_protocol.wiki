@@ -19,8 +19,17 @@ Compared to previous versions of SNP/HTTP, Oxide v2:
 * Will support authorisation
 * Defines a small number of endpoints
 * Uses JSON as the mechanism of choice for passing data back and forth
-* Requires that `POST` methods use `application/json` as the content type
 
+## Standards
+
+Oxide enforces a number of standards in order to ensure a consistent approach.  If you've worked with other RESTful APIs, these should be no different:
+
+* `POST` methods create or add artefacts
+* `GET` methods retrieve information
+* `DELETE` methods delete or remove artefacts
+* All `POST` methods must use `application/json` as the content type
+* The custom header `x-application-password` can be used to password-protect application registrations
+* The custom header `x-authorisation` will be used to authorise communication with Snarl
 
 # Getting Started
 Most applications will use an existing wrapper library in the language of your choice, but it's important to familiarise yourself with the underlying API HTTP methods first.
