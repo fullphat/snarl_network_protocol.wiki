@@ -89,11 +89,11 @@ Again, note the access token is the same one we used previously, but note that S
 
 # Authorisation
 
-TBA, however passed in the `x-authorisation` header of each request.  Only required if the transport is password-protected.
+Not currently implemented, however the hash algorithm, key hash and salt would be passed in the `x-authorisation` header of each request if the transport is password-protected using the same format as SNP 3.1.
 
 ### Example
 
-TBA
+`x-authorisation: MD5:0000000000000000.123456`
 
 # Registering an application
 
