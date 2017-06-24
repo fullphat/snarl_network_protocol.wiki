@@ -36,7 +36,7 @@ Most applications will use an existing wrapper library in the language of your c
 
 There's no easier way to get started than by using Curl, so let's dive straight in and get Snarl to display a notification:
 
-**`curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d "{ 'title': 'Hello, world' }"`**
+**`curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d '{ "title": "Hello, world!" }'`**
 
     {
       "success": {
@@ -44,11 +44,11 @@ There's no easier way to get started than by using Curl, so let's dive straight 
       }
     }
 
-There's a lot going on here, so let's step through it...
+There's a bit going on here, so let's step through it...
 
-First off, we're using Curl to talk to Snarl.  Curl comes installed on OS X and most mainstream Linux distributions.  If you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).  You can download the non-https version as SNP/HTTP does not support SSL/TLS connections.
+First off, we're using Curl to talk to Snarl.  Curl comes installed on OS X and most mainstream Linux distributions.  If you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).
 
-We're talking to Snarl running on `localhost` and on port 8080.  See (here) for how to configure Oxide to listen on a particular port.
+We're talking to Snarl running on `localhost` and on port 8080, but we could just as well be talking to it on another server on our network, or even over the Internet.  See (here) for how to configure Oxide to listen on a particular port and (here) for how to get Windows to listen on more than just `localhost`.
 
 We now generate a notification by `POST`ing this nugget of JSON to the [`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-API-Reference#notifications-1) endpoint:
 
@@ -70,7 +70,7 @@ And the following appears on screen:
 
 This generates probably one of the most simplest notifications you can create, but it shows just how easy it is to talk to Snarl.  Let's really crank things up a notch and change the icon:
 
-**`curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!', 'icon': '!misc-hammer' }"`**
+**`curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d '{ "title": "Hello, world!", "icon": "!misc-hammer" }'`**
 
 Gives us this back from Snarl:
 
@@ -88,29 +88,12 @@ Again, note the access token is the same one we used previously, but note that S
 
 
 # Authorisation
-All calls to SNP/HTTP v2 must use a valid access token.  You can obtain an access token by calling:
 
-`GET` `/v2/authorise`
+TBA, however passed in the `x-authorisation` header of each request.  Only required if the transport is password-protected.
 
 ### Example
 
-**`curl http://host:4444/v2/authorise`**
-
-You do not need to supply any further information.  Assuming Snarl is running, you should receive the following response:
-
-    {
-      "success": {
-        "access_token": "s0m3-4cce55-t0k3n-h3r3"
-      }
-    }
-
-Once you have this, you should include it in all future calls to the API.  You include the access token as follows:
-
-`/v2/endpoint?access_token=s0m3-4cce55-t0k3n-h3r3`
-
-This applies whether the function you’re calling requires a `GET` or `POST` request.
-
-So, why the need for an access token?  Well, in v2, admittedly it's an extra step for little immediate benefit.  Forthcoming iterations of the API may require further information to obtain an access token, or Snarl may be configured to only accept access token requests from certain sources.  For now, it's good to get used to the idea of using access tokens.
+TBA
 
 # Registering an application
 
@@ -122,3 +105,5 @@ So, why the need for an access token?  Well, in v2, admittedly it's an extra ste
 
 
 # Tidying up
+
+
