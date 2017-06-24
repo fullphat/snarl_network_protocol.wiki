@@ -39,12 +39,12 @@ Typically all responses will either contain a `success` object or a `failed` obj
 |Object|Description|
 |------|-----------|
 |[`application`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#application)|Describes a particular application registration|
-|[`applications`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#applications)|Contains an array of [`application`](#application) objects
+|[`applications`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#applications)|Contains an array of [`application`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#application) objects
 |[`event`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#event)|Describes a single event class|
-|[`events`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#events)|Contains an array of [`event`](#event) objects
+|[`events`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#events)|Contains an array of [`event`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#event) objects
 |[`failed`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#failed)|General failure response|
 |[`notification`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#notification)|Describes a particular notification|
-|[`notifications`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#notifications)|Contains a list of [`notification`](#notification) objects
+|[`notifications`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#notifications)|Contains a list of [`notification`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#notification) objects
 |[`success`](#https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#success)|General success response|
 
 
