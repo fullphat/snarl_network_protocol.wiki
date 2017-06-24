@@ -48,11 +48,9 @@ There's a lot going on here, so let's step through it...
 
 First off, we're using Curl to talk to Snarl.  Curl comes installed on OS X and most mainstream Linux distributions.  If you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).  You can download the non-https version as SNP/HTTP does not support SSL/TLS connections.
 
-We're talking to Snarl running on `localhost` and on port 8080.  See (here) for how to configure Oxide to listen on a particular port.  We can now generate a notification:
+We're talking to Snarl running on `localhost` and on port 8080.  See (here) for how to configure Oxide to listen on a particular port.
 
-**`curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d "{ 'title': 'Hello, world' }"`**
-
-You can see we've used the access token in the URL, and we've made a HTTP `POST` request (using the `-d` switch) with the following JSON:
+We now generate a notification by `POST`ing this nugget of JSON to the [`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-API-Reference#notifications-1) endpoint:
 
     {
       'title': 'Hello, world!'
@@ -124,4 +122,3 @@ So, why the need for an access token?  Well, in v2, admittedly it's an extra ste
 
 
 # Tidying up
-
