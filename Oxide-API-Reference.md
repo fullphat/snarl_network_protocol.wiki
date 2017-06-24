@@ -56,9 +56,8 @@ The following endpoints are currently defined:
 
 | Endpoint|Description|
 | ------------- |-------------|
-| [`/apps`](#apps)|Manages application registrations|
+| [`/apps`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Endpoints#apps)|Manages application registrations|
 | [`/authorise`](#authorise)|Generates an `access_token` that allows access to the rest of the API|
-| [`/events`](#events-1)| Manages application event creations and deletions|
-| [`/notifications`](#notifications)|Manages notifications|
-| [`/info`](#info)|Returns information about the running instance of Snarl|
-
+| [`/events`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Endpoints#events)| Manages application event creations and deletions|
+| [`/notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Endpoints#notifications)|Manages notifications|
+| [`/info`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Endpoints#info)|Returns information about the running instance of Snarl|
