@@ -111,7 +111,19 @@ Using an icon that's stored on the machine displaying the notification:
 `curl -H "Content-Type: application/json" "http://server:8080/v2/notifications" -d '{ "title": "Hello, world", "icon": "c:/icons/home.png" }'`
 
 
+# Advanced Techniques
+
+## Listening on more than just `localhost`
+
+By default, Windows 7 and above limits the ability for web servers to only be able to listen for incoming connections on `localhost`.  To remove this restriction, do the following on the machine running Snarl:
+
+* Launch an administrative Command Prompt
+* Enter the following replacing `8080` with the port number you've configured Snarl to listen for Oxide requests on:
+
+`netsh http add urlacl url=http://+:8080/ user=Everyone listen=yes`
+
+* Restart the listener by disabling it and then re-enabling it within Snarl.
 
 
-***
+
 
