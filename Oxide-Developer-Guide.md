@@ -118,7 +118,7 @@ Using an icon that's stored on the machine displaying the notification:
 By default, Windows 7 and above limits the ability for web servers to only be able to listen for incoming connections on `localhost`.  To remove this restriction, do the following on the machine running Snarl:
 
 * Launch an administrative Command Prompt
-* Enter the following replacing `8080` with the port number you've configured Snarl to listen for Oxide requests on:
+* Enter the following, replacing `8080` with the port number you've configured Snarl to listen for Oxide requests on:
 
 `netsh http add urlacl url=http://+:8080/ user=Everyone listen=yes`
 
