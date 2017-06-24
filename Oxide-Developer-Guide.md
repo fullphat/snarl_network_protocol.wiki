@@ -1,34 +1,29 @@
-![Oxide](http://fullphat.net/docs/oxide/oxide_logo.png)
-
 > ![Warning](http://fullphat.net/docs/icons/warning.png) _This is provisional documentation.  Applications should not attempt to implement any features listed in this document, other than for development or testing purposes.  The documentation is provided for open access to encourage interest in forthcoming features and to solicit feedback and suggestions. It is therefore provided "as is" and is subject to ongoing change and revision._
 
-> This page covers SNP/HTTP v2, a completely revised version of SNP/HTTP that follows a RESTful approach and uses a more structured request and response format.  For earlier versions of SNP/HTTP see (here).
+# Introduction
 
-Compared to previous versions of SNP/HTTP, v2:
+Oxide is the new name for our SNP/HTTP API.  SNP/HTTP stands for "Snarl Network Protocol over HTTP", which - apart from being a bit of a mouthful - is also starting to become slightly inaccurate, especially with the latest iteration of this API.
+
+> This guide covers Oxide v2, a completely revised version of SNP/HTTP that follows a RESTful approach and uses a more structured request and response format.  For earlier versions of SNP/HTTP see (here).
+
+## Benefits
+
+Compared to previous versions of SNP/HTTP, Oxide v2:
 
 * Adopts a RESTful approach
-* Requires (very simple) authorisation
+* Will support authorisation
 * Defines a small number of endpoints
 * Uses JSON as the mechanism of choice for passing data back and forth
 * Requires that `POST` methods use `application/json` as the content type
 
-> At this time, version 2 is only a proposed specification.  We welcome contributions and suggestions to the specification but we strongly advise against attempting to implement it in anything other than a test application.  SNP/HTTP v2 will feature in Snarl 5.0 Beta 2.
+> At this time, version 2 is a developing specification.  We welcome contributions and suggestions to the specification but we strongly advise against attempting to implement it in anything other than a test application.  Oxide v2 was first introduced in Snarl 5.0 Beta 2.
 
 # Getting Started
 Most applications will use an existing wrapper library in the language of your choice, but it's important to familiarise yourself with the underlying API HTTP methods first.
 
 There's no easier way to get started than by using Curl, so let's dive straight in and get Snarl to display a notification:
 
-**`curl http://localhost:8080/v2/authorise`**
-
-    {
-      "success": {
-        "access_token": "3fd94a8e-3add-48ec-ac29-649c9a2576a4"
-      }
-    }
-
-
-**`curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!' }"`**
+**`curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d "{ 'title': 'Hello, world' }"`**
 
     {
       "success": {
@@ -40,23 +35,9 @@ There's a lot going on here, so let's step through it...
 
 First off, we're using Curl to talk to Snarl.  Curl comes installed on OS X and most mainstream Linux distributions.  If you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).  You can download the non-https version as SNP/HTTP does not support SSL/TLS connections.
 
-We're talking to Snarl running on `localhost` and on port 8080.  See (here) for how to configure SNP/HTTP to listen on a particular port.
+We're talking to Snarl running on `localhost` and on port 8080.  See (here) for how to configure Oxide to listen on a particular port.  We can now generate a notification:
 
-Now the housekeeping is done, the first step is to authorise ourselves.  We do this with:
-
-**`curl http://localhost:8080/v2/authorise`**
-
-And Snarl responds with:
-
-    {
-      "success": {
-        "access_token": "3fd94a8e-3add-48ec-ac29-649c9a2576a4"
-      }
-    }
-
-This returns our all-important access token, which we need to use to talk to the other SNP/HTTP endpoints.  We can now generate a notification:
-
-**`curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!' }"`**
+**`curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d "{ 'title': 'Hello, world' }"`**
 
 You can see we've used the access token in the URL, and we've made a HTTP `POST` request (using the `-d` switch) with the following JSON:
 
@@ -130,6 +111,5 @@ So, why the need for an access token?  Well, in v2, admittedly it's an extra ste
 
 
 # Tidying up
-
 
 
