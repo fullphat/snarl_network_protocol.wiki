@@ -11,6 +11,7 @@
 |[`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#notifications)|Contains a list of [`notification`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#notification) objects
 |[`success`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#success)|General success response|
 
+***
 
 
 ## `application`
