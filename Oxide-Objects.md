@@ -99,8 +99,10 @@ A `notification` object describes an individual notification.
       "priority": 0
     }
 
-## `Notifications`
-A `Notifications` object contains an array of `Notification` objects.
+***
+
+## `notifications`
+A `notifications` object contains an array of `notification` objects.
 
 ### Example
 
@@ -149,8 +151,9 @@ A `Notifications` object contains an array of `Notification` objects.
       }
     ]
 
+***
 
-## `Success`
+## `success`
 A successful request returns a single `success` object.  This object will contain content relevant to the function that was called.  Note that the object will _always_ be present, but may be empty.
 
 ### Example
