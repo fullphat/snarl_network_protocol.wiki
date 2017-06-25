@@ -34,7 +34,19 @@ Oxide enforces a number of standards in order to ensure a consistent approach.  
 # Getting Started
 Most applications will use an existing wrapper library in the language of your choice, but it's important to familiarise yourself with the underlying API HTTP methods first.
 
-There's no easier way to get started than by using Curl, so let's dive straight in and get Snarl to display a notification:
+There's no easier way to get started than by using Curl, so let's dive straight in and say hello to Snarl:
+
+**`curl "http://localhost:8080/v2/"`**
+
+Snarl responds with:
+
+`Welcome to the Oxide version 2 API!  Note that this API is in development and, as such, should only be used for testing purposes.  Find out more about Oxide here: https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Developer-Guide`
+
+The first thing to note is that we're using Curl to talk to Snarl.  Curl comes installed on OS X and most mainstream Linux distributions.  If you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).  We use Curl in this guide as it's an excellent way to show the raw request and response content.
+
+We're talking to Snarl running on `localhost` and on port 8080, but we could just as well be talking to it on another server on our network, or even over the Internet.  See (here) for how to configure Oxide to listen on a particular port and (here) for how to get Windows to listen on more than just `localhost`.
+
+Now we've proven that Snarl's listening, let's display a notification:
 
 **`curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d '{ "title": "Hello, world!" }'`**
 
@@ -46,11 +58,7 @@ There's no easier way to get started than by using Curl, so let's dive straight 
 
 There's a bit going on here, so let's step through it...
 
-First off, we're using Curl to talk to Snarl.  Curl comes installed on OS X and most mainstream Linux distributions.  If you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).
-
-We're talking to Snarl running on `localhost` and on port 8080, but we could just as well be talking to it on another server on our network, or even over the Internet.  See (here) for how to configure Oxide to listen on a particular port and (here) for how to get Windows to listen on more than just `localhost`.
-
-We now generate a notification by `POST`ing this nugget of JSON to the [`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-API-Reference#notifications-1) endpoint:
+Firstly, we're talking to the [`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-API-Reference#notifications-1) Oxide endpoint and because we want to create a notification, we need to `POST` the data to Snarl (this is implied using the `-d` Curl switch).  Finally, we pass the following nugget of JSON in the request body to describe the notification we want:
 
     {
       'title': 'Hello, world!'
@@ -123,7 +131,6 @@ By default, Windows 7 and above limits the ability for web servers to only be ab
 `netsh http add urlacl url=http://+:8080/ user=Everyone listen=yes`
 
 * Restart the listener by disabling it and then re-enabling it within Snarl.
-
 
 
 
