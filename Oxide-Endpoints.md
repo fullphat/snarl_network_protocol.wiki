@@ -144,12 +144,12 @@ Manages notification event classes.  The following functions are defined:
 |------|--------|-----------|
 |`POST`|[`/events/:appId`](#post-events)|Adds one or more events to an application|
 |`DELETE`|[`/events/:appId/:eventId`](#delete-events)|Removes a specific event class from an application|
-|`DELETE`|[`/events/:appId}`](#delete-events)|Removes all events from the specified application|
-|`GET`|[`/events/{:appId}`](#get-events)|Returns an [`events`](#events) object which contains details of the event classes assigned to the specified application|
+|`DELETE`|[`/events/:appId`](#delete-events)|Removes all events from the specified application|
+|`GET`|[`/events/:appId`](#get-events)|Returns an [`events`](#events) object which contains details of the event classes assigned to the specified application|
 
 
 ### `POST` `/events/:appId`
-Adds one or more events.  If a particular event exists, it will be updated with any new information provided.
+Adds one or more events to the application specified by `:appId`.  If a particular event exists, it will be updated with any new information provided.
 
 #### Required Arguments
 
@@ -177,8 +177,8 @@ Possible reasons for failure include:
     }
 
 
-### `GET` `/events/{app-id}`
-Returns the events associated with registration `{app-id}`.
+### `GET` `/events/:appId`
+Returns the events associated with the application specified by `:appId`.
 
 #### Required Arguments
 
