@@ -61,17 +61,17 @@ A failed request returns a single `failed` object containing the following param
 
 |Item|Type|Description|
 |----|----|-----------|
-|`error_number`|Int|the error code as an integer|
-|`error_text`|String|the error as human-readable text|
+|`error_number`|Int|the HTTP status code as an integer|
+|`error_text`|String|the HTTP status code as human-readable text|
 |`hint`|String|further explanation of what went wrong|
 
 ### Example
 
     {
       "failed": {
-        "error_number": 109,
-        "error_text": "ArgMissing",
-        "reason": "All calls to the v2 API (except /authorise) require an access token"
+        "error_number": 404,
+        "error_text": "NotFound",
+        "reason": "Application '\"foo\"' isn't registered."
       }
     }
 
@@ -187,4 +187,3 @@ Success, but nothing to return:
     {
       "success": {}
     }
-
