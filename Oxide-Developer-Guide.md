@@ -97,11 +97,11 @@ Again, note the access token is the same one we used previously, but note that S
 
 # Authorisation
 
-Not currently implemented.  However, the hash algorithm, key hash and salt would be passed in the `x-authorisation` header of each request if the transport is password-protected.  This would use the same format as SNP 3.1.
+Not currently implemented.  However, the hash algorithm, key hash and salt would be passed in the `oxide-authorisation` header of each request if the transport is password-protected.  This would use the same format as SNP 3.1.
 
 ### Example
 
-`x-authorisation: MD5:0000000000000000.123456`
+`oxide-authorisation: MD5:0000000000000000.123456`
 
 # Registering an application
 
