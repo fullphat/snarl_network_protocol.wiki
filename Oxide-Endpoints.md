@@ -15,27 +15,25 @@ This endpoint manages application registrations.  Your application can register 
 |Method|Function|Description|
 |------|--------|-----------|
 |`POST`|[`/apps`](#post-apps)|Registers an application|
-|`DELETE`|[`/apps/{app-id}`](#delete-apps)|Unregisters an application|
-|`GET`|[`/apps`](#get-apps)|Returns an [`applications`](#applications) object that lists all apps registered with the supplied `access_token`|
-|`GET`|[`/apps/{app-id}`](#notifications)|Returns an [`application`](#application) which contains information about the specified application|
+|`DELETE`|[`/apps/:appId`](#delete-apps)|Unregisters an application|
+|`GET`|[`/apps/:appId`](#notifications)|Returns an [`application`](#application) which contains information about the specified application|
 
 
 ### `POST` `/apps`
 Registers an application with Snarl.
 
-#### Required Arguments
+#### Path Arguments
 
-|Name|Description|
-|----|-----------|
-|`app-id`|The (application identifier) to use.|
-|`title`|The application’s name as displayed to the end user.|
+None
 
-#### Optional Arguments
+#### Body Arguments
 
-|Name|Description|
-|----|-----------|
-|`hint`|Free-form hint text that describes the application to the end user.|
-|`icon`|The icon to use, this can be any of the standard (Snarl API icon types).|
+|Name|Status|Description|
+|----|------|-----------|
+|`app-id`|Required|The (application identifier) to use.|
+|`title`|Required|The application’s name as displayed to the end user.|
+|`hint`|Optional|Free-form hint text that describes the application to the end user.|
+|`icon`|Optional|The icon to use, this can be any of the standard (Snarl API icon types).|
 
 #### Response
 If the application was registered successfully, you’ll get a [`success`](#success) response with the application’s identifier included.  If the application wasn’t registered successfully, you’ll get a [`failed`](#failed) response with suitable error information.
