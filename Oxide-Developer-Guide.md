@@ -58,7 +58,7 @@ Now we've proven that Snarl's listening, let's display a notification:
 
 There's a bit going on here, so let's step through it...
 
-Firstly, we're talking to the [`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-API-Reference#notifications-1) Oxide endpoint and because we want to create a notification, we need to `POST` the data to Snarl (this is implied using the `-d` Curl switch).  Finally, we pass the following nugget of JSON in the request body to describe the notification we want:
+Firstly, we're talking to the [`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-API-Reference#notifications-1) Oxide endpoint and, because we want to create a notification, we need to `POST` the data to Snarl (this is implied using the `-d` Curl switch).  Finally, we pass the following nugget of JSON in the request body to describe the notification we want:
 
     {
       'title': 'Hello, world!'
