@@ -26,7 +26,7 @@ Registers an application with Snarl.
 
 None
 
-#### Body Arguments
+#### Data Arguments
 
 |Name|Status|Description|
 |----|------|-----------|
@@ -151,26 +151,33 @@ Manages notification event classes.  The following functions are defined:
 ### `POST` `/events/:appId`
 Adds one or more events to the application specified by `:appId`.  If a particular event exists, it will be updated with any new information provided.
 
-#### Required Arguments
+#### Path Arguments
 
-|Name|Description|
-|----|-----------|
-|`events`|A completed [`events`](#events) object containing the event classes to add or update.|
+|Name|Status|Description|
+|----|------|-----------|
+|`:appId`|Required|Application identifier.|
 
-#### Optional Arguments
-None.
+#### Data Arguments
+
+|Name|Status|Description|
+|----|------|-----------|
+|`events`|Required|A completed [`events`](#events) object containing the event classes to add or update.|
 
 #### Response
-An empty [`success`](#success) object if all the event classes were added successfully.  If an error occurs, a [`failed`](#failed) object will be returned.  Note that any classes that were added will remain, but processing of further events will stop.
 
-Possible reasons for failure include:
-* The application isn't registered
-* The `access_token` provided isn't valid
-* An `event` object is invalid
+Returns `200` if all events were added or updated successfully, or one of the following errors:
+
+|Status Code|Likely cause|
+|-----------|-----------|
+|400|Incorrectly formatted data|
+|401|Failed either transport authentication or application password protection|
+|404|Specified application not registered|
+
+Note that any classes that were added will remain, but processing of further events will stop.
 
 #### Example
 
-`x`
+*`curl -H "Content-Type: application/json" "http://192.168.1.110:8080/v2/events/app" -d '{ "events": [ { "event-id": "foo", "name": "Event Foo" } ] }'`*
 
     {
       "success": {}
