@@ -169,9 +169,9 @@ Returns `200` if all events were added or updated successfully, or one of the fo
 
 |Status Code|Likely cause|
 |-----------|-----------|
-|400|Incorrectly formatted data|
-|401|Failed either transport authentication or application password protection|
-|404|Specified application not registered|
+|`400`|Incorrectly formatted data or at least one `event` object missing an `event-id` parameter|
+|`401`|Transport authentication or application password protection mismatch|
+|`404`|Application `:appId` not registered|
 
 Note that any classes that were added will remain, but processing of further events will stop.
 
