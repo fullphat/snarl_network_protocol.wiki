@@ -111,12 +111,22 @@ Not currently implemented.  However, the hash algorithm, key hash and salt would
 
 # Displaying a notification
 
+Notifications are created by `POST`ing to the `/v2/notifications/` endpoint, passing the application identifier and event identifier to use in the URI, and details about the notification itself in the request body.
 
 ## Examples
 
-Using an icon that's stored on the machine displaying the notification:
+Let's say we have an application registered as `app` with an event called `foo`.  We can create a simple notification as follows:
 
-`curl -H "Content-Type: application/json" "http://server:8080/v2/notifications" -d '{ "title": "Hello, world!", "icon": "c:/icons/home.png" }'`
+**curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications/app/foo" -d '{ "title": "Hello, world!" }'**
+
+    {
+      "success": {
+        "id": "dc506c1b-bab8-4bdc-b8bb-ebf91a53366c"
+      }
+
+And the same notification, but using an icon that's stored on the machine displaying the notification:
+
+`curl -H "Content-Type: application/json" "http://server:8080/v2/notifications/app/foo" -d '{ "title": "Hello, world!", "icon": "c:/icons/home.png" }'`
 
 
 # Advanced Techniques
@@ -131,5 +141,3 @@ By default, Windows 7 and above limits the ability for web servers to only be ab
 `netsh http add urlacl url=http://+:8080/ user=Everyone listen=yes`
 
 * Restart the listener by disabling it and then re-enabling it within Snarl.
-
-
