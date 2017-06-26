@@ -111,13 +111,15 @@ Not currently implemented.  However, the hash algorithm, key hash and salt would
 
 # Displaying a notification
 
-Notifications are created by `POST`ing to the `/v2/notifications/` endpoint, passing the application identifier and event identifier to use in the URI, and details about the notification itself in the request body.
+We saw above how to create a simple notification using the built-in Grampf application to handle it.  Normally however, you'll register an application, create events, and then generate notifications against that application and one of the events you've added.
+
+This is done by `POST`ing to the `/v2/notifications/` endpoint, passing the application identifier and event identifier to use in the URI, and details about the notification itself in the request body.
 
 ## Examples
 
 Let's say we have an application registered as `app` with an event called `foo`.  We can create a simple notification as follows:
 
-**curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications/app/foo" -d '{ "title": "Hello, world!" }'**
+**`curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications/app/foo" -d '{ "title": "Hello, world!" }'`**
 
     {
       "success": {
@@ -126,7 +128,7 @@ Let's say we have an application registered as `app` with an event called `foo`.
 
 And the same notification, but using an icon that's stored on the machine displaying the notification:
 
-`curl -H "Content-Type: application/json" "http://server:8080/v2/notifications/app/foo" -d '{ "title": "Hello, world!", "icon": "c:/icons/home.png" }'`
+**`curl -H "Content-Type: application/json" "http://server:8080/v2/notifications/app/foo" -d '{ "title": "Hello, world!", "icon": "c:/icons/home.png" }'`**
 
 
 # Advanced Techniques
