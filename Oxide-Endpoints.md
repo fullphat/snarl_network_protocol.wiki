@@ -177,7 +177,7 @@ Note that any classes that were added will remain, but processing of further eve
 
 #### Example
 
-*`curl -H "Content-Type: application/json" "http://192.168.1.110:8080/v2/events/app" -d '{ "events": [ { "event-id": "foo", "name": "Event Foo" } ] }'`*
+**`curl -H "Content-Type: application/json" "http://192.168.1.110:8080/v2/events/app" -d '{ "events": [ { "event-id": "foo", "name": "Event Foo" } ] }'`**
 
     {
       "success": {}
@@ -247,21 +247,36 @@ Possible reasons for failure include:
 
 
 ## `/notifications`
-Manages notifications.
+This endpoint manages notifications.
 
-### `POST` `/notifications`
+            // POST    /v2/notifications/:appId[/:eventId]
+            // GET     /v2/notifications/:appId[/:eventId]
+            // GET     /v2/notifications/:guid
+            // DELETE  /v2/notifications/:guid
+
+
+|Method|Function|Description|
+|------|--------|-----------|
+|`POST`|[`/notifications/[:appId[/:eventId]]`](#x)|Displays a notification|
+
+### `POST` `/notifications/[:appId[/:eventId]]`
 Creates a new notification.
 
-#### Arguments
+#### Path Arguments
 
-|Name|Required|Description|
-|--------------|--------|-----------|
-|`app-id`|Required|The application id of a previously registered application|
+|Name|Status|Description|
+|----|------|-----------|
+|`:appId`|Optional|Application identifier.|
+|`:eventId`|Optional|Event identifier.|
+
+#### Data Arguments
+
+|Name|Status|Description|
+|----|------|-----------|
 |`callback-dismissed`|Optional|A (managed callback) to process if the user dismisses the notification|
 |`callback-expired`|Optional|A (managed callback) to process if the notification expires without any user interaction|
 |`callback-invoked`|Optional|A (managed callback) to process if the user invokes the notification|
 |`duration`|Optional|The number of seconds the notification should be displayed on-screen for|
-|`event`|Optional|The event identifier to use or "" to use the default event.  Using the default event is not recommended - see the (developer guidelines) for more details|
 |`icon`|Optional*|The notification icon - this can be any (standard Snarl icon)|
 |`password`|Optional|Password used during application registration, if one was provided|
 |`priority`|Optional|The notification priority - can be one of `urgent`, `high`, `normal`, `low` or `ad hoc`|
@@ -273,6 +288,8 @@ Creates a new notification.
 #### Notes
 * One of `title`, `text` or `icon` must be provided.
 * If the application was registered using a password, the same password must be included.  Use of passwords is highly recommended, see the (security) section for more information.
+* Using the default event is not recommended - see the (developer guidelines) for more details|
+
 
 #### Example
     {
