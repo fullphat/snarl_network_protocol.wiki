@@ -79,7 +79,7 @@ An array of [`application`](#application) objects.  This is returned by `GET` `/
             "last_registered": "Sun, 11 Mar 2018 14:26:11 GMT",
             "is_authorised": true,
             "is_secured": true,
-            "icon": "Q:\\My Documents\\foo.png"
+            "icon": "C:\\foo.png"
           },
           ...
         ]
