@@ -35,7 +35,7 @@ Used when calling `POST` `/apps` to register an application, and returned by eit
 
 ### Example
 
-`curl "http://192.168.1.110:8080/v2/apps/foo.bar"`
+`curl "http://192.168.1.1:8080/v2/apps/foo.bar"`
 
     {
       "meta": {
