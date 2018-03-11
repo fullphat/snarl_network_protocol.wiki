@@ -6,7 +6,7 @@
 |[`applications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#applications)|Contains an array of [`application`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#application) objects
 |[`event`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#event)|Describes a single event class|
 |[`events`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#events)|Contains an array of [`event`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#event) objects
-|[`failed`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#failed)|General failure response|
+|[`meta`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#meta)|Response metadata|
 |[`notification`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#notification)|Describes a particular notification|
 |[`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#notifications)|Contains a list of [`notification`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#notification) objects
 |[`success`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#success)|General success response|
@@ -34,6 +34,27 @@ An array of [`application`](#application) objects.  This is returned by `GET` `/
 
 ***
 
+## `data`
+Returned as part of the standard response message.  This object will contain content relevant to the function that was called.  Note that the object will _always_ be present, but may be empty.
+
+### Example
+
+With `id` integer 528:
+
+    {
+      "data": {
+        "id": 528
+      }
+    }
+
+Nothing to return:
+
+    {
+      "data": {}
+    }
+
+***
+
 ## `event`
 An `event` object describes a single event class.  These are typically used when calling `POST` `/events` to add one or more events to an application registration.
 
@@ -56,21 +77,23 @@ An `events` object describes one or more event classes.  This object is passed t
 
 ***
 
-## `failed`
-A failed request returns a single `failed` object containing the following parameters:
+## `meta`
+Returned as part of the standard Oxide response message:
 
 |Item|Type|Description|
 |----|----|-----------|
-|`error_number`|Int|the HTTP status code as an integer|
-|`error_text`|String|the HTTP status code as human-readable text|
-|`hint`|String|further explanation of what went wrong|
+|`code`|Int|the HTTP status code as an integer|
+|`text`|String|the HTTP status code as human-readable text|
+|`reason`|String|further explanation of what went wrong|
+
+Note that `reason` may not be present if there is no further explanation available.
 
 ### Example
 
     {
-      "failed": {
-        "error_number": 404,
-        "error_text": "NotFound",
+      "meta": {
+        "code": 404,
+        "text": "NotFound",
         "reason": "Application '\"foo\"' isn't registered."
       }
     }
@@ -167,23 +190,3 @@ A `notifications` object contains an array of `notification` objects.
       }
     ]
 
-***
-
-## `success`
-A successful request returns a single `success` object.  This object will contain content relevant to the function that was called.  Note that the object will _always_ be present, but may be empty.
-
-### Example
-
-Success with `id` integer 528:
-
-    {
-      "success": {
-        "id": 528
-      }
-    }
-
-Success, but nothing to return:
-
-    {
-      "success": {}
-    }
