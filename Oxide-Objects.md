@@ -75,21 +75,19 @@ An array of [`application`](#application) objects.  This is returned by `GET` `/
         "code": 200,
         "text": "OK"
       },
-      "data": {
-        "applications": [
-          {
-            "app-id": "foo.bar",
-            "title": "Foo.Bar",
-            "type": "Application",
-            "first_registered": "Sat, 20 May 2017 22:16:45 GMT",
-            "last_registered": "Sun, 11 Mar 2018 14:26:11 GMT",
-            "is_authorised": true,
-            "is_secured": true,
-            "icon": "C:\\foo.png"
-          },
-          ...
-        ]
-      }
+      "data": [
+        {
+          "app-id": "foo.bar",
+          "title": "Foo.Bar",
+          "type": "Application",
+          "first_registered": "Sat, 20 May 2017 22:16:45 GMT",
+          "last_registered": "Sun, 11 Mar 2018 14:26:11 GMT",
+          "is_authorised": true,
+          "is_secured": true,
+          "icon": "C:\\foo.png"
+        },
+        ...
+      ]
     }
 
 ***
