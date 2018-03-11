@@ -106,7 +106,7 @@ And this on screen:
 
 ![L33t iconz](http://fullphat.net/docs/snphttp/hello_world_with_icon.png)
 
-Again, note the access token is the same one we used previously, but note that Snarl returns a different `id` this time.  This is the notification's unique identifier and, as we just created a new notification, we've got a new identifier.
+Note that Snarl returns a different `id` this time.  This is the notification's unique identifier and, as we just created a new notification, we've got a new identifier.
 
 
 # Authorisation
