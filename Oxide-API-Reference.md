@@ -31,10 +31,13 @@ All `POST` requests must set `Content-Type` to `application/json`.  Other than t
 * `DELETE` requests unregister applications, remove events and hide notifications
 
 ### Responses
-All responses follow a similar pattern to that of (SNP/HTTP v1) responses.  Two objects can be returned: either `success` or `failed`.
+Every request generates the same response.  The response will contain two objects:
+
+* [meta](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#meta) - which indicates whether the request was successful or not.  If the request was not successful, the meta object may contain an explanation of why it failed
+
+* [data](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#data) - contains information relevant to the request.  If the request was not successful, an empty data object will be returned
 
 # Objects
-Typically all responses will either contain a `success` object or a `failed` object. In the case of a `success` object being returned, this may contain other standard objects; in the case of a `failed` object being returned, this will contain details of exactly what went wrong.
 
 |Object|Description|
 |------|-----------|
@@ -57,7 +60,6 @@ The following endpoints are currently defined:
 | Endpoint|Description|
 | ------------- |-------------|
 | [`/apps`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Endpoints#apps)|Manages application registrations|
-| [`/authorise`](#authorise)|Generates an `access_token` that allows access to the rest of the API|
 | [`/events`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Endpoints#events)| Manages application event creations and deletions|
 | [`/notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Endpoints#notifications)|Manages notifications|
 | [`/info`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Endpoints#info)|Returns information about the running instance of Snarl|
