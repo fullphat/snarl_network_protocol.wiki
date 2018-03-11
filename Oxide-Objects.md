@@ -15,7 +15,7 @@
 
 
 ## `application`
-Used when calling `POST` `/apps` to register an application, and returned by either `GET` `/apps/:appId` or `GET` `/apps/` (as part of the returned `applications` object):
+Used when calling `POST` `/apps` to register an application, and returned by either `GET` `/apps/:appId` or `GET` `/apps/` (as part of the returned [`applications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#applications) object):
 
 ### `POST` Variant
 
