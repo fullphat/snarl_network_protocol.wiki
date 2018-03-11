@@ -10,6 +10,7 @@ At this time, version 2 is a developing specification.  We welcome contributions
 
 Oxide v2 was first introduced in Snarl 5.0 Beta 2.
 
+> ![Warning](http://fullphat.net/docs/icons/warning.png) **The response Oxide returns has changed in Snarl 5.0 Beta 6.**  Now, Oxide will return a standard response irrespective of whether the request succeeded or failed.  See Response for more details.
 
 ## Benefits
 
@@ -19,6 +20,7 @@ Compared to previous versions of SNP/HTTP, Oxide v2:
 * Will support authorisation
 * Defines a small number of endpoints
 * Uses JSON as the mechanism of choice for passing data back and forth
+* Provides a greater level of access to Snarl metadata than other transports (including Win32)
 
 ## Standards
 
