@@ -62,10 +62,6 @@ Used when calling `POST` `/apps` to register an application, and returned by eit
 ## `applications`
 An array of [`application`](#application) objects.  This is returned by `GET` `/apps`.
 
-|Parameter|Type|Description|
-|---------|----|-----------|
-|`applications`|Array|Array of [`application`](#application) objects|
-
 ### Example
 
 `curl "http://192.168.1.1:8080/v2/apps/"`
