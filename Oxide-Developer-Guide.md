@@ -142,7 +142,7 @@ Returns:
       }
     }
 
-Indicating that the application was successfully registered.  Note that the `data` object contains the corresponding `application` object for the registered application.
+Indicating that the application was successfully registered.  Note that the `data` object contains the corresponding [`application`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#application) object for the registered application.
 
 
 
