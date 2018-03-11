@@ -53,8 +53,12 @@ Now we've proven that Snarl's listening, let's display a notification:
 **`curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d '{ "title": "Hello, world!" }'`**
 
     {
-      "success": {
-        "id": "d2c23535-c52b-419b-a31f-95dd57ba1fe1"
+      "meta": {
+        "code": 201,
+        "text": "Created"
+      },
+      "data": {
+        "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
       }
     }
 
