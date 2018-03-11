@@ -30,8 +30,7 @@ Oxide enforces a number of standards in order to ensure a consistent approach.  
 * `GET` methods retrieve information
 * `DELETE` methods delete or remove artefacts
 * All `POST` methods must use `application/json` as the content type
-* The custom header `x-application-password` can be used to password-protect application registrations
-* The custom header `x-authorisation` will be used to authorise communication with Snarl
+* The custom header `oxide-authorisation` will be used to authorise communication with Snarl
 
 # Getting Started
 Most applications will use an existing wrapper library in the language of your choice, but it's important to familiarise yourself with the underlying API HTTP methods first.
