@@ -121,7 +121,7 @@ Note that Snarl returns a different `id` this time.  This is the notification's 
 
 Snarl R5.0 only needs an application to be registered once rather than each time Snarl is launched.  Applications are registered by `POST`ing an Oxide `application` object to Snarl.  Let's say we want to register application `foo.bar` with Snarl:
 
-`**curl -H "Content-Type: application/json" "http://192.168.1.1:8080/v2/apps" -d "{ \"app-id\": \"foo.bar\", \"title\": \"Foo.Bar\" }"**`
+**`curl -H "Content-Type: application/json" "http://192.168.1.1:8080/v2/apps" -d "{ \"app-id\": \"foo.bar\", \"title\": \"Foo.Bar\" }"`**
 
 Returns:
 
@@ -130,12 +130,19 @@ Returns:
         "code": 201,
         "text": "Created"
       },
-      "data": {
-        "app-id": "foo.bar"
+    "data": {
+        "app-id": "foo.bar",
+        "title": "Foo.Bar",
+        "type": "Application",
+        "first_registered": "Sun, 11 Mar 2018 19:05:21 GMT",
+        "last_registered": "Sun, 11 Mar 2018 19:05:21 GMT",
+        "is_authorised": true,
+        "is_secured": false,
+        "icon": "C:\\Users\\foo\\AppData\\Local\\Temp\\b5753472-8fb7-42c4-949d-df80ef025bfd.png"
       }
     }
 
-Indicating that the application was successfully registered.  Note that the `data` object represents the corresponding `application` object for the registered application.
+Indicating that the application was successfully registered.  Note that the `data` object contains the corresponding `application` object for the registered application.
 
 
 
