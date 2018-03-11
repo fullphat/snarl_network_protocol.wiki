@@ -119,7 +119,7 @@ Note that Snarl returns a different `id` this time.  This is the notification's 
 
 # Registering an application
 
-Snarl R5.0 only needs an application to be registered once rather than each time Snarl is launched.  Applications are registered by `POST`ing an Oxide `application` object to Snarl.  Let's say we want to register application `foo.bar` with Snarl:
+Snarl R5.0 only needs an application to be registered once rather than each time Snarl is launched.  Applications are registered by `POST`ing an Oxide [`registration`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#registration) object to Snarl.  Let's say we want to register application `foo.bar` with Snarl:
 
 **`curl -H "Content-Type: application/json" "http://192.168.1.1:8080/v2/apps" -d "{ \"app-id\": \"foo.bar\", \"title\": \"Foo.Bar\" }"`**
 
@@ -142,7 +142,7 @@ Returns:
       }
     }
 
-Indicating that the application was successfully registered.  Note that the `data` object contains the corresponding [`application`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#application) object for the registered application.
+Indicating that the application was successfully registered.  Note that the `data` object in the response contains the corresponding [`application`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#application) object for the registered application.
 
 
 
