@@ -30,8 +30,12 @@ Used when calling `POST` `/apps` to register an application, and returned by eit
 |Parameter|Type|Description|
 |---------|----|-----------|
 |`app-id`|String|The application identifier|
+|`first_registered`|String|Date and time when the application was first registered with Snarl, in ISO format|
+|`icon`|String|Path to the application's icon|
+|`is_authorised`|Bool|Whether or not the application is authorised to display notifications|
+|`is_secured`|Bool|Whether or not the application is password-protected|
 |`title`|String|The name of the application as displayed to the end user|
-|`icon`|String|The icon to use, which can be any (standard icon type)|
+|`type`|String|The registration type, which can be either `application` or `extension`|
 
 ### Example
 
