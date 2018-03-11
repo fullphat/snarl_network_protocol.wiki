@@ -10,22 +10,13 @@
 |[`meta`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#meta)|Response metadata|
 |[`notification`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#notification)|Describes a particular notification|
 |[`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#notifications)|Contains a list of [`notification`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#notification) objects
+|[`registration`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#registration)|Provides information about an application to be registered|
 
 ***
 
 
 ## `application`
-Used when calling `POST` `/apps` to register an application, and returned by either `GET` `/apps/:appId` or `GET` `/apps/` (as part of the returned [`applications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#applications) object):
-
-### `POST` Variant
-
-|Parameter|Type|Description|
-|---------|----|-----------|
-|`app-id`|String|Required.  The application identifier|
-|`title`|String|Required.  The name of the application as displayed to the end user|
-|`icon`|String|Recommended.  The icon to use, which can be any (standard icon type)|
-
-### `GET` Variant
+Returned by either `GET` `/apps/:appId` or `GET` `/apps/` (as part of the returned [`applications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#applications) object):
 
 |Parameter|Type|Description|
 |---------|----|-----------|
@@ -243,3 +234,18 @@ A `notifications` object contains an array of `notification` objects.
         "priority": 0
       }
     ]
+
+***
+
+## `registration`
+Used when calling `POST` `/apps` to register an application:
+
+|Parameter|Type|Description|
+|---------|----|-----------|
+|`app-id`|String|Required.  The application identifier|
+|`title`|String|Required.  The name of the application as displayed to the end user|
+|`icon`|String|Recommended.  The icon to use, which can be any (standard icon type)|
+
+### Example
+
+curl -H "Content-Type: application/json" "http://192.168.1.1:8080/v2/apps" -d "{ \"app-id\": \"foo.bar\", \"title\": \"Foo.Bar\" }"
