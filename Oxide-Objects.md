@@ -21,9 +21,9 @@ Used when calling `POST` `/apps` to register an application, and returned by eit
 
 |Parameter|Type|Description|
 |---------|----|-----------|
-|`app-id`|String|The application identifier|
-|`title`|String|The name of the application as displayed to the end user|
-|`icon`|String|The icon to use, which can be any (standard icon type)|
+|`app-id`|String|Required.  The application identifier|
+|`title`|String|Required.  The name of the application as displayed to the end user|
+|`icon`|String|Recommended.  The icon to use, which can be any (standard icon type)|
 
 ### `GET` Variant
 
@@ -35,7 +35,23 @@ Used when calling `POST` `/apps` to register an application, and returned by eit
 
 ### Example
 
+`curl "http://192.168.1.110:8080/v2/apps/foo.bar"`
 
+    {
+      "meta": {
+        "code": 200,
+        "text": "OK"
+      },
+      "data": {
+        "app-id": "foo.bar",
+        "title": "Foo.Bar",
+        "type": "Application",
+        "first_registered": "Thu, 08 Mar 2018 17:49:53 GMT",
+        "is_authorised": true,
+        "is_secured": true,
+        "icon": "C:\\foo.png"
+      }
+    }
 
 ***
 
