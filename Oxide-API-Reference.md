@@ -33,9 +33,31 @@ All `POST` requests must set `Content-Type` to `application/json`.  Other than t
 ### Responses
 Every request generates the same response.  The response will contain two objects:
 
-* [meta](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#meta) - which indicates whether the request was successful or not.  If the request was not successful, the meta object may contain an explanation of why it failed
+* [`meta`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#meta) - which indicates whether the request was successful or not.  If the request was not successful, the meta object may contain an explanation of why it failed
 
-* [data](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#data) - contains information relevant to the request.  If the request was not successful, an empty data object will be returned
+* [`data`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#data) - contains information relevant to the request.  If the request was not successful, an empty data object will be returned
+
+#### Example Success Response
+
+    {
+      "meta": {
+        "code": 201,
+        "text": "Created"
+      },
+      "data": {
+        "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
+      }
+
+#### Example Failure Response
+
+    {
+      "meta": {
+        "code": 404,
+        "text": "NotFound",
+        "reason": "Application 'foo.bar' isn't registered."
+      },
+      "data": {}
+    }
 
 # Objects
 
