@@ -15,13 +15,27 @@
 
 
 ## `application`
-Used when calling `POST` `/apps` to register an application.
+Used when calling `POST` `/apps` to register an application, and returned by either `GET` `/apps/:appId` or `GET` `/apps/` (as part of the returned `applications` object):
+
+### `POST` Variant
 
 |Parameter|Type|Description|
 |---------|----|-----------|
 |`app-id`|String|The application identifier|
 |`title`|String|The name of the application as displayed to the end user|
 |`icon`|String|The icon to use, which can be any (standard icon type)|
+
+### `GET` Variant
+
+|Parameter|Type|Description|
+|---------|----|-----------|
+|`app-id`|String|The application identifier|
+|`title`|String|The name of the application as displayed to the end user|
+|`icon`|String|The icon to use, which can be any (standard icon type)|
+
+### Example
+
+
 
 ***
 
@@ -31,6 +45,30 @@ An array of [`application`](#application) objects.  This is returned by `GET` `/
 |Parameter|Type|Description|
 |---------|----|-----------|
 |`applications`|Array|Array of [`application`](#application) objects|
+
+### Example
+
+    {
+      "meta": {
+        "code": 200,
+        "text": "OK"
+      },
+      "data": {
+        "applications": [
+          {
+            "app-id": "foo.bar",
+            "title": "Foo.Bar",
+            "type": "Application",
+            "first_registered": "Sat, 20 May 2017 22:16:45 GMT",
+            "last_registered": "Sun, 11 Mar 2018 14:26:11 GMT",
+            "is_authorised": true,
+            "is_secured": true,
+            "icon": "Q:\\My Documents\\foo.png"
+          },
+          ...
+        ]
+      }
+    }
 
 ***
 
@@ -189,4 +227,3 @@ A `notifications` object contains an array of `notification` objects.
         "priority": 0
       }
     ]
-
