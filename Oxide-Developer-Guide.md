@@ -73,8 +73,12 @@ Firstly, we're talking to the [`notifications`](https://github.com/fullphat/snar
 Snarl responds with:
 
     {
-      "success": {
-        "id": "d2c23535-c52b-419b-a31f-95dd57ba1fe1"
+      "meta": {
+        "code": 201,
+        "text": "Created"
+      },
+      "data": {
+        "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
       }
     }
 
@@ -89,7 +93,11 @@ This generates probably one of the most simplest notifications you can create, b
 Gives us this back from Snarl:
 
     {
-      "success": {
+      "meta": {
+        "code": 201,
+        "text": "Created"
+      },
+      "data": {
         "id": "2d381ea2-7002-48f5-8d0f-d25543b97a2d"
       }
     }
@@ -103,7 +111,7 @@ Again, note the access token is the same one we used previously, but note that S
 
 # Authorisation
 
-Not currently implemented.  However, the hash algorithm, key hash and salt would be passed in the `oxide-authorisation` header of each request if the transport is password-protected.  This would use the same format as SNP 3.1.
+**Not currently implemented.**  However, the hash algorithm, key hash and salt would be passed in the `oxide-authorisation` header of each request if the transport is password-protected.  This would use the same format as SNP 3.1.
 
 ### Example
 
