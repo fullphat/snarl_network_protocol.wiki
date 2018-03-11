@@ -64,6 +64,8 @@ An array of [`application`](#application) objects.  This is returned by `GET` `/
 
 ### Example
 
+`curl "http://192.168.1.1:8080/v2/apps/"`
+
     {
       "meta": {
         "code": 200,
