@@ -1,15 +1,15 @@
-##Introduction
+## Introduction
 The Growl Network Transport Protocol, or GNTP, is a protocol to allow two-way communication between applications and centralized notification systems such as Growl for Mac OS X and to allow two-way communication between two machines running centralized notification systems for notification forwarding purposes.
 
-##Communication Overview
+## Communication Overview
 An application MUST first REGISTER with the notification system. This registration will communicate the application's name, the notifications it may send, and details on those notifications. Requests to NOTIFY with information not corresponding to a previously registered application/notification pair will be ignored.
 
-##After REGISTERing, the application may at any time send NOTIFY requests. A NOTIFY request includes the information to be displayed, including title, text, and icon of the notification, and may also include hints to the display server, as detailed below.
+## After REGISTERing, the application may at any time send NOTIFY requests. A NOTIFY request includes the information to be displayed, including title, text, and icon of the notification, and may also include hints to the display server, as detailed below.
 
-##General Message Structure
+## General Message Structure
 GNTP messages follow a structured plain text format with lines separated by <CRLF>, similar to MIME headers.
 
-##GNTP Information Line
+## GNTP Information Line
 The first line of the message MUST include the protocol identifier, version, message type, encryption algorithm id, and optionally, the key hash algorithm id, key hash, and salt:
 
     GNTP/<version> <messagetype> <encryptionAlgorithmID>[:<ivValue>][ <keyHashAlgorithmID>:<keyHash>.<salt>]
@@ -41,7 +41,7 @@ NOTE: <keyHashAlgorithm>, <keyHash>, and <salt> are not normally required for re
 
 The GNTP information line is followed by a <CRLF> and then any message headers.
 
-##Header Value Data Types
+## Header Value Data Types
 Message headers MUST be in the format:
 
 Header-Name: value
@@ -92,9 +92,9 @@ An additional end-of-message semaphore is also required in certain cases. See th
 Requests
 As of v1.0, the only allowed values for <messagetype> in requests are:
 
-*REGISTER
-*NOTIFY
-*SUBSCRIBE
+* REGISTER
+* NOTIFY
+* SUBSCRIBE
 
 For each message type, the following headers are defined:
 
