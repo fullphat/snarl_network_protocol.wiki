@@ -4,7 +4,7 @@ The Growl Network Transport Protocol, or GNTP, is a protocol to allow two-way co
 ## Communication Overview
 An application MUST first REGISTER with the notification system. This registration will communicate the application's name, the notifications it may send, and details on those notifications. Requests to NOTIFY with information not corresponding to a previously registered application/notification pair will be ignored.
 
-## After REGISTERing, the application may at any time send NOTIFY requests. A NOTIFY request includes the information to be displayed, including title, text, and icon of the notification, and may also include hints to the display server, as detailed below.
+After REGISTERing, the application may at any time send NOTIFY requests. A NOTIFY request includes the information to be displayed, including title, text, and icon of the notification, and may also include hints to the display server, as detailed below.
 
 ## General Message Structure
 GNTP messages follow a structured plain text format with lines separated by <CRLF>, similar to MIME headers.
