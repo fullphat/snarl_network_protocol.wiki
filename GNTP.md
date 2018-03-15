@@ -1,47 +1,47 @@
-Introduction
+##Introduction
 The Growl Network Transport Protocol, or GNTP, is a protocol to allow two-way communication between applications and centralized notification systems such as Growl for Mac OS X and to allow two-way communication between two machines running centralized notification systems for notification forwarding purposes.
 
-Communication Overview
+##Communication Overview
 An application MUST first REGISTER with the notification system. This registration will communicate the application's name, the notifications it may send, and details on those notifications. Requests to NOTIFY with information not corresponding to a previously registered application/notification pair will be ignored.
 
-After REGISTERing, the application may at any time send NOTIFY requests. A NOTIFY request includes the information to be displayed, including title, text, and icon of the notification, and may also include hints to the display server, as detailed below.
+##After REGISTERing, the application may at any time send NOTIFY requests. A NOTIFY request includes the information to be displayed, including title, text, and icon of the notification, and may also include hints to the display server, as detailed below.
 
-General Message Structure
+##General Message Structure
 GNTP messages follow a structured plain text format with lines separated by <CRLF>, similar to MIME headers.
 
-GNTP Information Line
+##GNTP Information Line
 The first line of the message MUST include the protocol identifier, version, message type, encryption algorithm id, and optionally, the key hash algorithm id, key hash, and salt:
 
-GNTP/<version> <messagetype> <encryptionAlgorithmID>[:<ivValue>][ <keyHashAlgorithmID>:<keyHash>.<salt>]
+    GNTP/<version> <messagetype> <encryptionAlgorithmID>[:<ivValue>][ <keyHashAlgorithmID>:<keyHash>.<salt>]
 
 where GNTP is the name of the protocol and:
 
-<version>
+`<version>`
 The GNTP version number. Currently, the only supported version is '1.0'.
 
-<messagetype>
+`<messagetype>`
 Identifies the type of message. See 'Requests' and 'Responses' sections below for supported values
 
-<encryptionAlgorithmID>
+`<encryptionAlgorithmID>`
 Identifies the type of encryption used on the message. See 'Encryption' section below for supported values
 
-<ivValue>
+`<ivValue>`
 If the message is encrypted, this is the hex-encoded initialization value
 
-<keyHashAlgorithmID>
+`<keyHashAlgorithmID>`
 Identifies the type of hashing algorithm used. See 'Encryption' section below for supported values
 
-<keyHash>
+`<keyHash>`
 The hex-encoded hash of the key
 
-<salt>
+`<salt>`
 The hex-encoded salt value
 
 NOTE: <keyHashAlgorithm>, <keyHash>, and <salt> are not normally required for requests that originate on the local machine.
 
 The GNTP information line is followed by a <CRLF> and then any message headers.
 
-Header Value Data Types
+##Header Value Data Types
 Message headers MUST be in the format:
 
 Header-Name: value
@@ -79,8 +79,8 @@ Notification-Icon: x-growl-resource://6027F6C0-64AF-11DD-9779-EEDA55D89593
 Each <uniqueid> value will correspond to a binary section which follows all other data in the request. Each binary section should start with the 'Identifier' header/value, followed by a 'Length' header/value:
 
 
-Identifier: 6027F6C0-64AF-11DD-9779-EEDA55D89593
-Length: 1048
+    Identifier: 6027F6C0-64AF-11DD-9779-EEDA55D89593
+    Length: 1048
             
 where the value of 'Length' is the number of bytes of data. The 'Length' header should be followed by an empty <CRLF> line and then the binary data bytes, followed by another empty <CRLF> line.
 
@@ -92,9 +92,9 @@ An additional end-of-message semaphore is also required in certain cases. See th
 Requests
 As of v1.0, the only allowed values for <messagetype> in requests are:
 
-REGISTER
-NOTIFY
-SUBSCRIBE
+*REGISTER
+*NOTIFY
+*SUBSCRIBE
 
 For each message type, the following headers are defined:
 
