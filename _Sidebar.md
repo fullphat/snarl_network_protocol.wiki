@@ -17,7 +17,6 @@ Legacy Information
 * [SNP 2](SNP-2)
 * [SNP 3](SNP-3)
 
-
 Tutorials
 * [Subscribing to notifications](Subscribing-to-notifications)
 
@@ -25,6 +24,6 @@ Tools
 * [SNP Clients](clients)
 * [SNP Servers](servers)
 * [Debugging](debug-tools)
-
 * [SNP31send](SNP31send)
 * [snp31server.py](snp31server.py)
+
