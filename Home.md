@@ -33,7 +33,7 @@ Out-of-cycle responses, such as whether the notification expired or was actioned
 ## Protocol Versions
 There are various versions of SNP available, however only SNP 3.1 and Oxide* v2 are in active development.  Both of these will feature in Snarl R5.0, which itself is currently in Beta release.  New applications which are able to target Snarl R5.0 (that is, those which are suitable for use with beta software) are strongly encouraged to target SNP 3.1 or Oxide v2 if at all possible.
 
-_*Oxide is the new name for SNP/HTTP._
+> ![Info](http://fullphat.net/docs/icons/info.png) _*Oxide is the new name for SNP/HTTP._
 
 Previous versions of SNP will remain supported for now, however all but SNP 2.0 are deprecated:
 
@@ -69,4 +69,3 @@ A response is received _by_ a client _from_ a server in response to a previous r
 
 ### Out-of-Cycle
 These messages are just that: they can be received at any time due to the asynchronous nature of when a notification may expire, or when the user may react to a notification.  Out-of-cycle messages may be received on a listening TCP port or `POST`ed to a URL, either of which is specified by the client when the request that created the notification was sent.  Out of cycle messages do not need to be responded to.
-
