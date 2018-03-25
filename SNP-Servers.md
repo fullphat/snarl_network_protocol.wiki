@@ -2,5 +2,4 @@
 
 ### Platform-agnostic
 
-* .py
-
+* [snp31server.py](snp31server.py)
