@@ -25,5 +25,4 @@ Tools
 * [SNP Servers](SNP-Servers)
 * [Debugging](SNP-Debugging)
 * [SNP31send](SNP31send)
-* [snp31server.py](snp31server.py)
 
