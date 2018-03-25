@@ -1,5 +1,5 @@
-.
+The following will accept incoming SNP requests.  
 
-### Platform-agnostic
+### macOS and Linux
 
 * [snp31server.py](snp31server.py)
