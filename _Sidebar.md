@@ -12,7 +12,7 @@ Oxide (SNP/HTTP)
 * [Objects](Oxide-Objects)
 * [Advanced Topics](Oxide-HTTP-Advanced-Topics)
 
-Legacy Information
+Legacy Docs
 * [SNP 1](SNP-1)
 * [SNP 2](SNP-2)
 * [SNP 3](SNP-3)
@@ -24,5 +24,3 @@ Tools
 * [SNP Clients](SNP-Clients)
 * [SNP Servers](SNP-Servers)
 * [Debugging](SNP-Debugging)
-* [SNP31send](SNP31send)
-
