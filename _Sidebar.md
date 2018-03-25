@@ -21,9 +21,9 @@ Tutorials
 * [Subscribing to notifications](Subscribing-to-notifications)
 
 Tools
-* [SNP Clients](clients)
-* [SNP Servers](servers)
-* [Debugging](debug-tools)
+* [SNP Clients](SNP-Clients)
+* [SNP Servers](SNP-Servers)
+* [Debugging](SNP-Debugging)
 * [SNP31send](SNP31send)
 * [snp31server.py](snp31server.py)
 
