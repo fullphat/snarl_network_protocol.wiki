@@ -10,5 +10,6 @@ Not surprisingly, SNP clients allow you to generate notifications using SNP.  Ty
 
 ### BeOS (Haiku)
 
-* BeSnarlNotify
+* [BeSnarlNotify](BeSnarlNotify)
+
 
