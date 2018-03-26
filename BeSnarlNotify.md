@@ -13,7 +13,7 @@ You can find BeSnarlNotify [here](https://sourceforge.net/projects/snarlwin/file
 
 Launch BeSnarlNotify from the terminal using:
 
-    BeSnarlNotify {args}
+    BeSnarlNotify [-a appId] [-b body] [-h host] [-i icon] [-l callback] [-p port] [-t title] [-w password] [--noreg] [--quiet] [--verbose]
 
 ## Supported Arguments
 
