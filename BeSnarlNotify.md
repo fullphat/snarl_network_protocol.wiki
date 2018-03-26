@@ -20,14 +20,16 @@ Launch BeSnarlNotify from the terminal using:
 |Switch|Description|
 |----|-----------|
 |`-a`|Application Identifier.  If not specified, `net.fullphat.besnarlnotify` will be used.|
-|`-h`|Host name or IP address to send the notification to.  If not specified, `localhost` will be used.|
-|`-p`|Port to send the notification to.  If not specified, port 9889 will be used.|
-|`-t`|Notification title.|
 |`-b`|Notification body text.|
+|`-h`|Host name or IP address to send the notification to.  If not specified, `localhost` will be used.|
 |`-i`|Notification icon.|
-|`--verbose`|Causes the returned message to be displayed on the screen.|
-|`--quiet`|Suppresses screen output.|
-
+|`-l`|Callback.|
+|`-p`|Port to send the notification to.  If not specified, port 9888 will be used.|
+|`-t`|Notification title.|
+|`-w`|Password to use.  **Note:** if you use a password, you _must_ use the same password each time you run BeSnarlNotify.|
+|`--noreg`|Causes only the NOTIFY command to be sent.|
+|`--q`, `--quiet`|Suppresses screen output.|
+|`--v`, `--verbose`|Causes the returned message to be displayed on the screen.|
 
 
 
