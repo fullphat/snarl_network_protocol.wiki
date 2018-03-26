@@ -11,7 +11,7 @@ You can find BeSnarlNotify [here](https://sourceforge.net/projects/snarlwin/file
 
 ## Running
 
-Launch BeSnarlNotify from a terminal using:
+Launch BeSnarlNotify from the terminal using:
 
     BeSnarlNotify {args}
 
