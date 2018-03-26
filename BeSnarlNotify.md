@@ -17,11 +17,16 @@ Launch BeSnarlNotify from a terminal using:
 
 ## Supported Arguments
 
-|-|-|
+|Switch|Description|
+|----|-----------|
 |-a|Application Identifier.  If not specified, `net.fullphat.besnarlnotify` will be used.|
 |-h|Host name or IP address to send the notification to.  If not specified, `localhost` will be used.|
 |-p|Port to send the notification to.  If not specified, port 9889 will be used.|
-
+|-t|Notification title.|
+|-b|Notification body text.|
+|-i|Notification icon.|
+|--verbose|Causes the returned message to be displayed on the screen.|
+|--quiet|Suppresses screen output.|
 
 
 
