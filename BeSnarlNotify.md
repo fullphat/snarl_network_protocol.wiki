@@ -31,5 +31,7 @@ Launch BeSnarlNotify from the terminal using:
 |`--q`, `--quiet`|Suppresses screen output.|
 |`--v`, `--verbose`|Causes the returned message to be displayed on the screen.|
 
+## Feedback and Support
 
-
+If you're having problems with BeSnarlNotify, have suggestions for improving it, or would like to contribute code updates, please raise a [support ticket](https://github.com/fullphat/snarl_network_protocol/issues).
+ 
