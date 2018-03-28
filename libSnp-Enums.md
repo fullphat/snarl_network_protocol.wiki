@@ -1,5 +1,5 @@
 
-## Commands
+## `Commands`
 Defines the various commands that can be issued as part of a [`SNP31Request`](snpLib-SNP31-Request-Class).
 
 ```C#
@@ -17,7 +17,7 @@ public enum Commands
 
 
 
-## ConnectionStatus
+## `ConnectionStatus`
 Indicates where in the connection establishment sequence we are.
 
 ```C#
@@ -34,7 +34,7 @@ public enum ConnectionStatus
 }
 ```
 
-## HashTypes
+## `HashTypes`
 Defines the hashing algorithms that can be used.
 
 ```C#
@@ -49,7 +49,7 @@ public enum HashTypes
 }
 ```
 
-## ResponseTypes
+## `ResponseTypes`
 Identifies what type of response a particular [`SNP31Response`](snpLib-SNP31-Response-Class) represents.
 
 
@@ -66,7 +66,7 @@ public enum ResponseTypes
 ```
 
 
-## StatusCodes
+## `StatusCodes`
 Standard Snarl status codes.
 
 
