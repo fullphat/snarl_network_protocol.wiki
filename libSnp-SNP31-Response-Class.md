@@ -16,6 +16,6 @@ None.
 
 ## See Also
 * [Overview](libSnp)
-* [SNP31Request](libSnp-SNP31Request-Class)
-* [SNP31Response](libSnp-SNP31Response-Class)
+* [SNP31Request](libSnp-SNP31-Request-Class)
+* [SNP31Response](libSnp-SNP31-Response-Class)
 * [Enums](libSnp-Enums)
