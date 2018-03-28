@@ -28,6 +28,8 @@ public SNP31Response SendTo(IPEndPoint endpoint)
 |`ipAddress`|A completed [IPAddress](https://msdn.microsoft.com/en-us/library/system.net.ipaddress(v=vs.110).aspx) object to send the request to.|
 |`endPoint`|A completed [IPEndPoint](https://msdn.microsoft.com/en-us/library/system.net.ipendpoint(v=vs.110).aspx) object to send the request to.|
 
+#### Return Value
+Returns a completed [SNP31Response](libSnp-SNP31Response-Class) that contains the result of the request.
 
 
 ## See Also
