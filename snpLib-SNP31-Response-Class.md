@@ -7,9 +7,9 @@ This class wraps a [Snarl Network Protocol 3.1 response](SNP-3.1#response-struct
 |----|----|-----------|
 |Content|`Dictionary<string,string>`|Provides access to the response content, if any was provided.|
 |Reason|`string`|Human-readable text providing more context around the response.|
-|StatusCode|`StatusCodes`|The returned status code.  See the [StatusCodes]() enum.|
+|StatusCode|`StatusCodes`|The returned status code.  See the [`StatusCodes`]() enum.|
 |Success|`bool`|Indicates success or failure.  This is shorthand for testing if `StatusCode` is either `Success` or `UserIsAway`.|
-|Type|`ResponseTypes`|The type of response.  See the [ResponseTypes]() enum.|
+|Type|`ResponseTypes`|The type of response.  See the [`ResponseTypes`]() enum.|
 
 ## Methods
 None.
