@@ -1,4 +1,4 @@
 
 |Language|Libraries|
 |--------|---------|
-|Microsoft .net|[libSnp](libSNP)|
+|Microsoft .net|[libSnp](libSnp)|
