@@ -31,7 +31,7 @@ A SNP request is issued by calling is `SendTo()` method.  This returns a `SNP31R
 * [SNP31Response Class](snpLib-SNP31-Response-Class)
 
 ### Protocols Supported
-Currently only SNP 3.1 is supported.  Older protocols may be added over time.
+Currently only SNP 3.1 is supported.  Other protocols may be added over time.
 
 ### Examples
 This repository contains a number of libSnp examples, Chat-o-licious! and CommandLineSender being two.
