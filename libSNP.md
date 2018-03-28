@@ -1,4 +1,3 @@
-## libSNP
 A drop-in Snarl Network Protocol library for .net applications.
 
 ### Installing
