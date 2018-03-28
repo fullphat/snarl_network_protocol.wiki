@@ -1,6 +1,6 @@
 
 ## `Commands`
-Defines the various commands that can be issued as part of a [`SNP31Request`](snpLib-SNP31-Request-Class).
+Defines the various commands that can be issued as part of a [`SNP31Request`](libSnp-SNP31Request-Class).
 
 ```C#
 public enum Commands
