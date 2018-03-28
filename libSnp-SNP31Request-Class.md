@@ -1,5 +1,5 @@
 ## Synopsis
-Wraps a [Snarl Network Protocol 3.1 request](SNP-3.1#request-structure).
+Wraps a [Snarl Network Protocol 3.1 request](SNP-3.1#request-structure). This class cannot be created natively; instead it is returned in response to the various `SNP31.xRequest()` methods.
 
 ## Properties
 
