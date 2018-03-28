@@ -25,10 +25,10 @@ A SNP request is issued by calling is `SendTo()` method.  This returns a `SNP31R
 ### Objects
 
 * [Enums](snpLib-Enums)
-* [Lib Class](snpLib-Lib-Class)
-* [SNP31 Class](snpLib-SNP31-Class)
-* [SNP31Request Class](snpLib-SNP31-Request-Class)
-* [SNP31Response Class](snpLib-SNP31-Response-Class)
+* [`Lib` class](snpLib-Lib-Class)
+* [`SNP31` class](snpLib-SNP31-Class)
+* [`SNP31Request` class](snpLib-SNP31-Request-Class)
+* [`SNP31Response` class](snpLib-SNP31-Response-Class)
 
 ### Protocols Supported
 Currently only SNP 3.1 is supported.  Other protocols may be added over time.
