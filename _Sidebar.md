@@ -12,16 +12,16 @@ Oxide (SNP/HTTP)
 * [Objects](Oxide-Objects)
 * [Advanced Topics](Oxide-HTTP-Advanced-Topics)
 
-Legacy Docs
-* [SNP 1](SNP-1)
-* [SNP 2](SNP-2)
-* [SNP 3](SNP-3)
-
-Tutorials
-* [Subscribing to notifications](Subscribing-to-notifications)
-
 Tools
 * [Clients](SNP-Clients)
 * [Servers](SNP-Servers)
 * [Libraries](SNP-Libraries)
 * [Debugging](SNP-Debugging)
+
+Tutorials
+* [Subscribing to notifications](Subscribing-to-notifications)
+
+Legacy Docs
+* [SNP 1](SNP-1)
+* [SNP 2](SNP-2)
+* [SNP 3](SNP-3)
