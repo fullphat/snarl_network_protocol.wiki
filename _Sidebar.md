@@ -21,6 +21,7 @@ Tutorials
 * [Subscribing to notifications](Subscribing-to-notifications)
 
 Tools
-* [SNP Clients](SNP-Clients)
-* [SNP Servers](SNP-Servers)
+* [Clients](SNP-Clients)
+* [Servers](SNP-Servers)
+* [Libraries](SNP-Libraries)
 * [Debugging](SNP-Debugging)
