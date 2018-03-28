@@ -16,7 +16,7 @@ You can download the latest version [here]().  After that, simply reference the 
 
 Using this library is very simple:
 
-```c#
+```C#
 SNP31Request registerMsg = SNP31.RegisterRequest(APPID, APPPWD, APPNAME, "");
 SNP31Response registerReply = registerMsg.SendTo(host, port);
 ```
