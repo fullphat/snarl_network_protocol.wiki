@@ -11,15 +11,19 @@ Wraps a [Snarl Network Protocol 3.1 request](SNP-3.1#request-structure). This cl
 
 ### SendTo()
 
+#### Syntax
+
 ```C#
 public SNP31Response SendTo(string host, int port)
 public SNP31Response SendTo(IPAddress ipAddress, int port)
 public SNP31Response SendTo(IPEndPoint endpoint)
 ```
 
+#### Arguments
+
 |Name|Description|
 |----|-----------|
-|`host`|The name or IP address of the server to send the request to.|
+|`host`|The name or IP address (in IPv4 dotted format) of the server to send the request to.|
 |`port`|The port number to send the request to.|
 |`ipAddress`|A completed [IPAddress](https://msdn.microsoft.com/en-us/library/system.net.ipaddress(v=vs.110).aspx) object to send the request to.|
 |`endPoint`|A completed [IPEndPoint](https://msdn.microsoft.com/en-us/library/system.net.ipendpoint(v=vs.110).aspx) object to send the request to.|
