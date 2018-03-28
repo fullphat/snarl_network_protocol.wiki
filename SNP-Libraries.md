@@ -1,4 +1,4 @@
 
-Libraries for SNP:
-
-* [libSnp](libSNP) - For .net
+|Language|Libraries|
+|--------|---------|
+|Microsoft .net|[libSnp](libSNP)|
