@@ -16,7 +16,7 @@ Wraps a [Snarl Network Protocol 3.1 request](SNP-3.1#request-structure). This cl
 ```C#
 public SNP31Response SendTo(string host, int port)
 public SNP31Response SendTo(IPAddress ipAddress, int port)
-public SNP31Response SendTo(IPEndPoint endpoint)
+public SNP31Response SendTo(IPEndPoint endPoint)
 ```
 
 #### Arguments
