@@ -1,5 +1,5 @@
 ## Synopsis
-This class wraps a [Snarl Network Protocol 3.1 response](SNP-3.1#response-structure).
+This class wraps a [Snarl Network Protocol 3.1 response](SNP-3.1#response-structure).  This class cannot be created natively; instead it is returned in response to `SNP31Request.SendTo()`.
 
 ## Properties
 
