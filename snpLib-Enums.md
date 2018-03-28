@@ -1,6 +1,6 @@
 
 ## Commands
-Defines the various commands that can be issued as part of a `SNP31Request`.
+Defines the various commands that can be issued as part of a [`SNP31Request`](snpLib-SNP31-Request-Class).
 
 ```C#
 public enum Commands
@@ -70,4 +70,3 @@ public enum ResponseTypes
 
 ## StatusCodes
 Standard Snarl status codes.
-
