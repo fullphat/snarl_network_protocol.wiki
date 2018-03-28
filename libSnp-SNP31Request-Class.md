@@ -5,7 +5,7 @@ Wraps a [Snarl Network Protocol 3.1 request](SNP-3.1#request-structure). This cl
 
 |Name|Type|Description|
 |----|----|-----------|
-|Command|`CommandTypes`|The type of request.  See the [`CommandTypes`](libSnp-enums#CommandTypes) enum.|
+|Command|`Commands`|The type of request.  See the [`Commands`](libSnp-enums#Commands) enum.|
 
 ## Methods
 None.
