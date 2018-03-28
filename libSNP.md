@@ -4,14 +4,6 @@ A drop-in Snarl Network Protocol library for .net applications.
 ### Installing
 You can download the latest version [here]().  After that, simply reference the dll in your .net application.
 
-### Objects
-
-* [Enums](snpLib-Enums)
-* [Lib Class](snpLib-Lib-Class)
-* [SNP31 Class](snpLib-SNP31-Class)
-* [SNP31Request Class](snpLib-SNP31-Request-Class)
-* [SNP31Response Class](snpLib-SNP31-Response-Class)
-
 ### Usage
 
 Using this library is very simple:
@@ -27,15 +19,21 @@ Or, in a single line:
 SNP31Response registerReply = SNP31.RegisterRequest(APPID, APPPWD, APPNAME, "").SendTo(host, port);
 ```
 
-
 SNP requests are encapsulated in the `SNP31Request` class.  You don't create a new `SNP31Request` however; instead you ask for a specific pre-populated request from the `SNP31` class.  Once you have your request, you can simply issue it, or you can customise certain aspects of it.
 
-* Create SNP31Request
-* Action it by calling `SendTo()`
-* This returns a SNP31Response
+A SNP request is issued by calling `SendTo()`, which returns a `SNP31Response` that indicates whether the request was sent successfully and, if so, may contain information relevant to the request.  You're free to send the same request multiple times.
+
+### Objects
+
+* [Enums](snpLib-Enums)
+* [Lib Class](snpLib-Lib-Class)
+* [SNP31 Class](snpLib-SNP31-Class)
+* [SNP31Request Class](snpLib-SNP31-Request-Class)
+* [SNP31Response Class](snpLib-SNP31-Response-Class)
 
 ### Protocols Supported
-
-* Currently only SNP 3.1
+Currently only SNP 3.1 is supported.  Older protocols may be added over time.
 
 ### Examples
+This repository contains a number of libSnp examples, Chat-o-licious! and CommandLineSender being two.
+
