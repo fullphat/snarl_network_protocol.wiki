@@ -21,6 +21,15 @@ SNP31Request registerMsg = SNP31.RegisterRequest(APPID, APPPWD, APPNAME, "");
 SNP31Response registerReply = registerMsg.SendTo(host, port);
 ```
 
+Or, in a single line:
+
+```C#
+SNP31Response registerReply = SNP31.RegisterRequest(APPID, APPPWD, APPNAME, "").SendTo(host, port);
+```
+
+
+SNP requests are encapsulated in the `SNP31Request` class.  You don't create a new `SNP31Request` however; instead you ask for a specific pre-populated request from the `SNP31` class.  Once you have your request, you can simply issue it, or you can customise certain aspects of it.
+
 * Create SNP31Request
 * Action it by calling `SendTo()`
 * This returns a SNP31Response
@@ -30,4 +39,3 @@ SNP31Response registerReply = registerMsg.SendTo(host, port);
 * Currently only SNP 3.1
 
 ### Examples
-
