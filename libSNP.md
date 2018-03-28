@@ -2,7 +2,7 @@
 A drop-in Snarl Network Protocol library for .net applications.
 
 ### Installing
-You can download the latest version [here]().  After that, simply reference the dll in your .net application.
+You can download the latest version [here](https://sourceforge.net/projects/snarlwin/files/SNP/Libraries/C%23/libSnp/).  After that, it's simply a case of referencing the dll in your .net application.
 
 ### Usage
 
@@ -36,4 +36,3 @@ Currently only SNP 3.1 is supported.  Older protocols may be added over time.
 
 ### Examples
 This repository contains a number of libSnp examples, Chat-o-licious! and CommandLineSender being two.
-
