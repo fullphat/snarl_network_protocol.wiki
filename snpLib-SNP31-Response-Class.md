@@ -1,5 +1,5 @@
 ## Quicklinks
-* [LibSnp](snpLib)
+* [Overview](snpLib)
 * [SNP31Request](snpLib-SNP31-Request-Class)
 * [SNP31Response](snpLib-SNP31-Response-Class)
 * [Enums](snpLib-SNP31-Enums)
