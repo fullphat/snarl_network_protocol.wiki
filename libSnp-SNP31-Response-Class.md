@@ -1,9 +1,3 @@
-## Quicklinks
-* [Overview](LibSnp)
-* [SNP31Request](LibSnp-SNP31Request-Class)
-* [SNP31Response](LibSnp-SNP31Response-Class)
-* [Enums](LibSnp-Enums)
-
 ## Synopsis
 This class wraps a [Snarl Network Protocol 3.1 response](SNP-3.1#response-structure).  This class cannot be created natively; instead it is returned in response to `SNP31Request.SendTo()`.
 
@@ -19,3 +13,9 @@ This class wraps a [Snarl Network Protocol 3.1 response](SNP-3.1#response-struct
 
 ## Methods
 None.
+
+## See Also
+* [Overview](libSnp)
+* [SNP31Request](libSnp-SNP31Request-Class)
+* [SNP31Response](libSnp-SNP31Response-Class)
+* [Enums](libSnp-Enums)
