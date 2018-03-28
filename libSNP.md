@@ -14,6 +14,9 @@ A drop-in Snarl Network Protocol library for .net application.
 * Action it by calling `SendTo()`
 * This returns a SNP31Response
 
+### Protocols Supported
+
+* Currently only SNP 3.1
 
 ### Examples
 
