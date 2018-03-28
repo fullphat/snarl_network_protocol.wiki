@@ -3,29 +3,71 @@
 Defines the various commands that can be issued as part of a `SNP31Request`.
 
 ```C#
-    public enum HashTypes
-    {
-        Invalid,
-        None,
-        MD5,
-        SHA1,
-        SHA256,
-        SHA512,
-    }
+public enum Commands
+{
+    Null,
+    Invalid,
+    Notify,
+    Register,
+    Forward,
+    Subscribe,
+    Unsubscribe
+}
 ```
 
-## ConnectionStatus
 
+
+## ConnectionStatus
+Indicates where in the connection establishment sequence we are.
+
+```C#
+public enum ConnectionStatus
+{
+    ResolvingHost,
+    HostResolved,
+    Connecting,
+    Connected,
+    Sending,
+    Sent,
+    WaitingForReply,
+    ReplyReceived,
+}
+```
 
 ## HashTypes
 Defines the hashing algorithms that can be used.
 
+```C#
+public enum HashTypes
+{
+    Invalid,
+    None,
+    MD5,
+    SHA1,
+    SHA256,
+    SHA512,
+}
+```
 
 ## ResponseTypes
 Identifies what type of response a SNP31Response represents.
 
 
+```C#
+public enum ResponseTypes
+{
+    Null,
+    Invalid,
+    Success,
+    Failed,
+    Callback,
+    Goodbye
+}
+```
+
+
+
+
 ## StatusCodes
 Standard Snarl status codes.
-
 
