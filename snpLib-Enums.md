@@ -50,7 +50,7 @@ public enum HashTypes
 ```
 
 ## ResponseTypes
-Identifies what type of response a SNP31Response represents.
+Identifies what type of response a particular [`SNP31Response`](snpLib-SNP31-Response-Class) represents.
 
 
 ```C#
