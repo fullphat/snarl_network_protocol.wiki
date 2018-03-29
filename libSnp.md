@@ -5,7 +5,7 @@ You can download the latest version [here](https://sourceforge.net/projects/snar
 
 ### Usage
 
-SNP requests are encapsulated in the [`SNP31Request`](libSnp-SNP31Request-Class) class.  However, you don't create a new `SNP31Request`; you simply ask for a specific pre-populated request from the `SNP31` class.  Once you have your request, you can issue it, or you can customise certain aspects of it:
+SNP requests are encapsulated in the [`SNP31Request`](libSnp-SNP31Request-Class) class.  However, you don't create a new `SNP31Request`; you simply ask for a specific pre-populated request from the [`SNP31`](libSnp-SNP31-Class) class.  Once you have your request, you can issue it, or you can customise certain aspects of it:
 
 ```C#
 SNP31Request registerMsg = SNP31.RegisterRequest("bar.foo", "s3cr3t", "Foo.Bar", "myicon.png");
