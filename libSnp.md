@@ -34,4 +34,4 @@ A SNP request is issued by calling is `SendTo()` method.  This returns a `SNP31R
 Currently only SNP 3.1 is supported.  Other protocols may be added over time.
 
 ### Examples
-This repository contains a number of libSnp examples, Chat-o-licious! and CommandLineSender being two.
+This repository contains a number of libSnp examples, [Chat-o-licious!](https://sourceforge.net/projects/snarlwin/files/SNP/Demos/Chat-o-licious/) and [CommandLineSender](https://sourceforge.net/projects/snarlwin/files/SNP/Demos/CommandLineSender/) being two.
