@@ -5,10 +5,10 @@ You can download the latest version [here](https://sourceforge.net/projects/snar
 
 ### Usage
 
-Using this library is very simple.  SNP requests are encapsulated in the [`SNP31Request`](libSnp-SNP31Request-Class) class.  You don't create a new `SNP31Request`; you simply ask for a specific pre-populated request from the `SNP31` class.  Once you have your request, you can issue it, or you can customise certain aspects of it:
+SNP requests are encapsulated in the [`SNP31Request`](libSnp-SNP31Request-Class) class.  However, you don't create a new `SNP31Request`; you simply ask for a specific pre-populated request from the `SNP31` class.  Once you have your request, you can issue it, or you can customise certain aspects of it:
 
 ```C#
-SNP31Request registerMsg = SNP31.RegisterRequest(APPID, APPPWD, APPNAME, "");
+SNP31Request registerMsg = SNP31.RegisterRequest("bar.foo", "s3cr3t", "Foo.Bar", "myicon.png");
 ```
 
 A SNP request is issued by calling is [`SendTo()`](libSnp-SNP31Request-Class#sendto) method.  This returns a [`SNP31Response`](libSnp-SNP31Response-Class) that indicates whether the request was sent successfully or not.  If the request failed, you can find out why by interrogating the `StatusCode` and `Reason` properties.  You're free to send the same request multiple times.
@@ -20,7 +20,7 @@ SNP31Response registerReply = registerMsg.SendTo(host, port);
 The code above can even be condensed into a single line:
 
 ```C#
-SNP31Response registerReply = SNP31.RegisterRequest(APPID, APPPWD, APPNAME, "").SendTo(host, port);
+SNP31Response registerReply = SNP31.RegisterRequest("bar.foo", "s3cr3t", "Foo.Bar", "myicon.png").SendTo(host, port);
 ```
 
 ### Objects
