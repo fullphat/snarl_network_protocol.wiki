@@ -3,7 +3,7 @@ Not surprisingly, SNP clients allow you to generate notifications using SNP.  Ty
 ### Platform-agnostic
 
 * SNP31send.py
-* [snpSend](snpSend)
+* [SnpSend](SnpSend)
 
 ### Windows
 
