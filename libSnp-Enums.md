@@ -49,9 +49,23 @@ public enum HashTypes
 }
 ```
 
+## `Priority`
+Standard priorities that NOTIFY and FORWARD requests can use.
+
+```C#
+public enum Priority : int
+{
+    Informational = -2,
+    Low = -1,
+    Normal = 0,
+    High = 1,
+    Important = 2
+}
+```
+
+
 ## `ResponseTypes`
 Identifies what type of response a particular [`SNP31Response`](snpLib-SNP31-Response-Class) represents.
-
 
 ```C#
 public enum ResponseTypes
