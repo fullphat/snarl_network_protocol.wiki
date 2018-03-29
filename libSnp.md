@@ -18,9 +18,9 @@ Or, in a single line:
 SNP31Response registerReply = SNP31.RegisterRequest(APPID, APPPWD, APPNAME, "").SendTo(host, port);
 ```
 
-SNP requests are encapsulated in the `SNP31Request` class.  You don't create a new `SNP31Request` however; instead you ask for a specific pre-populated request from the `SNP31` class.  Once you have your request, you can simply issue it, or you can customise certain aspects of it.
+SNP requests are encapsulated in the [`SNP31Request`](libSnp-SNP31Request-Class) class.  You don't create a new `SNP31Request` however; instead you ask for a specific pre-populated request from the `SNP31` class.  Once you have your request, you can simply issue it, or you can customise certain aspects of it.
 
-A SNP request is issued by calling is `SendTo()` method.  This returns a `SNP31Response` that indicates whether the request was sent successfully or not.  If the request failed, you can find out why by interrogating the `StatusCode` and `Reason` properties.  You're free to send the same request multiple times.
+A SNP request is issued by calling is `SendTo()` method.  This returns a [`SNP31Response`](libSnp-SNP31Response-Class) that indicates whether the request was sent successfully or not.  If the request failed, you can find out why by interrogating the `StatusCode` and `Reason` properties.  You're free to send the same request multiple times.
 
 ### Objects
 
