@@ -1,8 +1,7 @@
-
-
-## SnpSend -- A libSnp client for Windows
+A libSnp client for Windows
 
 Copyright (c) 2018 full phat products
+
 **NO WARRANTY.  USE ONLY AS DIRECTED.**
 
 ### Synopsis
