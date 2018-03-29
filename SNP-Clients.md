@@ -3,11 +3,11 @@ Not surprisingly, SNP clients allow you to generate notifications using SNP.  Ty
 ### Platform-agnostic
 
 * SNP31send.py
-* [SnpSend](SnpSend)
 
 ### Windows
 
 * HeySnarl
+* [SnpSend](SnpSend)
 
 ### BeOS (Haiku)
 
