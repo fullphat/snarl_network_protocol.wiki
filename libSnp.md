@@ -11,7 +11,7 @@ SNP requests are encapsulated in the [`SNP31Request`](libSnp-SNP31Request-Class)
 SNP31Request registerMsg = SNP31.RegisterRequest("bar.foo", "s3cr3t", "Foo.Bar", "myicon.png");
 ```
 
-A SNP request is issued by calling is [`SendTo()`](libSnp-SNP31Request-Class#sendto) method.  This returns a [`SNP31Response`](libSnp-SNP31Response-Class) that indicates whether the request was sent successfully or not.  If the request failed, you can find out why by interrogating the `StatusCode` and `Reason` properties.  You're free to send the same request multiple times.
+A SNP request is issued by calling the `SNP31Request` [`SendTo()`](libSnp-SNP31Request-Class#sendto) method.  This returns a [`SNP31Response`](libSnp-SNP31Response-Class) that indicates whether the request was sent successfully or not.  If the request failed, you can find out why by interrogating the `StatusCode` and `Reason` properties.  You're free to send the same request multiple times.
 
 ```C#
 SNP31Response registerReply = registerMsg.SendTo(host, port);
