@@ -35,7 +35,7 @@ A SNP 3.1 conversation is held between a _client_ and a _server_ with the client
 
 The client and server may be on the same physical machine, or they may be on different machines.  If a client wishes to send a request and then close, it _must_ wait until it has received the response from the server, even if it does not plan to do anything with it.
 
-> Callbacks _may_ be received on the port used by the client to issue the requests, however this is not recommended as it requires more complex logic within the client to distinguish between an expected response and an out-of-cycle callback message.  The recommendation is for the client application to create a separate listening socket and pass the port number of that socket when creating notifications.  This then allows the client to run a tight send/receive message loop.
+> ![note](http://fullphat.net/docs/icons/warning.png)_Callbacks can be received on the port used by the client to issue the requests, however this is not recommended as it requires more complex logic within the client to distinguish between an expected response and an out-of-cycle callback message.  The recommendation is for the client application to create a separate listening socket and pass the port number of that socket when creating notifications.  This then allows the client to run a tight send/receive message loop._
 
 ## Other Metrics
 
@@ -48,7 +48,7 @@ Content values should be encoded as UTF-8.
 # Message Structure
 A SNP 3.1 request comprises of a _header_, zero or more lines of _content_, and a _terminator_.  Like SNP 3.0, a SNP 3.1 message spans multiple lines and can be a variable number of lines.  The terminator is always `END`.  Each line, including the terminator, must end with a **`CRLF`**.
 
-> ![info](http://fullphat.net/docs/icons/info.png)To provide greater operating system compatibility, recent versions of SNP 3.1 also support a single `CR`, a single `LF`, or even a `LFCR` pair in the request.  Note however that responses _always_ use `CRLF` as the line end marker.
+> ![info](http://fullphat.net/docs/icons/info.png)To provide greater operating system compatibility, recent versions of SNP 3.1 also support a single `CR` (`0x0D`), a single `LF` (`0x0A`), or even a `LFCR` pair in the request.  Note however that responses _always_ use `CRLF` as the line end marker.
 
 SNP 3.1 defines two types of message: _Request_ and _Response_.  Both are very similar in format, however requests must include at least one line of content; responses may not include content.  Also, requests must be responded to; responses are not responded to.
 
