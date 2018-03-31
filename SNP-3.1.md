@@ -40,13 +40,15 @@ The client and server may be on the same physical machine, or they may be on dif
 ## Other Metrics
 
 ### Default Port
-SNP 3.1 does not define a standard port.  The end user (or system administrator) is free create SNP 3.1 servers on any valid TCP port.
+SNP 3.1 does not define a standard port, however many applications will use a default of port 9888 if one isn't provided.
 
 ### Text Encoding
 Content values should be encoded as UTF-8.
 
 # Message Structure
 A SNP 3.1 request comprises of a _header_, zero or more lines of _content_, and a _terminator_.  Like SNP 3.0, a SNP 3.1 message spans multiple lines and can be a variable number of lines.  The terminator is always `END`.  Each line, including the terminator, must end with a **`CRLF`**.
+
+> ![info](http://fullphat.net/docs/icons/info.png)Later versions of SNP 3.1 also support a single `CR`, a single `LF` or even a `LFCR` pair.  Note however, that responses always use `CRLF` as the line end marker.
 
 SNP 3.1 defines two types of message: _Request_ and _Response_.  Both are very similar in format, however requests must include at least one line of content; responses may not include content.  Also, requests must be responded to; responses are not responded to.
 
@@ -124,4 +126,3 @@ Encrypting a message requires both authentication and a valid encryption algorit
 The encrypted message still has a header and terminating line, however the content is encrypted into a byte array which is then encoded as a hexadecimal string.
 
 > _Hexadecimal-encoding the message content will double the size of the message packet compared to the same packet unencrypted.  As notifications are by nature intended to be brief, this should not be a significant issue, however if a client typically transfers a large amount of metadata along with the notification, consideration should be given to using a different mechanism to transfer the data - especially if network bandwidth is a concern._
-
