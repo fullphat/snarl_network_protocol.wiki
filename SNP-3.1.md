@@ -85,14 +85,37 @@ Each line of content is formatted in a similar way to MIME and HTTP headers, as 
 ### Header
 The response header is as follows:
 
-**`{id/version} {response_type} [{authentication} [{encryption}]]`**
+**`{id/version} {response_type}`**
 
 |Item|Description|
 |----|-----------|
 |`id/version`|Returns the highest version of the protocol supported.  Always `SNP/3.1`.|
-|`response_type`|Indicates the response type.  There are currently four types of response: `CALLBACK`, `FAILED`, `GOODBYE` and `SUCCESS`.|
-|`authentication`|The algorithm, key hash and salt used if authentication is required.|
-|`encryption`|The encryption algorithm and initialisation value used to secure the message content if it's encrypted.|
+|`response_type`|Indicates the response type.  There are two types of response: `FAILED` and `SUCCESS`.|
+
+### Content
+`SUCCESS` responses typically do not include any additional content, however SNP 3.1 servers are free to include content if they wish; `FAILED` responses include the following content by default:
+
+|Item|Description|
+|----|-----------|
+|`error-number`|The Snarl status code as an integer.|
+|`error-name`|The Snarl status code as text.|
+|`reason`|Human-readable text which may be included to provide more specific information about what went wrong.|
+
+
+### Example Responses
+
+```
+SNP/3.1 SUCCESS
+END
+```
+
+```
+SNP/3.1 FAILED
+error-number: 135
+error-name: HashValueMismatch
+reason: The request hash type is invalid
+END
+```
 
 # Forwarding
 
