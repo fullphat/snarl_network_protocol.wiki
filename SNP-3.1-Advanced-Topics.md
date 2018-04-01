@@ -17,10 +17,7 @@ Servers should also reject requests which supply _both_ `reply-port` and `forwar
 ## Managing Subscribers
 Subscribers should be tracked when they appear and disappear, especially in terms of detecting (and rejecting) duplicate subscriptions or unsubscriptions.  The `uid` value supplied in both the `SUBSCRIBE` and `UNSUBSCRIBE` request, along with the IP address of the client making the request, can be used to identify a subscriber.
 
-> ![info](http://fullphat.net/docs/icons/info.png)Handling error cases:
-Duplicate subscriptions should be responded to with a `ERROR_ALREADY_SUBSCRIBED` error; duplicate (or spurious) unsubscriptions should be responded to with a `ERROR_NOT_SUBSCRIBED` error.
-
-Subscriptions without a `uid` parameter should be responded to with a `ERROR_ARG_MISSING` error.
+> ![info](http://fullphat.net/docs/icons/info.png)Duplicate subscriptions should be responded to with a `ERROR_ALREADY_SUBSCRIBED` error; duplicate (or spurious) unsubscriptions should be responded to with a `ERROR_NOT_SUBSCRIBED` error; subscriptions and unsubscriptions without a `uid` parameter should be responded to with a `ERROR_ARG_MISSING` error.
 
 ## Housekeeping
 A server may need to stop serving notifications (for example, it may need to restart after updating).  In this instance it _must_ notify all existing subscribers that it is stopping by issuing a `GOODBYE` response to each connected subscriber.  The `GOODBYE` response must be sent to the `reply-port` or `forward-to` URL and should include the `uid` included in the individual subscription.
