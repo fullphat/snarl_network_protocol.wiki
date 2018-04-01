@@ -116,7 +116,7 @@ Removes the registration of an application from Snarl.
 
 `type=SNP#?version=1.1#?action=unregister#?app=My Cool App\r\n`
 
-## `Version` (SNP 1.1 Only)
+## `version` (SNP 1.1 Only)
 Queries the version of Snarl running.  If successful, returns the API version of Snarl.
 
 ### Required Entries
