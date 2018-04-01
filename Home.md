@@ -17,9 +17,7 @@ And this is an example response:
 ## Communication Overview
 Communication takes place between a _client_ and _server_ over TCP and follows the standard approach of a client initiating a connection to a server, sending a request, receiving a response and then closing the connection.
 
-Unlike most client/server communications however, Snarl provides the ability for applications to receive feedback on whether the user acknowledged the notification or not.  These "out-of-cycle" messages can be received by the client separately, or can be sent to a web server in the form of an HTTP `POST`.
-
-In summary, the low-level communication process is therefore:
+In summary:
 
 1. Client creates a socket
 1. Client connects to a server
@@ -28,7 +26,9 @@ In summary, the low-level communication process is therefore:
 1. Client ends the connection
 1. Steps 2, 3, 4 and 5 repeat
 
-Out-of-cycle responses, such as whether the notification expired or was actioned by the user, are received on a different port specified by the client when the notification request was sent.
+Unlike other client/server communications however, Snarl provides the ability for applications to receive messages sent asynchronously.  These "out-of-cycle" messages can be received by the client separately, or can be sent to a web server in the form of an HTTP `POST`.
+
+The most common out-of-cycle message is notifying when the users acknowledges the notification.  Others such messages include the notification being dismissed, and disappearing without user interaction.
 
 ## Protocol Versions
 There are various versions of SNP available, however only SNP 3.1 and Oxide* v2 are in active development.  Both of these will feature in Snarl R5.0, which itself is currently in Beta release.  New applications which are able to target Snarl R5.0 (that is, those which are suitable for use with beta software) are strongly encouraged to target SNP 3.1 or Oxide v2 if at all possible.
