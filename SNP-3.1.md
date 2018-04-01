@@ -97,9 +97,7 @@ The response header is as follows:
 
 |Item|Description|
 |----|-----------|
-|```
-error-number
-```|The Snarl status code as an integer.|
+|`error-number`|The Snarl status code as an integer.|
 |`error-name`|The Snarl status code as text.|
 |`reason`|Human-readable text which may be included to provide more specific information about what went wrong.|
 
