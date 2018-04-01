@@ -17,15 +17,6 @@ And this is an example response:
 ## Communication Overview
 Communication takes place between a _client_ and _server_ over TCP and follows the standard approach of a client initiating a connection to a server, sending a request, receiving a response and then closing the connection.
 
-In summary:
-
-1. Client creates a socket
-1. Client connects to a server
-1. Client sends a request to the server
-1. Client receives a reply from the server
-1. Client ends the connection
-1. Steps 2, 3, 4 and 5 repeat
-
 Unlike other client/server communications however, Snarl provides the ability for applications to receive messages sent asynchronously.  These "out-of-cycle" messages can be received by the client separately, or can be sent to a web server in the form of an HTTP `POST`.
 
 The most common out-of-cycle message is notifying when the users acknowledges the notification.  Others such messages include the notification being dismissed, and disappearing without user interaction.
