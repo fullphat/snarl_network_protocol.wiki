@@ -72,6 +72,8 @@ Each line of content is formatted in a similar way to MIME and HTTP headers, as 
     title: Hello, world!
     text: This is some text...
 
+The [Message Reference](SNP-3.1-Message-Reference) explains what content is required for each request type.
+
 ### Example Request
 
     SNP/3.1 NOTIFY
