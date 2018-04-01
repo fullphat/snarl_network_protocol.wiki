@@ -1,10 +1,8 @@
 
 # Subscription Servers
 
-## What is a Subscription Server?
 A subscription server is a component that handles both the `SUBSCRIBE` and `UNSUBSCRIBE` SNP/3.1 requests such that it can then act as a source of notifications to a remote instance of Snarl.
 
-## Why implement a subscription server?
 Although applications can forward unsolicited notifications to Snarl, this feature could be abused and, in extreme circumstances, could be used as a Denial of Service attack on a user, or group of users.  For this reason, system administrators may decide to disable handling of unsolicited notifications.
 
 Subscriptions provide a wrapper around forwarded notifications in that a user can _subscribe_ to notifications from a server.  Notifications sent from the server are then aligned with the subscription, providing an extra level of assurance.
