@@ -34,7 +34,7 @@ Previous versions of SNP will remain supported for now, however all but SNP 2.0 
 |[SNP 2](SNP-2)|This replaced SNP 1 when the Snarl API was revised to use a URL `path?query` format.  SNP 2 simply wraps the raw API with a network protocol.  This has advantages - it allows for full access to the raw Snarl API, making it largely future-proof - but also some challenges - it does not support authorisation or encryption.|
 |SNP 3.0|This variant is considered deprecated (see here for commentary on why we've made this decision).  Applications should target SNP 3.1 once it is released, and SNP 2.0 in the meantime.|
 |[SNP 3.1](SNP-3.1-Developer-Guide)|Introduced in Snarl 5.0 and features a much more structured request/response cycle.  You are strongly advised to target this variant over 3.0.|
-|[Oxide](SNP-HTTP-Developer-Guide)|Previously known and SNP/HTTP, Oxide is a HTTP-based variant of SNP.  There are three iterations of Oxide: v0, v1 and v2 with version 2 following a RESTful approach.  **Oxide is considered the platform of choice for applications which work better using HTTP rather than raw TCP/IP sockets**.|
+|[Oxide](Oxide-Developer-Guide)|Previously known and SNP/HTTP, Oxide is a HTTP-based variant of SNP.  There are three iterations of Oxide: v0, v1 and v2 with version 2 following a RESTful approach.  **Oxide is considered the platform of choice for applications which work better using HTTP rather than raw TCP/IP sockets**.|
 
 # Message Structure
 Each message contains:
