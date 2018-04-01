@@ -128,11 +128,15 @@ END
 # Security
 
 ## Authentication
-To authenticate a message, the password must be translated into a _key hash_ using a supported _hash algorithm_ and and _salt_.  This is included in the header, as follows:
+To authenticate a message, the password must be translated into a _key hash_ using a supported _hash algorithm_ and and _salt_ (see the [Developer Guide](Snarl-Developer-Guide#authentication) for details on how to generate these values).  This is all then included in the header, as follows:
 
 **`SNP/3.1 {action} {hash_algorithm}:{key_hash}.{salt}`**
 
-See the [Developer Guide](Snarl-Developer-Guide#authentication) for details on supported `hash_algorithm` types and how to generate the `key_hash` and `salt`.
+|Item|Description|
+|----|-----------|
+|`hash_algorithm`|The hashing algorithm to use.  Can be one of `MD5`, `SHA1`, `SHA256`, `SHA512`.  It is recommended that only SHA256 and SHA512 are used in practice.|
+|`key_hash`|The hash of the generated key in hex-encoded format.|
+|`salt`|The cryptographically secure salt created as part of the key hash generation, in hex-encoded format.|
 
 ### Example
 
@@ -146,6 +150,18 @@ Encrypting a message requires both authentication and a valid encryption algorit
 
 **`SNP/3.1 {action} {hash_algorithm}:{key_hash}.{salt} {encryption_algorithm}:{iv}`**
 
-The encrypted message still has a header and terminating line, however the content is encrypted into a byte array which is then encoded as a hexadecimal string.
+|Item|Description|
+|----|-----------|
+|`encryption_algorithm`|The encryption algorithm to use.  Only `AES`is currently supported.|
+|`iv`|The encryption initialisation value, in hex-encoded format.|
+
+The encrypted message still has a header and terminating line, however the content is encrypted into a byte array which is then encoded as a hexadecimal string:
+
+```
+SNP/3.1 NOTIFY SHA256:94C1BB81DC569F0F2AFCCD837645B735597558BA429B78C5484699F46C717638.CF0BDD3932A2D83C2C336840F6DF088D AES:322161C369AD6758DC217887A8FE0C56
+B280702277F75E5D253BACCF17EB361373FE71FD774AE42FBCB3F0E4C8BFD44286E3FA2181A46C077AC80DFCC38C312FEEB2BE74477F9E4ACD6D7E047C82E94B7BCEF2B2EA88259516098D037245635418D9CFEB413B9D10E56E7F350A31467C986AC9A7309CC6116628006EEEE309D33AF16F596DBB53861189F01C7D6130318052B376FEEDDD7431732694D3FB255DEDE84A66EB363B87A7959B9A981A71F3
+END
+```
+
 
 > ![info](http://fullphat.net/docs/icons/info.png)_Hexadecimal-encoding the message content will double the size of the message packet compared to the same packet unencrypted.  As notifications are by nature intended to be brief, this should not be a significant issue, however if a client typically transfers a large amount of metadata along with the notification, consideration should be given to using a different mechanism to transfer the data - especially if network bandwidth is a concern._
