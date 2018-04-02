@@ -126,7 +126,7 @@ END
 
 Security covers two parts: _authentication_ and _encryption_.  Authentication ensures the receiving server trusts incoming messages from a particular client by validating that they both share a common secret (in this case, a password); encryption protects the contents of the message from inspection during it's journey from the client to the server.
 
-> ![info](http://fullphat.net/docs/icons/info.png)_Messages can include authentication without including encryption, however the reverse is not true: encrypted messages rely on the key created during the authentication process so, if you want encryption, you need to enable authentication._
+> ![info](http://fullphat.net/docs/icons/info.png)_Messages can include authentication without including encryption, however the reverse is not true as encrypted messages rely on the key created during the authentication process so, if you want encryption, you need to also use authentication._
 
 ## Authentication
 To authenticate a message, the password must be translated into a _key hash_ using a supported _hash algorithm_ and and _salt_ (see the [Developer Guide](Snarl-Developer-Guide#authentication) for details on how to generate these values).  This is all then included in the header, as follows:
