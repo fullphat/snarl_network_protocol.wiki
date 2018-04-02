@@ -1,6 +1,6 @@
 SNP 3.1 introduces the ability to receive callbacks and other out-of-cycle messages on a different TCP port.  This allows the client to run a tight request/reply loop and process incoming asynchronous messages as they arrive.
 
-Here's a quick demonstration of this in effect:
+Here's a quick demonstration of how to see this in effect:
 
 * Open in a new Command Prompt and start Netcat listening on port 5000 (you can download a version of Netcat for Windows [here](https://eternallybored.org/misc/netcat/)) by entering the following:
 
