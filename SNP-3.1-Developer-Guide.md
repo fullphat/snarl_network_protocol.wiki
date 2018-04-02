@@ -64,14 +64,16 @@ The header describes the nature of the request:
 ### Content
 Each line of content is formatted in a similar way to MIME and HTTP headers, as a key/value pair separated with a colon and a space character:
 
-    title: Hello, world!
-    text: This is some text...
+```
+title: Hello, world!
+text: This is some text...
+```
 
 The [Message Reference](SNP-3.1-Message-Reference) explains what content is required for each request type.
 
 ### Example Request
 
-```css
+```
 SNP/3.1 NOTIFY
 title: Testing...
 text: Hello, world!
