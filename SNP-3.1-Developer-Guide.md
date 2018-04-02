@@ -71,11 +71,13 @@ The [Message Reference](SNP-3.1-Message-Reference) explains what content is requ
 
 ### Example Request
 
-    SNP/3.1 NOTIFY
-    title: Testing...
-    text: Hello, world!
-    icon: stock:system-info
-    END
+```html
+SNP/3.1 NOTIFY
+title: Testing...
+text: Hello, world!
+icon: stock:system-info
+END
+```
 
 ## Response Structure
 
