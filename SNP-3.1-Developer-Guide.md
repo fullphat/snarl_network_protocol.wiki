@@ -130,7 +130,7 @@ Subscriptions must include a unique identifier (uid) which is used when unsubscr
 
 Straightforward request which asks for notifications to be sent to port 5000:
 
-```java 
+```
 SNP/3.1 SUBSCRIBE
 uid: my_lame_uid
 reply-port: 5000
@@ -139,7 +139,7 @@ END
 
 Same, but using authentication:
 
-```python 
+```
 SNP/3.1 SUBSCRIBE MD5:ABCDEF1234.9876543210
 uid: my_lame_uid
 reply-port: 5000
@@ -148,11 +148,12 @@ END
 
 Request which asks for notifications to be sent to `http://mysever:4444/bucket/`:
 
-    SNP/3.1 SUBSCRIBE
-    uid: my_lame_uid
-    forward-to: http://mysever:4444/bucket/
-    END
-
+```
+SNP/3.1 SUBSCRIBE
+uid: my_lame_uid
+forward-to: http://mysever:4444/bucket/
+END
+```
 
 # Security
 
