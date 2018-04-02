@@ -124,7 +124,7 @@ END
 
 # Security
 
-Security covers two parts: _authentication_ and _encryption_.  Authentication ensures the receiving server trusts incoming messages from a particular client by validating they both share a common secret (in this case, a password); encryption protects the content of the message from inspection during it's journey from the client to the server.
+Security covers two parts: _authentication_ and _encryption_.  Authentication ensures the receiving server trusts incoming messages from a particular client by validating that they both share a common secret (in this case, a password); encryption protects the contents of the message from inspection during it's journey from the client to the server.
 
 > ![info](http://fullphat.net/docs/icons/info.png)_Messages can include authentication without including encryption, however the reverse is not true: encrypted messages rely on the key created during the authentication process so, if you want encryption, you need to enable authentication._
 
