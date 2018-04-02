@@ -68,35 +68,7 @@
 * See [this guide](Subscribing-to-notifications) for more detail - and a worked example - on subscriptions.
 
 
-A subscription is a request from a client to a server where the client asks to receive notifications from the server.  The notifications will be sent as forwarded messages, rather than traditional notifications.  
 
-Subscriptions can take two forms: notifications can be forwarded to a URL as an HTTP `POST` request, or they can be sent as an SNP 3.1 `FORWARD` message to a port on the same computer as the client.
-
-Subscriptions must include a unique identifier (uid) which is used when unsubscribing and should also be sent by the server when it needs to issue a `GOODBYE` response.  
-
-
-### Examples
-
-Straightforward request which asks for notifications to be sent to port 5000:
-
-    SNP/3.1 SUBSCRIBE
-    uid: my_lame_uid
-    reply-port: 5000
-    END
-
-Same, but using authentication:
-
-    SNP/3.1 SUBSCRIBE MD5:ABCDEF1234.9876543210
-    uid: my_lame_uid
-    reply-port: 5000
-    END
-
-Request which asks for notifications to be sent to `http://mysever:4444/bucket/`:
-
-    SNP/3.1 SUBSCRIBE
-    uid: my_lame_uid
-    forward-to: http://mysever:4444/bucket/
-    END
 
 ## `UNSUBSCRIBE`
 
