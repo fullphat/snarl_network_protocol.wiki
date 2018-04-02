@@ -124,6 +124,10 @@ END
 
 # Security
 
+Security covers two parts: _authentication_ and _encryption_.  Authentication ensures the receiving server trusts incoming messages from a particular client by validating they both share a common secret (in this case, a password); encryption protects the content of the message from inspection during it's journey from the client to the server.
+
+> ![info](http://fullphat.net/docs/icons/info.png)_Messages can include authentication without including encryption, however the reverse is not true: encrypted messages rely on the key created during the authentication process so, if you want encryption, you need to enable authentication._
+
 ## Authentication
 To authenticate a message, the password must be translated into a _key hash_ using a supported _hash algorithm_ and and _salt_ (see the [Developer Guide](Snarl-Developer-Guide#authentication) for details on how to generate these values).  This is all then included in the header, as follows:
 
@@ -156,7 +160,7 @@ The encrypted message still has a header and terminating line, however the conte
 
 ### Example
 
-The following is an encrypted SNP 3.1 request.  See the [SecureSnp demo](https://sourceforge.net/projects/snarlwin/files/SNP/Demos/SnpSecure) for more details. 
+The following is an encrypted SNP 3.1 request.  See the [SecureSnp demo](https://sourceforge.net/projects/snarlwin/files/SNP/Demos/SnpSecure) for more details: 
 
 ```
 SNP/3.1 NOTIFY SHA256:94C1BB81DC569F0F2AFCCD837645B735597558BA429B78C5484699F46C717638.CF0BDD3932A2D83C2C336840F6DF088D AES:322161C369AD6758DC217887A8FE0C56
