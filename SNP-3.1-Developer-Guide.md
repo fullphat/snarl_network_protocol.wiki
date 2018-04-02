@@ -73,7 +73,7 @@ The [Message Reference](SNP-3.1-Message-Reference) explains what content is requ
 
 ### Example Request
 
-```
+```HTTP
 SNP/3.1 NOTIFY
 title: Testing...
 text: Hello, world!
