@@ -64,7 +64,7 @@ The header describes the nature of the request:
 ### Content
 Each line of content is formatted in a similar way to MIME and HTTP headers, as a key/value pair separated with a colon and a space character:
 
-```
+```HTTP
 title: Hello, world!
 text: This is some text...
 ```
@@ -102,15 +102,14 @@ The response header is as follows:
 |`error-name`|The Snarl status code as text.|
 |`reason`|Human-readable text which may be included to provide more specific information about what went wrong.|
 
-
 ### Example Responses
 
-```
+```HTTP
 SNP/3.1 SUCCESS
 END
 ```
 
-```
+```HTTP
 SNP/3.1 FAILED
 error-number: 135
 error-name: HashValueMismatch
@@ -129,12 +128,11 @@ Subscriptions can take two forms: notifications can be forwarded to a URL as an 
 
 Subscriptions must include a unique identifier (uid) which is used when unsubscribing and should also be sent by the server when it needs to issue a `GOODBYE` response.  
 
-
 ### Examples
 
 Straightforward request which asks for notifications to be sent to port 5000:
 
-```
+```HTTP
 SNP/3.1 SUBSCRIBE
 uid: my_lame_uid
 reply-port: 5000
@@ -143,16 +141,16 @@ END
 
 Same, but using authentication:
 
-```
+```HTTP
 SNP/3.1 SUBSCRIBE MD5:ABCDEF1234.9876543210
 uid: my_lame_uid
 reply-port: 5000
 END
 ```
 
-Request which asks for notifications to be sent to `http://mysever:4444/bucket/`:
+Asks for notifications to be sent to `http://mysever:4444/bucket/`:
 
-```
+```HTTP
 SNP/3.1 SUBSCRIBE
 uid: my_lame_uid
 forward-to: http://mysever:4444/bucket/
@@ -178,10 +176,12 @@ To authenticate a message, the password must be translated into a _key hash_ usi
 
 ### Example
 
-    SNP/3.1 FORWARD MD5:123456789ABCDEF.CA53559F21004566
-    source: SecureBot
-    text:Hello, world!
-    END
+```HTTP
+SNP/3.1 FORWARD MD5:123456789ABCDEF.CA53559F21004566
+source: SecureBot
+text:Hello, world!
+END
+```
 
 ## Encryption
 Encrypting a message requires both authentication and a valid encryption algorithm and initialisation value.  The header therefore looks thus:
@@ -199,11 +199,10 @@ The encrypted message still has a header and terminating line, however the conte
 
 The following is an encrypted SNP 3.1 request.  See the [SecureSnp demo](https://sourceforge.net/projects/snarlwin/files/SNP/Demos/SnpSecure) for more details: 
 
-```
+```HTTP
 SNP/3.1 NOTIFY SHA256:94C1BB81DC569F0F2AFCCD837645B735597558BA429B78C5484699F46C717638.CF0BDD3932A2D83C2C336840F6DF088D AES:322161C369AD6758DC217887A8FE0C56
 B280702277F75E5D253BACCF17EB361373FE71FD774AE42FBCB3F0E4C8BFD44286E3FA2181A46C077AC80DFCC38C312FEEB2BE74477F9E4ACD6D7E047C82E94B7BCEF2B2EA88259516098D037245635418D9CFEB413B9D10E56E7F350A31467C986AC9A7309CC6116628006EEEE309D33AF16F596DBB53861189F01C7D6130318052B376FEEDDD7431732694D3FB255DEDE84A66EB363B87A7959B9A981A71F3
 END
 ```
-
 
 > ![info](http://fullphat.net/docs/icons/info.png)_Hexadecimal-encoding the message content will double the size of the message packet compared to the same packet unencrypted.  As notifications are by nature intended to be brief, this should not be a significant issue, however if a client typically transfers a large amount of metadata along with the notification, consideration should be given to using a different mechanism to transfer the data - especially if network bandwidth is a concern._
