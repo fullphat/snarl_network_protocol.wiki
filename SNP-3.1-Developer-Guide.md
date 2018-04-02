@@ -152,9 +152,11 @@ Encrypting a message requires both authentication and a valid encryption algorit
 |`encryption_algorithm`|The encryption algorithm to use.  Only `AES`is currently supported.|
 |`iv`|The encryption initialisation value, in hex-encoded format.|
 
-The encrypted message still has a header and terminating line, however the content is encrypted into a byte array which is then encoded as a hexadecimal string.
+The encrypted message still has a header and terminating line, however the content is encrypted into a byte array which is then hex-encoded as a single line.
 
 ### Example
+
+The following is an encrypted SNP 3.1 request.  See the [SecureSnp demo](https://sourceforge.net/projects/snarlwin/files/SNP/Demos/SnpSecure) for more details. 
 
 ```
 SNP/3.1 NOTIFY SHA256:94C1BB81DC569F0F2AFCCD837645B735597558BA429B78C5484699F46C717638.CF0BDD3932A2D83C2C336840F6DF088D AES:322161C369AD6758DC217887A8FE0C56
