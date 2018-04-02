@@ -21,6 +21,7 @@ Tools
 
 Tutorials
 * [Subscribing to notifications](Subscribing-to-notifications)
+* [Receiving callbacks on a different port](Receiving-callbacks-on-a-different-port)
 
 Legacy Docs
 * [SNP 1](SNP-1)
