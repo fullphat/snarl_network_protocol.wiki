@@ -35,7 +35,7 @@ The client and server may be on the same physical machine, or they may be on dif
 ## Other Metrics
 
 ### Default Port
-SNP 3.1 does not define a standard port, however convention is to use 9890 for unsecured SNP 3.1 and 9442 for secured SNP 3.1.
+SNP 3.1 does not define a standard port, however convention is to use 9731 for unsecured SNP 3.1 and 9431 for secured SNP 3.1.
 
 ### Text Encoding
 Content values should be encoded as UTF-8.
