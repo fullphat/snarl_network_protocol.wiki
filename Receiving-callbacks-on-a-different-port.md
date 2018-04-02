@@ -8,7 +8,7 @@ Here's a quick demonstration of how to see this in effect:
 > **nc -L -p 5000**
 ```
 
-* In a new Command Prompt window, send a notification with the `reply-port` property set to `5000`.  You can use SnpSend to do this as follows:
+* In a new Command Prompt window, send a notification with the `reply-port` property set to `5000`.  You can use [SnpSend](SnpSend) to do this as follows:
 
 ```
 > **snpsend localhost 8521 -N -t "Hello, world!" -r 5000**
@@ -24,6 +24,5 @@ uid:
 x-callback-timestamp: Mon, 02 Apr 2018 21:35:07 GMT
 END
 ```
-
 
 
