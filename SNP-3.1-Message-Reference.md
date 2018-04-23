@@ -33,13 +33,14 @@
 
 ### Example
 
-    SNP/3.1 FORWARD
-    source: My App
-    title: Daily Notice
-    text: The fire alarm will be tested at 11am today
-    icon: stock:system-info
-    END
-
+```HTTP
+SNP/3.1 FORWARD
+source: My App
+title: Daily Notice
+text: The fire alarm will be tested at 11am today
+icon: stock:system-info
+END
+```
 
 ## `SUBSCRIBE`
 
@@ -88,10 +89,11 @@ None.
 
 ### Example
 
-    SNP/3.1 UNSUBSCRIBE
-    uid: my_lame_uid
-    END
-
+```HTTP
+SNP/3.1 UNSUBSCRIBE
+uid: my_lame_uid
+END
+```
 
 
 # Responses
@@ -115,12 +117,13 @@ None.
 
 ### Example
 
-    SNP/3.1 FAILED
-    error-number: 202
-    error-name: NotRegistered
-    reason:
-    END
-
+```HTTP
+SNP/3.1 FAILED
+error-number: 202
+error-name: NotRegistered
+reason:
+END
+```
 
 
 
@@ -140,16 +143,19 @@ Servers may include additional information in the form of `x-` header entries.  
 
 Example returning some data:
 
-    SNP/3.1 SUCCESS
-    data-example: some data here
-    data-value: 23
-    END
+```HTTP
+SNP/3.1 SUCCESS
+data-example: some data here
+data-value: 23
+END
+```
 
 Example returning no extra data:
 
-    SNP/3.1 SUCCESS
-    END
-
+```HTTP
+SNP/3.1 SUCCESS
+END
+```
 
 # Signals
 
@@ -175,12 +181,14 @@ None.
 ### Example
 The following callback message indicates that a notification was closed by the end user.  The notification was created with a `uid` of `my_lame_uid` and included some additional `data-` parameters:
 
-    SNP/3.1 CALLBACK
-    uid: my_lame_uid
-    data-guardian: Len
-    data-wossname: cheese
-    data-place: On The Bus
-    END
+```HTTP
+SNP/3.1 CALLBACK
+uid: my_lame_uid
+data-guardian: Len
+data-wossname: cheese
+data-place: On The Bus
+END
+```
 
 ## `GOODBYE`
 A `GOODBYE` message is sent by a subscription server when it is closing.  This can be used to notify subscribers that they should no longer expect to received forwarded notifications from the server.  The subscriber is free to attempt to reconnect (as the server may simply be restarting), but should wait a short period of time (at least 30 seconds) before doing so.
