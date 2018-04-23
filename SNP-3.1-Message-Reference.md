@@ -8,7 +8,7 @@
 1. [Responses](#responses)  
    i. [`FAILED`](#failed)  
    ii. [`SUCCESS`](#success)
-1. [Out-of-Cycle Messages](#out-of-cycle-messages)  
+1. [Signals](#signals)  
    i. [`CALLBACK`](#callback)  
    ii. [`GOODBYE`](#goodbye)  
 
@@ -151,10 +151,10 @@ Example returning no extra data:
     END
 
 
-# Out-of-Cycle Messages
+# Signals
 
 ## `CALLBACK`
-A callback message is sent either to a listening TCP port on the client machine that created the notification, or to a URL as an HTTP `POST` request.
+A callback signal is sent either to a listening TCP port on the client machine that created the notification, or to a URL as an HTTP `POST` request.
 
 Due to the asynchronous nature that notifications may appear, and when a user may react to a notification (if at all), callback messages can arrive at any time and in any sequence.  The receiving client can determine which callback message refers to which notification using the `uid` parameter, any `data-` values included in the notification, or a combination of the two.
 
@@ -203,8 +203,9 @@ None.
 
 ### Example
 
-    SNP/3.1 GOODBYE
-    uid: some_uid
-    END
-
+```HTTP
+SNP/3.1 GOODBYE
+uid: some_uid
+END
+```
 
