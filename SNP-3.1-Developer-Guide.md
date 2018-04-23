@@ -2,7 +2,8 @@
 1. [Overview](#overview)
 1. [Message Structure](#message-structure)  
    i. [Requests](#request-structure)  
-   ii. [Responses](#response-structure)
+   ii. [Responses](#response-structure)  
+   iii. [Signals](#signal-structure)
 1. [Forwarding](#forwarding)
 1. [Subscriptions](#subscriptions)
 1. [Security](#security)  
@@ -116,6 +117,39 @@ error-name: HashValueMismatch
 reason: The request hash type is invalid
 END
 ```
+
+
+## Signal Structure
+
+### Header
+The response header is as follows:
+
+**`{id/version} {response_type}`**
+
+|Item|Description|
+|----|-----------|
+|`id/version`|Returns the highest version of the protocol supported.  Always `SNP/3.1`.|
+|`response_type`|Indicates the response type.  There are two types of signal: `CALLBACK` and `GOODBYE`.|
+
+### Content
+`GOODBYE` signals typically do not include any additional content, however SNP 3.1 servers are free to include content if they wish; `CALLBACK` signals include the following content by default:
+
+|Item|Description|
+|----|-----------|
+
+### Example Signals
+
+```HTTP
+SNP/3.1 GOODBYE
+END
+```
+
+```HTTP
+SNP/3.1 CALLBACK
+END
+```
+
+
 
 # Forwarding
 
