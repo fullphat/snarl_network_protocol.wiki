@@ -51,9 +51,9 @@ Three message types are defined:
 
 - **Request:** issued from a client to a server asking the server to do something;
 - **Response:** issued from a server to a client in reply to a request.  The response will indicate whether the previous request succeeded or not;
-- **Signal:** issued asynchronously from a server to a port specified by the client.  Signals indicate events which may occur out of the request/response sequence - for example, user triggering a callback by acknowledging a notification.
+- **Signal:** issued asynchronously from a server to a port specified by the client.  Signals indicate events which may occur out of the request/response sequence - for example, the user triggering a callback by acknowledging a notification.
 
-SNP 3.1 messages are very similar in format, however requests must include at least one line of content; responses and signals may not include content.  Also, requests must be responded to; responses and signals are not responded to.
+All SNP 3.1 messages are very similar in format, however requests must include at least one line of content; responses and signals may not include content.  Also, requests must be responded to; responses and signals are not responded to.
 
 ## Request Structure
 
