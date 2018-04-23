@@ -167,6 +167,15 @@ Due to the asynchronous nature that notifications may appear, and when a user ma
 ### Standard Content
 None.
 
+```HTTP
+SNP/3.1 CALLBACK
+callback-number: 303
+callback-type: NotificationExpired
+uid: 
+x-callback-timestamp: Mon, 23 Apr 2018 13:43:55 GMT
+END
+```
+
 ### Optional Content
 
 |Name|Value|
@@ -216,4 +225,3 @@ SNP/3.1 GOODBYE
 uid: some_uid
 END
 ```
-
