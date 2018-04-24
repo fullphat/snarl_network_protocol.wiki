@@ -15,6 +15,9 @@ Oxide (SNP/HTTP)
 
 Libraries
 * [Libraries](SNP-Libraries)
+* [libSnp](libSnp)
+* [libSnp31LowLevel](libSnp31LowLevel)
+* [libSnp31SubscriptionServer](libSnp31SubscriptionServer)
 
 Tools
 * [Clients](SNP-Clients)
