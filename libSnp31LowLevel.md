@@ -1,7 +1,7 @@
 
 ## Overview
 
-This library provides low-level access to SNP 3.1 requests, responses and signals.  By "low level", we mean that these objects allow you to translate a stream of bytes received by a socket into a viable SNP 3.1 message which can then be queried and modified.  The objects also allow new SNP 3.1 messages to be created and dispatched.
+This library provides developers with the ability to hand-craft custom SNP 3.1 requests, responses and signals either by building the request from the bottom-up, or by translating a stream of bytes received by a socket into a viable SNP 3.1 message which can then be queried and modified.
 
 ### Use Cases
 
