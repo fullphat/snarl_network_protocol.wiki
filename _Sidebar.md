@@ -13,6 +13,9 @@ Oxide (SNP/HTTP)
 * [Objects](Oxide-Objects)
 * [Advanced Topics](Oxide-HTTP-Advanced-Topics)
 
+Libraries
+* [Libraries](SNP-Libraries)
+
 Tools
 * [Clients](SNP-Clients)
 * [Servers](SNP-Servers)
