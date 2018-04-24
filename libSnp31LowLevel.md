@@ -23,6 +23,9 @@ SNP31Request(string message)
 
 #### Properties
 
+|Name|Type|Description|
+|---|---|---|
+
 #### Methods
 
 #### Events
@@ -33,8 +36,16 @@ None
 
 #### Constructor
 
+```C#
+SNP31Response()
+SNP31Response(ResponseTypes type, SnarlStatusCode statusCode)
+SNP31Response(string message)
+```
 
 #### Properties
+
+|Name|Type|Description|
+|---|---|---|
 
 #### Methods
 
@@ -52,6 +63,9 @@ SNP31Signal(SignalTypes type, SnarlStatusCode statusCode)
 ```
 
 #### Properties
+
+|Name|Type|Description|
+|---|---|---|
 
 #### Methods
 
