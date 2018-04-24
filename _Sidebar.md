@@ -14,7 +14,7 @@ Oxide (SNP/HTTP)
 * [Advanced Topics](Oxide-HTTP-Advanced-Topics)
 
 Libraries
-* [Libraries](SNP-Libraries)
+* [Summary](Summary)
 * [libSnp](libSnp)
 * [libSnp31LowLevel](libSnp31LowLevel)
 * [libSnp31SubscriptionServer](libSnp31SubscriptionServer)
