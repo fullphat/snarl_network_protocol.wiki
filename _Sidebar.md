@@ -16,7 +16,7 @@ Oxide (SNP/HTTP)
 Tools
 * [Clients](SNP-Clients)
 * [Servers](SNP-Servers)
-* [Libraries](SNP-Libraries)
+* [Libraries](Libraries)
 * [Debugging](SNP-Debugging)
 
 Tutorials
