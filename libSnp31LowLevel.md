@@ -6,8 +6,9 @@ This library provides developers with the ability to hand-craft custom SNP 3.1 r
 ### Use Cases
 
 * For tools which want to be able to translate an ASCII string into a SNP 3.1 request (e.g. a variant of `heySnarl` that uses SNP 3.1)
-* For applications wishing to receive and process SNP 3.1 requests
-* For applications wishing to issue SNP 3.1 signals
+* Translate a Snarl request sent in a different format into SNP 3.1 (or vice versa)
+* Applications wishing to receive and process SNP 3.1 requests
+* Applications wishing to issue SNP 3.1 signals
 
 ## Objects
 
