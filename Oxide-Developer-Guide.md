@@ -18,7 +18,7 @@ Compared to previous versions of SNP/HTTP, Oxide v2:
 
 ## Standards
 
-Oxide enforces a number of standards in order to ensure a consistent approach.  If you've worked with other RESTful APIs, these should be no different:
+Oxide enforces a number of standards in order to ensure a consistent approach.  If you've worked with other RESTful APIs, these should be very familiar:
 
 * `POST` methods create or add artefacts
 * `GET` methods retrieve information
