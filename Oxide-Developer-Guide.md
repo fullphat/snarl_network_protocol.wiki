@@ -67,7 +67,7 @@ Firstly, we're talking to the [`notifications`](https://github.com/fullphat/snar
 
 ```json
 {
-  'title': 'Hello, world!'
+  "title": "Hello, world!"
 }
 ```
 
