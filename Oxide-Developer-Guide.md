@@ -5,13 +5,13 @@
 
 Oxide is the new name for our SNP/HTTP API.  SNP/HTTP stands for "Snarl Network Protocol over HTTP", which - apart from being a bit of a mouthful - is also starting to become slightly inaccurate, especially with the latest iteration of this API.
 
-> _This guide covers Oxide v2, a completely revised version of SNP/HTTP that follows a RESTful approach and uses a more structured request and response format.  For earlier versions of SNP/HTTP see (here)._
+> ![Info](http://fullphat.net/docs/icons/info.png) _This guide covers Oxide v2, a completely revised version of SNP/HTTP that follows a RESTful approach and uses a more structured request and response format.  For earlier versions of SNP/HTTP see (here)._
 
 At this time, version 2 is a developing specification.  We welcome contributions and suggestions to the specification but we strongly advise against attempting to implement it in anything other than a test application.
 
 Oxide v2 was first introduced in Snarl 5.0 Beta 2.
 
-> ![Warning](http://fullphat.net/docs/icons/warning.png) **The response Oxide returns has changed in Snarl 5.0 Beta 6.**  Now, Oxide will return a standard response irrespective of whether the request succeeded or failed.  See Response for more details.
+> ![Warning](http://fullphat.net/docs/icons/warning.png) _**The response Oxide returns has changed in Snarl 5.0 Beta 6.**  Now, Oxide will return a standard response irrespective of whether the request succeeded or failed.  See Response for more details._
 
 ## Benefits
 
