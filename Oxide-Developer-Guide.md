@@ -3,7 +3,7 @@
 
 # Introduction
 
-Oxide is the new name for the SNP/HTTP Snarl network protocol.  SNP/HTTP stands for "Snarl Network Protocol over HTTP", which - apart from being a bit of a mouthful - is also starting to become slightly inaccurate, especially with the latest iteration of this API - v2 - and this is largely why the name of the protocol has changed.  Note that this guide only covers Oxide v2; for earlier versions of SNP/HTTP see [here](x)._
+Oxide is the new name for the SNP/HTTP Snarl network protocol.  SNP/HTTP stands for "Snarl Network Protocol over HTTP", which - apart from being a bit of a mouthful - is also starting to become slightly inaccurate, especially with the latest iteration of this API - v2 - and this is largely why the name of the protocol has changed.  Note that this guide only covers Oxide v2; for earlier versions of SNP/HTTP see [here](x).
 
 ## Benefits
 
