@@ -7,9 +7,11 @@
 # Overview
 
 ### Base URI
-The base URI for SNP/HTTP V2 is `/v2`.  So, if Snarl is running on host `ninja`, and it's listening for SNP/HTTP on port 4444, an example call would be:
+The base URI for SNP/HTTP V2 is `/v2`.  So, if Snarl is running on host `cs30`, and it's listening for SNP/HTTP on port 4444, an example call would be:
 
-`http://ninja:4444/v2/authorise`
+```HTTP
+http://cs30:4444/v2/authorise
+```
 
 ### Content
 `POST` requests require a request body that is formatted as JSON.  All responses (except when calling the root endpoint) are formatted as JSON.
@@ -17,7 +19,7 @@ The base URI for SNP/HTTP V2 is `/v2`.  So, if Snarl is running on host `ninja`,
 ### Arguments
 With the exception of `/authorise`, every request must include an `access_token` as an argument within the URL query.  For example:
 
-`GET` `http://ninja:4444/v2/notifications?access_token=00000001`
+`GET` `http://cs30:4444/v2/notifications?access_token=00000001`
 
 ### Headers
 All `POST` requests must set `Content-Type` to `application/json`.  Other than that, no specific headers are required.
