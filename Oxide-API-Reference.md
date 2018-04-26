@@ -9,7 +9,7 @@
 ### Base URI
 The base URI for SNP/HTTP V2 is `/v2`.  So, if Snarl is running on host `cs30`, and it's listening for SNP/HTTP on port 4444, an example call would be:
 
-```HTTP
+```HTML
 http://cs30:4444/v2/authorise
 ```
 
