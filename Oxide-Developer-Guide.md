@@ -31,56 +31,66 @@ Oxide enforces a number of standards in order to ensure a consistent approach.  
 * `GET` methods retrieve information
 * `DELETE` methods delete or remove artefacts
 * All `POST` methods must use `application/json` as the content type
-* The custom header `oxide-authorisation` will be used to authorise communication with Snarl
+* The custom headers `oxide-auth-type`, `oxide-auth-keyhash` and `oxide-auth-salt` will be used to authorise communication with Snarl
 
 # Getting Started
-Most applications will use an existing wrapper library in the language of your choice, but it's important to familiarise yourself with the underlying API HTTP methods first.
+Most applications will use an existing wrapper library in the language of your choice, but if you want to get into the detail of Oxide, it's important to familiarise yourself with the underlying API HTTP methods first - and there's no easier way to get started than by using Curl, so let's dive straight in and say hello to Snarl:
 
-There's no easier way to get started than by using Curl, so let's dive straight in and say hello to Snarl:
-
-**`curl "http://localhost:8080/v2/"`**
+```
+curl "http://localhost:8080/v2/"
+```
 
 Snarl responds with:
 
-`Welcome to the Oxide version 2 API!  Note that this API is in development and, as such, should only be used for testing purposes.  Find out more about Oxide here: https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Developer-Guide`
+```
+Welcome to the Oxide version 2 API!  Note that this API is in development and, as such, should only be used for testing purposes.  Find out more about Oxide here: https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Developer-Guide
+```
 
 The first thing to note is that we're using Curl to talk to Snarl.  Curl comes installed on OS X and most mainstream Linux distributions.  If you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).  We use Curl in this guide as it's an excellent way to show the raw request and response content.
 
-We're talking to Snarl running on `localhost` and on port 8080, but we could just as well be talking to it on another server on our network, or even over the Internet.  See (here) for how to configure Oxide to listen on a particular port and (here) for how to get Windows to listen on more than just `localhost`.
+We're talking to Snarl running on `localhost`, port 8080 but we could just as well be talking to it on another server on our network, or even over the Internet.  See (here) for how to configure Oxide to listen on a particular port and (here) for how to get Windows to listen on more than just `localhost`.
 
 Now we've proven that Snarl's listening, let's display a notification:
 
-**`curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d '{ "title": "Hello, world!" }'`**
+```
+curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d '{ "title": "Hello, world!" }'
+```
 
-    {
-      "meta": {
-        "code": 201,
-        "text": "Created"
-      },
-      "data": {
-        "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
-      }
-    }
+```json
+{
+  "meta": {
+    "code": 201,
+    "text": "Created"
+  },
+  "data": {
+    "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
+  }
+}
+```
 
 There's a bit going on here, so let's step through it...
 
-Firstly, we're talking to the [`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-API-Reference#notifications-1) Oxide endpoint and, because we want to create a notification, we need to `POST` the data to Snarl (this is implied using the `-d` Curl switch) and we need to set the `Content-Type:` header to `application/json`.  Finally, we pass the following nugget of JSON in the request body to describe the notification we want:
+Firstly, we're talking to the [`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-API-Reference#notifications-1) Oxide endpoint and, because we want to create a notification, we need to `POST` the data to Snarl (this is implied using the `-d` Curl switch) and we need to set the `Content-Type` header to `application/json`.  Finally, we pass the following nugget of JSON in the request body to describe the notification we want:
 
-    {
-      'title': 'Hello, world!'
-    }
+```json
+{
+  'title': 'Hello, world!'
+}
+```
 
 Snarl responds with:
 
-    {
-      "meta": {
-        "code": 201,
-        "text": "Created"
-      },
-      "data": {
-        "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
-      }
-    }
+```json
+{
+  "meta": {
+    "code": 201,
+    "text": "Created"
+  },
+  "data": {
+    "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
+  }
+}
+```
 
 And the following appears on screen:
 
@@ -88,19 +98,23 @@ And the following appears on screen:
 
 This generates probably one of the most simplest notifications you can create, but it shows just how easy it is to talk to Snarl.  Let's really crank things up a notch and change the icon:
 
-**`curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d '{ "title": "Hello, world!", "icon": "!misc-hammer" }'`**
+```
+curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d '{ "title": "Hello, world!", "icon": "!misc-hammer" }'
+```
 
 Gives us this back from Snarl:
 
-    {
-      "meta": {
-        "code": 201,
-        "text": "Created"
-      },
-      "data": {
-        "id": "2d381ea2-7002-48f5-8d0f-d25543b97a2d"
-      }
-    }
+```json
+{
+  "meta": {
+    "code": 201,
+    "text": "Created"
+  },
+  "data": {
+    "id": "2d381ea2-7002-48f5-8d0f-d25543b97a2d"
+  }
+}
+```
 
 And this on screen:
 
@@ -111,36 +125,44 @@ Note that Snarl returns a different `id` this time.  This is the notification's 
 
 # Authorisation
 
-**Not currently implemented.**  However, the hash algorithm, key hash and salt would be passed in the `oxide-authorisation` header of each request if the transport is password-protected.  This would use the same format as SNP 3.1.
+> ![Warning](http://fullphat.net/docs/icons/warning.png) _**Not currently implemented:** However, the hash algorithm, key hash and salt would be passed in the `oxide-authorisation` header of each request if the transport is password-protected.  This would use the same format as SNP 3.1._
 
 ### Example
 
-`oxide-authorisation: MD5:0000000000000000.123456`
+```HTTP
+oxide-auth-type: SHA256
+oxide-auth-keyhash: 0000000000000000
+oxide-auth-salt: 123456
+```
 
 # Registering an application
 
 Applications are registered by `POST`ing an Oxide [`registration`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#registration) object to Snarl.  Let's say we want to register application `foo.bar` with Snarl:
 
-**`curl -H "Content-Type: application/json" "http://192.168.1.1:8080/v2/apps" -d "{ \"app-id\": \"foo.bar\", \"title\": \"Foo.Bar\" }"`**
+```
+curl -H "Content-Type: application/json" "http://192.168.1.1:8080/v2/apps" -d "{ \"app-id\": \"foo.bar\", \"title\": \"Foo.Bar\" }"
+```
 
 Returns:
 
-    {
-      "meta": {
-        "code": 201,
-        "text": "Created"
-      },
-    "data": {
-        "app-id": "foo.bar",
-        "title": "Foo.Bar",
-        "type": "Application",
-        "first_registered": "Sun, 11 Mar 2018 19:05:21 GMT",
-        "last_registered": "Sun, 11 Mar 2018 19:05:21 GMT",
-        "is_authorised": true,
-        "is_secured": false,
-        "icon": "C:\\Users\\foo\\AppData\\Local\\Temp\\b5753472-8fb7-42c4-949d-df80ef025bfd.png"
-      }
-    }
+```json
+{
+   "meta": {
+    "code": 201,
+    "text": "Created"
+  },
+"data": {
+    "app-id": "foo.bar",
+    "title": "Foo.Bar",
+    "type": "Application",
+    "first_registered": "Sun, 11 Mar 2018 19:05:21 GMT",
+    "last_registered": "Sun, 11 Mar 2018 19:05:21 GMT",
+    "is_authorised": true,
+    "is_secured": false,
+    "icon": "C:\\Users\\foo\\AppData\\Local\\Temp\\b5753472-8fb7-42c4-949d-df80ef025bfd.png"
+  }
+}
+```
 
 Indicating that the application was successfully registered.  Note that the `data` object in the response contains the corresponding [`application`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#application) object for the registered application.
 
