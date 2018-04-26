@@ -7,48 +7,46 @@
 # Overview
 
 ### Base URI
-The base URI for SNP/HTTP V2 is `/v2`.  So, if Snarl is running on host `cs30`, and it's listening for SNP/HTTP on port 4444, an example call would be:
+The base URI for SNP/HTTP V2 is `/v2`.  So, if Snarl is running on host `cs30`, and it's listening for SNP/HTTP on port 4444, a hypothetical URL would look like this:
 
 ```HTTP
-http://cs30:4444/v2/authorise
+http://cs30:4444/v2/notifications
 ```
 
 ### Content
 `POST` requests require a request body that is formatted as JSON.  All responses (except when calling the root endpoint) are formatted as JSON.
 
 ### Arguments
-With the exception of `/authorise`, every request must include an `access_token` as an argument within the URL query.  For example:
-
-`GET` `http://cs30:4444/v2/notifications?access_token=00000001`
+No arguments are required by default, however some functions may require arguments to be provided.
 
 ### Headers
-All `POST` requests must set `Content-Type` to `application/json`.  Other than that, no specific headers are required.
+All `POST` requests must set `Content-Type` to `application/json`.  Requests that require authentication must include the hash algorithm, salt and key hash in the header - see the [Authentication](x) section for more details.
 
 ### Methods
-
 * `GET` requests are used to return information
-
-* `POST` requests create new things like application registrations, events and notifications
-
-* `DELETE` requests unregister applications, remove events and hide notifications
+* `POST` requests create new things like application registrations and notifications
+* `DELETE` requests unregister applications and hide notifications
 
 ### Responses
-Every request generates the same response.  The response will contain two objects:
+Every request generates the same response, which will contain two objects:
 
-* [`meta`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#meta) - which indicates whether the request was successful or not.  If the request was not successful, the meta object may contain an explanation of why it failed
+* [`meta`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#meta): indicates whether the request was successful or not.  If the request was not successful, the meta object may contain an explanation of why it failed;
 
-* [`data`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#data) - contains information relevant to the request.  If the request was not successful, an empty data object will be returned
+* [`data`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#data): contains information relevant to the request.  If the request was not successful, an empty data object will be returned.
 
 #### Example Success Response
 
-    {
-      "meta": {
-        "code": 201,
-        "text": "Created"
-      },
-      "data": {
-        "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
-      }
+```JSON
+{
+  "meta": {
+    "code": 201,
+    "text": "Created"
+  },
+  "data": {
+    "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
+  }
+}
+```
 
 #### Example Failure Response
 
