@@ -20,10 +20,12 @@ Adds or updates one or more events to the application specified by `AppId`.  If 
 |----|------|-----------|
 |`AppId`|Required|Application identifier|
 
+#### Authentication
+
+If a password was specified when the application was registered, the same password must be included in the `oxide-password` header of the request.
+
 #### Request Body
-
-
-
+Must be a list of one or more [Event](event) objects contains details of the events to create or update.
 
 #### Response
 
