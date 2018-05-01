@@ -1,5 +1,5 @@
 ## Overview
-This service allows applications to create and delete event classes within a particular application.
+These endpoints allow applications to create and delete event classes within a particular application.
 
 ## Contents
 
