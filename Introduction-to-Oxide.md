@@ -54,7 +54,7 @@ http://cs30:4444/v2/notifications
 ### Authentication
 
 * Retrieving information does not require authentication
-* Modifying or deleting requires authentication
+* Modifying or deleting requires authentication - this is achieved by including the password used when registering the application in the `oxide-password` header
 
 ### Responses
 Every request generates the same response, which will contain two objects:
