@@ -16,7 +16,6 @@ These endpoints allow applications to create and delete event classes within a p
 
 ## Endpoints
 
----
 ### `GET` /events/{Guid}
 Returns a list of [Event](x) objects associated with the application specified by `Guid`.
 
