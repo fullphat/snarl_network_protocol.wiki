@@ -14,6 +14,7 @@ These endpoints allow applications to create and delete event classes within a p
 
 `POST` and `DELETE` endpoints require the application's password (if one was specified during registration) to be included in the request `oxide-password` header.  These methods also require the application's identifier - as opposed to its Guid - to be used as the resource identifier.
 
+## Endpoints
 
 ---
 ### `GET` /events/{Guid}
