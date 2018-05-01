@@ -3,6 +3,12 @@ These endpoints allow applications to create and delete event classes within a p
 
 ## Contents
 
+* [`GET` /events/{Guid}](#get-eventsguid): Returns the events for a particular application
+* [`POST` /events/{AppId}](#post-eventsappid): Adds one or more events to an application
+* [`DELETE` /events/{AppId}](#delete-events): Removes all events from an application
+* [`DELETE` /events/{AppId}/{EventId}](#delete-events): Removes a specific event from an application
+
+
 |Method|Description|
 |------|-----------|
 |[`GET` /events/{Guid}](#get-eventsguid)|Returns the events for a particular application|
