@@ -52,7 +52,26 @@ If a password was specified when the application was registered, the same passwo
 #### Request Body
 Must be a list of one or more [Event](event) objects contains details of the events to create or update.
 
-Example:
+#### Response
+
+|Code|Likely cause|
+|-----------|-----------|
+|`OK`|Specified events were added or updated successfully.|
+|`400`|Incorrectly formatted data or at least one `event` object missing an `event-id` parameter|
+|`401`|Transport authentication or application password protection mismatch|
+|`NotFound`|The application specified in `AppId` isn't registered|
+
+#### Notes
+
+* For requests containing multiple events, the response `Reason` will contain details of how many events were successfully updated or created.
+
+#### Example
+
+##### Request
+
+`POST /v2/events/foo/`
+
+##### Body
 
 ```json
 [
@@ -76,22 +95,22 @@ Example:
 ]
 ```
 
-#### Response
+##### Response
 
-|Code|Likely cause|
-|-----------|-----------|
-|`OK`|Specified events were added or updated successfully.|
-|`400`|Incorrectly formatted data or at least one `event` object missing an `event-id` parameter|
-|`401`|Transport authentication or application password protection mismatch|
-|`NotFound`|The application specified in `AppId` isn't registered|
-
-#### Notes
-
-* For requests containing multiple events, the response `Reason` will contain details of how many events were successfully updated or created.
-
-
-
-
+```json
+{
+  "Meta": {
+    "Code": 200,
+    "Text": "OK",
+    "Reason": "4 of 4 event(s) created or updated",
+    "Timestamp": "2018-05-01T17:07:16.9044786+01:00",
+    "Host": "cs30",
+    "Platform": "Win32NT",
+    "PlatformVersion": "6.1.7601.65536"
+  },
+  "Data": null
+}
+```
 
 
 
