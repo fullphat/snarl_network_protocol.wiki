@@ -20,6 +20,14 @@ Compared to previous versions of SNP/HTTP, Oxide v2:
 
 Oxide enforces a number of standards in order to ensure a consistent approach.  If you've worked with other RESTful APIs, these should be very familiar.
 
+### Base URI
+
+The base URI for SNP/HTTP V2 is `/v2`.  So, if Snarl is running on host `cs30`, and it's listening for Oxide requests on port 4444, a hypothetical URL would look like this:
+
+```HTTP
+http://cs30:4444/v2/notifications
+```
+
 ### Methods
 
 * `POST` methods create or update artefacts
@@ -30,6 +38,8 @@ Oxide enforces a number of standards in order to ensure a consistent approach.  
 ### Content type
 
 * All `POST` methods must use `application/json` as the content type
+* `POST` requests require a request body that is formatted as JSON
+* All responses (except when calling the root endpoint) are formatted as JSON
 
 ### Headers
 
@@ -45,18 +55,6 @@ Oxide enforces a number of standards in order to ensure a consistent approach.  
 
 * Retrieving information does not require authentication
 * Modifying or deleting requires authentication
-
-## Key Metrics
-
-### Base URI
-The base URI for SNP/HTTP V2 is `/v2`.  So, if Snarl is running on host `cs30`, and it's listening for Oxide requests on port 4444, a hypothetical URL would look like this:
-
-```HTTP
-http://cs30:4444/v2/notifications
-```
-
-### Content
-`POST` requests require a request body that is formatted as JSON.  All responses (except when calling the root endpoint) are formatted as JSON.
 
 ### Responses
 Every request generates the same response, which will contain two objects:
