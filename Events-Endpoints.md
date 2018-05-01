@@ -64,19 +64,6 @@ Example:
 
 * For requests containing multiple events, the response `Reason` will contain details of how many events were successfully updated or created.
 
-#### Example
-
-```
-curl -H "Content-Type: application/json" "http://192.168.1.110:8080/v2/events/app" -d '{ "events": [ { "event-id": "foo", "name": "Event Foo" } ] }'
-```
-
-    {
-      "success": {}
-    }
-
-
-
-
 
 ---
 ### `GET` `/events/:appId`
