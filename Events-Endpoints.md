@@ -27,9 +27,7 @@ Adds or updates one or more events to the application specified by `AppId`.  If 
 
 #### Response
 
-Returns `200` if all events were added or updated successfully, or one of the following errors:
-
-|Status Code|Likely cause|
+|Code|Likely cause|
 |-----------|-----------|
 |`OK`|Specified events were added or updated successfully.|
 |`400`|Incorrectly formatted data or at least one `event` object missing an `event-id` parameter|
