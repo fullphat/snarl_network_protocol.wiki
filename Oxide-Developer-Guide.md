@@ -1,7 +1,8 @@
 > ![Warning](http://fullphat.net/docs/icons/warning.png) _**This is provisional documentation.**_
 > _Applications should not attempt to implement any features listed in this document, other than for development or testing purposes.  The documentation is provided for open access to encourage interest in forthcoming features and to solicit feedback and suggestions. It is therefore provided "as is" and is subject to ongoing change and revision._
 
-Oxide is the new name for the SNP/HTTP Snarl network protocol.  SNP/HTTP stands for "Snarl Network Protocol over HTTP", which - apart from being a bit of a mouthful - is also starting to become slightly inaccurate, especially with the latest iteration of this API - v2 - and this is largely why the name of the protocol has changed.  Note that this guide only covers Oxide v2; for earlier versions of SNP/HTTP see [here](http://snarl.fullphat.net/content/developers/snarl-network-protocol-snp/snphttp).
+![Info](http://fullphat.net/docs/icons/info.png) Oxide is the new name for the SNP/HTTP Snarl network protocol. 
+ Note that this guide only covers Oxide v2; for earlier versions of SNP/HTTP see [here](http://snarl.fullphat.net/content/developers/snarl-network-protocol-snp/snphttp).
 
 ## Key Principles
 
