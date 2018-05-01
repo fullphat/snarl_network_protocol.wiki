@@ -5,7 +5,7 @@ This service allows applications to create and delete event classes within a par
 
 |Method|Function|Description|
 |------|--------|-----------|
-|`POST`|[`/events/{AppId}`](#post-events)|Adds one or more events to an application|
+|[`POST` /events/{AppId}](x) |[`/events/{AppId}`](#post-events)|Adds one or more events to an application|
 |`DELETE`|[`/events/{AppId}/{EventId}`](#delete-events)|Removes a specific event class from an application|
 |`DELETE`|[`/events/{AppId}`](#delete-events)|Removes all events from the specified application|
 |`GET`|[`/events/{Guid}`](#get-events)|Returns an [`events`](#events) object which contains details of the event classes assigned to the specified application|
