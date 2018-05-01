@@ -12,19 +12,18 @@ These endpoints allow applications to create and delete event classes within a p
 
 ---
 ### `POST` /events/{AppId}
-Adds one or more events to the application specified by `:appId`.  If a particular event exists, it will be updated with any new information provided.
+Adds or updates one or more events to the application specified by `AppId`.  If a particular event already exists, it will be updated with any new information provided.
 
 #### Parameters
 
 |Name|Status|Description|
 |----|------|-----------|
-|`AppId`|Required|Application identifier.|
+|`AppId`|Required|Application identifier|
 
-#### Data Arguments
+#### Request Body
 
-|Name|Status|Description|
-|----|------|-----------|
-|`events`|Required|A completed [`events`](#events) object containing the event classes to add or update.|
+
+
 
 #### Response
 
@@ -32,15 +31,20 @@ Returns `200` if all events were added or updated successfully, or one of the fo
 
 |Status Code|Likely cause|
 |-----------|-----------|
+|`OK`|Specified events were added or updated successfully.|
 |`400`|Incorrectly formatted data or at least one `event` object missing an `event-id` parameter|
 |`401`|Transport authentication or application password protection mismatch|
-|`404`|Application `:appId` not registered|
+|`NotFound`|The application specified in `AppId` isn't registered|
 
-Note that any classes that were added will remain, but processing of further events will stop.
+#### Notes
+
+* For requests containing multiple events, the response `Reason` will contain details of how many events were successfully updated or created.
 
 #### Example
 
-**`curl -H "Content-Type: application/json" "http://192.168.1.110:8080/v2/events/app" -d '{ "events": [ { "event-id": "foo", "name": "Event Foo" } ] }'`**
+```
+curl -H "Content-Type: application/json" "http://192.168.1.110:8080/v2/events/app" -d '{ "events": [ { "event-id": "foo", "name": "Event Foo" } ] }'
+```
 
     {
       "success": {}
