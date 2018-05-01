@@ -3,7 +3,7 @@
 
 Oxide is the new name for the SNP/HTTP Snarl network protocol, which allows applications to create notifications using standard web requests.  Advantages of Oxide also include native encryption of requests by using HTTPS.
 
-![Info](http://fullphat.net/docs/icons/info.png) This guide covers Oxide v2; for earlier versions of SNP/HTTP see [here](http://snarl.fullphat.net/content/developers/snarl-network-protocol-snp/snphttp).
+> ![Info](http://fullphat.net/docs/icons/info.png) _This guide covers Oxide v2; for earlier versions of SNP/HTTP see [here](http://snarl.fullphat.net/content/developers/snarl-network-protocol-snp/snphttp)._
 
 ## Key Principles
 
