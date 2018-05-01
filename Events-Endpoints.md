@@ -27,6 +27,30 @@ If a password was specified when the application was registered, the same passwo
 #### Request Body
 Must be a list of one or more [Event](event) objects contains details of the events to create or update.
 
+Example:
+
+```json
+[
+  {
+    "Id": "bar",
+    "Name": "Bar",
+    "Enabled": false,
+  },
+  {
+    "Id": "bar2",
+    "Name": "Bar2",
+    "Enabled": true,
+  },
+  {
+    "Id": "foo",
+    "Name": "Foo",
+  },
+  {
+    "Id": "foo2",
+  },
+]
+```
+
 #### Response
 
 |Code|Likely cause|
