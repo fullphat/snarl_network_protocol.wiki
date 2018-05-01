@@ -1,9 +1,9 @@
 > ![Warning](http://fullphat.net/docs/icons/warning.png) _**This is provisional documentation.**_
 > _Applications should not attempt to implement any features listed in this document, other than for development or testing purposes.  The documentation is provided for open access to encourage interest in forthcoming features and to solicit feedback and suggestions. It is therefore provided "as is" and is subject to ongoing change and revision._
 
+## Registering and Unregistering
 
-
-# Registering an application
+### Registering
 
 Applications are registered by `POST`ing an Oxide [`registration`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#registration) object to Snarl.  Let's say we want to register application `foo.bar` with Snarl:
 
@@ -36,8 +36,18 @@ Indicating that the application was successfully registered.  Note that the `dat
 
 Snarl R5.0 only needs an application to be registered once rather than each time Snarl is launched.
 
+### Unregistering
 
-# Creating an event
+Applications unregister by calling the `DELETE /v2/apps/` endpoint, passing both the private identifier and the password used when it was first registered.  Usually, an application would only unregister as part of its uninstallation process.
+
+> ![Warning](http://fullphat.net/docs/icons/warning.png) _Typically, applications should not need to unregister themselves with Snarl.  Unregistering with Snarl causes any customisation the user has created to be lost, and will require your application to re-register with Snarl._
+
+## Events
+
+### Creating an Event
+
+
+### Deleting an Event
 
 
 # Displaying a notification
