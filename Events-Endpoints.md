@@ -100,36 +100,8 @@ Example:
 
 
 ---
-### `GET` `/events/:appId`
-Returns the events associated with the application specified by `:appId`.
 
-#### Required Arguments
-
-|Name|Description|
-|----|-----------|
-|`app-id`|The application identifier to retrieve information on.|
-
-#### Optional Arguments
-None.
-
-#### Response
-If the information was retrieved a [`success`](#success) object with an [`application`](#application) object included.  If an error occurs, a [`failed`](#failed) object will be returned.
-
-Possible reasons for failure include:
-* The specified application wasn't registered using the provided `access_token`.
-
-#### Example
-
-`x`
-
-    {
-      "success": {
-        "app-id": "my app"
-      }
-    }
-
-
-### `DELETE` `/events/{app-id}/{event-id}`
+### `DELETE` /events/{AppId}/{EventId}
 Removes the event with `{event-id}` from registration `{app-id}`.
 
 #### Required Arguments
