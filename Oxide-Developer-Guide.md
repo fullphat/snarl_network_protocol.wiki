@@ -1,32 +1,95 @@
 > ![Warning](http://fullphat.net/docs/icons/warning.png) _**This is provisional documentation.**_
 > _Applications should not attempt to implement any features listed in this document, other than for development or testing purposes.  The documentation is provided for open access to encourage interest in forthcoming features and to solicit feedback and suggestions. It is therefore provided "as is" and is subject to ongoing change and revision._
 
-# Introduction
-
 Oxide is the new name for the SNP/HTTP Snarl network protocol.  SNP/HTTP stands for "Snarl Network Protocol over HTTP", which - apart from being a bit of a mouthful - is also starting to become slightly inaccurate, especially with the latest iteration of this API - v2 - and this is largely why the name of the protocol has changed.  Note that this guide only covers Oxide v2; for earlier versions of SNP/HTTP see [here](x).
 
-## Benefits
+## Key Principles
 
 Compared to previous versions of SNP/HTTP, Oxide v2:
 
-* Adopts a RESTful approach
+* Adopts a RESTful approach (more on this below)
 * Will support authorisation
 * Will support secure transmission (via HTTPS)
-* Defines a small number of endpoints
+* Defines a small number of structured endpoints
+* Defines standard request and response objects
 * Uses JSON as the mechanism of choice for passing data back and forth
 * Provides a greater level of access to Snarl metadata than other transports (including Win32)
 
 ## Standards
 
-Oxide enforces a number of standards in order to ensure a consistent approach.  If you've worked with other RESTful APIs, these should be very familiar:
+Oxide enforces a number of standards in order to ensure a consistent approach.  If you've worked with other RESTful APIs, these should be very familiar.
 
-* `POST` methods create or add artefacts
+### Methods
+
+* `POST` methods create or update artefacts
 * `GET` methods retrieve information
 * `DELETE` methods delete or remove artefacts
+* Other methods (e.g. `PUT`) are not currently used
+
+### Content type
+
 * All `POST` methods must use `application/json` as the content type
+
+### Headers
+
+* The custom header `oxide-password` is used to specify a password where one is required
 * The custom headers `oxide-auth-type`, `oxide-auth-keyhash` and `oxide-auth-salt` will be used to authorise communication with Snarl
 
+### Resource Identifiers
 
+* When retrieving information, use the application or event Guid.  This is publicly available (e.g. by calling `GET /apps`).
+* When creating, updating or deleting, you must use the application or event identifier.  This is not publicly available and is usually only known by the application itself.
+
+### Authentication
+
+* Retrieving information does not require authentication
+* Modifying or deleting requires authentication
+
+## Key Metrics
+
+### Base URI
+The base URI for SNP/HTTP V2 is `/v2`.  So, if Snarl is running on host `cs30`, and it's listening for Oxide requests on port 4444, a hypothetical URL would look like this:
+
+```HTTP
+http://cs30:4444/v2/notifications
+```
+
+### Content
+`POST` requests require a request body that is formatted as JSON.  All responses (except when calling the root endpoint) are formatted as JSON.
+
+### Responses
+Every request generates the same response, which will contain two objects:
+
+* [`meta`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#meta): indicates whether the request was successful or not, and may contain additional metadata such as the responding server name and response timestamp.  If the request was not successful, the meta object may also contain a human-readable explanation of why it failed;
+
+* [`data`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#data): if the request was successful, information provided in response to the request will be in here.  If the request was not successful, an empty object will be returned.
+
+#### Example Success Response
+
+```JSON
+{
+  "meta": {
+    "code": 201,
+    "text": "Created"
+  },
+  "data": {
+    "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
+  }
+}
+```
+
+#### Example Failure Response
+
+```json
+{
+ "meta": {
+   "code": 404,
+   "text": "NotFound",
+   "reason": "Application 'foo.bar' isn't registered."
+  },
+  "data": null
+}
+```
 
 
 
