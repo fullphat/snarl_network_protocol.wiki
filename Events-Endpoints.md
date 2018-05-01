@@ -1,7 +1,7 @@
 ## Overview
 These endpoints allow applications to create and delete event classes within a particular application.
 
-## Contents
+### Contents
 
 * [`GET` /events/{Guid}](#get-eventsguid): Returns the events for a particular application
 * [`POST` /events/{AppId}](#post-eventsappid): Adds one or more events to an application
