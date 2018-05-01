@@ -3,59 +3,15 @@ This service allows applications to create and delete event classes within a par
 
 ## Contents
 
-|Method|Function|Description|
-|------|--------|-----------|
-|[`POST` /events/{AppId}](x) |[`/events/{AppId}`](#post-events)|Adds one or more events to an application|
-|`DELETE`|[`/events/{AppId}/{EventId}`](#delete-events)|Removes a specific event class from an application|
-|`DELETE`|[`/events/{AppId}`](#delete-events)|Removes all events from the specified application|
-|`GET`|[`/events/{Guid}`](#get-events)|Returns an [`events`](#events) object which contains details of the event classes assigned to the specified application|
+|Method|Description|
+|------|-----------|
+|[`POST` /events/{AppId}](#post-events)|Adds one or more events to an application|
+|[`DELETE` /events/{AppId}](#delete-events)|Removes all events from an application|
+|[`DELETE` /events/{AppId}/{EventId}](#delete-events)|Removes a specific event from an application|
+|[`GET` /events/{Guid}](#get-events)|Returns the events for a particular application|
 
 
-## `/events`
-Manages notification event classes.  The following functions are defined:
 
-|Method|Function|Description|
-|------|--------|-----------|
-|`POST`|[`/events/:appId`](#post-events)|Adds one or more events to an application|
-|`DELETE`|[`/events/:appId/:eventId`](#delete-events)|Removes a specific event class from an application|
-|`DELETE`|[`/events/:appId`](#delete-events)|Removes all events from the specified application|
-|`GET`|[`/events/:appId`](#get-events)|Returns an [`events`](#events) object which contains details of the event classes assigned to the specified application|
-
-
-### `POST` `/events/:appId`
-Adds one or more events to the application specified by `:appId`.  If a particular event exists, it will be updated with any new information provided.
-
-#### Path Arguments
-
-|Name|Status|Description|
-|----|------|-----------|
-|`:appId`|Required|Application identifier.|
-
-#### Data Arguments
-
-|Name|Status|Description|
-|----|------|-----------|
-|`events`|Required|A completed [`events`](#events) object containing the event classes to add or update.|
-
-#### Response
-
-Returns `200` if all events were added or updated successfully, or one of the following errors:
-
-|Status Code|Likely cause|
-|-----------|-----------|
-|`400`|Incorrectly formatted data or at least one `event` object missing an `event-id` parameter|
-|`401`|Transport authentication or application password protection mismatch|
-|`404`|Application `:appId` not registered|
-
-Note that any classes that were added will remain, but processing of further events will stop.
-
-#### Example
-
-**`curl -H "Content-Type: application/json" "http://192.168.1.110:8080/v2/events/app" -d '{ "events": [ { "event-id": "foo", "name": "Event Foo" } ] }'`**
-
-    {
-      "success": {}
-    }
 
 
 ### `GET` `/events/:appId`
