@@ -5,7 +5,16 @@
 
 ### Registering
 
-Applications are registered by `POST`ing an Oxide [`registration`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#registration) object to Snarl.  Let's say we want to register application `foo.bar` with Snarl:
+Applications are registered by `POST`ing a [`registration`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#registration) object to Snarl.  The registration object looks like this:
+
+```json
+{
+  "app-id": "foo.bar", 
+  "title": "Foo.Bar"
+}
+```
+
+  Let's say we want to register application `foo.bar` with Snarl:
 
 ```
 curl -H "Content-Type: application/json" "http://192.168.1.1:8080/v2/apps" -d "{ \"app-id\": \"foo.bar\", \"title\": \"Foo.Bar\" }"
