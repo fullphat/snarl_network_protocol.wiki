@@ -11,7 +11,6 @@ This service allows applications to create and delete event classes within a par
 |[`GET` /events/{Guid}](#get-events)|Returns the events for a particular application|
 
 ---
-
 ### `POST` /events/{AppId}
 Adds one or more events to the application specified by `:appId`.  If a particular event exists, it will be updated with any new information provided.
 
@@ -51,7 +50,7 @@ Note that any classes that were added will remain, but processing of further eve
 
 
 
-
+---
 ### `GET` `/events/:appId`
 Returns the events associated with the application specified by `:appId`.
 
