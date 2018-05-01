@@ -5,10 +5,36 @@ These endpoints allow applications to create and delete event classes within a p
 
 |Method|Description|
 |------|-----------|
+|[`GET` /events/{Guid}](#get-eventsguid)|Returns the events for a particular application|
 |[`POST` /events/{AppId}](#post-eventsappid)|Adds one or more events to an application|
 |[`DELETE` /events/{AppId}](#delete-events)|Removes all events from an application|
 |[`DELETE` /events/{AppId}/{EventId}](#delete-events)|Removes a specific event from an application|
-|[`GET` /events/{Guid}](#get-events)|Returns the events for a particular application|
+
+---
+### `GET` /events/{Guid}
+Returns a list of [Event](x) objects associated with the application specified by `Guid`.
+
+#### Authentication
+Not required.
+
+#### Request Body
+Not required.
+
+#### Response
+
+UPDATE REQUIRED
+
+|Code|Likely cause|
+|-----------|-----------|
+|`OK`|Specified events were added or updated successfully.|
+|`400`|Incorrectly formatted data or at least one `event` object missing an `event-id` parameter|
+|`401`|Transport authentication or application password protection mismatch|
+|`NotFound`|The application specified in `AppId` isn't registered|
+
+#### Notes
+
+* Unlike other endpoints, this endpoint uses the application's Guid, not it's identifier.
+
 
 ---
 ### `POST` /events/{AppId}
@@ -63,6 +89,15 @@ Example:
 #### Notes
 
 * For requests containing multiple events, the response `Reason` will contain details of how many events were successfully updated or created.
+
+
+
+
+
+
+
+
+
 
 
 ---
