@@ -11,16 +11,16 @@ These endpoints allow applications to create and delete event classes within a p
 |[`DELETE` /events/{AppId}/{EventId}](#delete-events)|Removes a specific event from an application|
 
 ---
-### `GET` /events/{Guid}
+## `GET` /events/{Guid}
 Returns a list of [Event](x) objects associated with the application specified by `Guid`.
 
-#### Authentication
+### Authentication
 Not required.
 
-#### Request Body
+### Request Body
 Not required.
 
-#### Response
+### Response
 
 UPDATE REQUIRED
 
@@ -31,26 +31,20 @@ UPDATE REQUIRED
 |`401`|Transport authentication or application password protection mismatch|
 |`NotFound`|The application specified in `AppId` isn't registered|
 
-#### Notes
+### Notes
 
 * Unlike other endpoints, this endpoint uses the application's Guid, not it's identifier.
 
 
 ---
-### `POST` /events/{AppId}
+## `POST` /events/{AppId}
 Adds or updates one or more events to the application specified by `AppId`.  If a particular event already exists, it will be updated with any new information provided.
 
-#### Parameters
-
-|Name|Status|Description|
-|----|------|-----------|
-|`AppId`|Required|Application identifier|
-
-#### Authentication
+### Authentication
 
 If a password was specified when the application was registered, the same password must be included in the `oxide-password` header of the request.
 
-#### Request Body
+### Request Body
 Must be a list of one or more [Event](event) objects contains details of the events to create or update.
 
 Example:
@@ -77,7 +71,7 @@ Example:
 ]
 ```
 
-#### Response
+### Response
 
 |Code|Likely cause|
 |-----------|-----------|
@@ -86,7 +80,7 @@ Example:
 |`401`|Transport authentication or application password protection mismatch|
 |`NotFound`|The application specified in `AppId` isn't registered|
 
-#### Notes
+### Notes
 
 * For requests containing multiple events, the response `Reason` will contain details of how many events were successfully updated or created.
 
