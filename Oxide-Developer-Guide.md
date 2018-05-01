@@ -30,7 +30,7 @@ Oxide enforces a number of standards in order to ensure a consistent approach.  
 Most applications will use an existing wrapper library in the language of your choice, but if you want to get into the detail of Oxide, it's important to familiarise yourself with the underlying API HTTP methods first - and there's no easier way to get started than by using Curl, so let's dive straight in and say hello to Snarl:
 
 ```
-curl "http://localhost:8080/v2/"
+curl "http://cs30:8080/v2/"
 ```
 
 Snarl responds with:
@@ -41,12 +41,12 @@ Welcome to the Oxide version 2 API!  Note that this API is in development and, a
 
 The first thing to note is that we're using Curl to talk to Snarl.  Curl comes installed on OS X and most mainstream Linux distributions.  If you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).  We use Curl in this guide as it's an excellent way to show the raw request and response content.
 
-We're talking to Snarl running on `localhost`, port 8080 but we could just as well be talking to it on another server on our network, or even over the Internet.  See (here) for how to configure Oxide to listen on a particular port and (here) for how to get Windows to listen on more than just `localhost`.
+We're talking to Snarl running on server `cs30`, port 8080 but we could just as well be talking to it on another server on our network, or even over the Internet.  See (here) for how to configure Oxide to listen on a particular port and (here) for how to get Windows to listen on more than just `cs30`.
 
 Now we've proven that Snarl's listening, let's display a notification:
 
 ```
-curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d '{ "title": "Hello, world!" }'
+curl -H "Content-Type: application/json" "http://cs30:8080/v2/notifications" -d '{ "title": "Hello, world!" }'
 ```
 
 ```json
@@ -92,7 +92,7 @@ And the following appears on screen:
 This generates probably one of the most simplest notifications you can create, but it shows just how easy it is to talk to Snarl.  Let's really crank things up a notch and change the icon:
 
 ```
-curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d '{ "title": "Hello, world!", "icon": "!misc-hammer" }'
+curl -H "Content-Type: application/json" "http://cs30:8080/v2/notifications" -d '{ "title": "Hello, world!", "icon": "!misc-hammer" }'
 ```
 
 Gives us this back from Snarl:
@@ -175,7 +175,7 @@ This is done by `POST`ing to the `/v2/notifications/` endpoint, passing the appl
 
 Let's say we have an application registered as `app` with an event called `foo`.  We can create a simple notification as follows:
 
-**`curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications/app/foo" -d '{ "title": "Hello, world!" }'`**
+**`curl -H "Content-Type: application/json" "http://cs30:8080/v2/notifications/app/foo" -d '{ "title": "Hello, world!" }'`**
 
     {
       "success": {
