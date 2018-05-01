@@ -44,7 +44,7 @@ http://cs30:4444/v2/notifications
 
 ### Headers
 
-* The custom header `oxide-password` is used to specify a password where one is required
+* If a password is required, it is passed in the `oxide-password` custom header
 * The custom headers `oxide-auth-type`, `oxide-auth-keyhash` and `oxide-auth-salt` will be used to authorise communication with Snarl
 
 ### Resource Identifiers
