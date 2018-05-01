@@ -15,7 +15,7 @@ Welcome to the Oxide version 2 API!  Note that this API is in development and, a
 
 The first thing to note is that we're using Curl to talk to Snarl.  Curl usually comes installed by default on OS X and most mainstream Linux distributions.  If you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).  We use Curl in this guide as it's an excellent way to show the raw request and response content.
 
-The next thing to note is that we're talking to Snarl running on `localhost`, port 8080 but we could just as well be talking to it on a different server on the local network, or over the Internet.  See (here) for how to configure Oxide to listen on a particular port and (here) for how to get Windows to listen on more than just `localhost`.
+The next thing to note is that we're talking to Snarl running on `localhost`, port 8080 but we could just as well be talking to it on a different server on the local network, or over the Internet.  See (here) for how to configure Oxide to listen on a particular port and [here](Oxide-HTTP-Advanced-Topics#listening-on-more-than-just-localhost) for how to get Windows to listen on more than just `localhost`.
 
 Now we've proven that Snarl is listening, let's display a notification:
 
