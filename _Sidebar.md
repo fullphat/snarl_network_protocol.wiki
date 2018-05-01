@@ -7,7 +7,7 @@ SNP 3.1
 * [Advanced Topics](SNP-3.1-Advanced-Topics)
 
 Oxide (SNP/HTTP)
-* [Developer Guide](Oxide-Developer-Guide)  
+* [Introduction](Introduction-to-Oxide)  
 * [Getting Started](Getting-Started-with-Oxide)
 * [API Reference](Oxide-API-Reference)
 * [Endpoints](Oxide-Endpoints)
