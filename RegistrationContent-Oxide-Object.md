@@ -11,7 +11,7 @@
 |`Title`|String|**Required.** The name of the application.|
 |`ConfigurationUrl`|String|URL to the application's configuration page, if it supports this feature.|
 |`Description`|String|Provides more information about the application.|
-|`Events`|List|List of [`EventContent`](x) objects to be added.|
+|`Events`|List|List of [`EventContent`](EventContent-Oxide-Object) objects to be added.|
 |`Icon`|String|Specifies the icon to use.  Can be a URL, file path, or stock icon.|
 |`Version`|String|Free-form string that indicates the version number of the application.|
 
