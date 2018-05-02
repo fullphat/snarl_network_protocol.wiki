@@ -45,11 +45,11 @@ UPDATE REQUIRED
 Registers an application.
 
 #### Authentication
-Not required.
+Recommended although not mandatory.  If the application has already been registered previously, and a password was supplied, the same password must be included.
 
 #### Request Body
 
-Must be a Registration Object.
+[Registration object](x) with at least the `AppId` and `Title` fields completed.
 
 ```C#
 public string AppId = "";
