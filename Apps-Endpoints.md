@@ -17,7 +17,7 @@ These endpoints allow applications register and unregister themselves.
 ## Endpoints
 
 ### `GET` `/apps`
-### `GET` /apps/{Guid}
+### `GET` `/apps/{Guid}`
 
 Returns details for all registered applications, or just for the application specified by `{Guid}`.  The root endpoint will return a list of [RegistrationInfo](x) objects; the resource-specific version will return a single [RegistrationInfo](x) object for the specified registration.
 
@@ -43,7 +43,7 @@ UPDATE REQUIRED
 * Unlike other endpoints, this endpoint uses the application's Guid, not it's identifier.
 
 ---
-### `POST` /apps
+### `POST` `/apps`
 Registers an application.
 
 #### Authentication
@@ -117,7 +117,7 @@ UPDATE REQUIRED
 
 
 ---
-### `DELETE` /apps/{AppId}
+### `DELETE` `/apps/{AppId}`
 
 Unregisters the specified application.
 
