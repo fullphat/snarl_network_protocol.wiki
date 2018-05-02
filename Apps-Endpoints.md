@@ -42,6 +42,58 @@ UPDATE REQUIRED
 
 * Unlike other endpoints, this endpoint uses the application's Guid, not it's identifier.
 
+#### Example
+
+##### Request
+
+`GET /apps/fb4d1dd0-d628-4c42-97d5-9baa45fc77a0`
+
+##### Response
+
+```json
+{
+  "Meta": {
+    "Code": 200,
+    "Text": "OK",
+    "Message": "",
+    "Timestamp": "2018-05-02T13:28:47.7295473+01:00",
+    "Host": "cs30",
+    "Platform": "Win32NT",
+    "PlatformVersion": "6.1.7601.65536"
+  },
+  "Data": {
+    "Guid": "fb4d1dd0-d628-4c42-97d5-9baa45fc77a0",
+    "Title": "AudioBlart",
+    "Type": "Extension",
+    "FirstRegistered": "2017-05-28T08:56:49",
+    "LastRegistered": "2018-05-02T11:54:47.371846+01:00",
+    "Events": [
+      {
+        "Guid": "d15baeb8-fdf1-4bf5-b310-d7b3b41b9d2d",
+        "Name": "(Default)",
+        "Enabled": true
+      },
+      {
+        "Guid": "1b590054-08f9-4e80-b2de-22b820d6ea87",
+        "Name": "Speaker is muted or unmuted",
+        "Enabled": true
+      },
+      {
+        "Guid": "ab7729fe-e81c-4baf-b893-eac0bb485d93",
+        "Name": "Volume changed",
+        "Enabled": true
+      }
+    ],
+    "Icons": {
+      "file": "Q:\\audioblart.png"
+    },
+    "Rules": []
+  }
+}
+```
+
+
+
 ---
 ### `POST` `/apps`
 Registers an application.
