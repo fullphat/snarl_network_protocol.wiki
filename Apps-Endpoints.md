@@ -49,7 +49,7 @@ Recommended although not mandatory.  If the application has already been registe
 
 #### Request Body
 
-[Registration object](x) with at least the `AppId` and `Title` fields completed.
+A [`Registration object`](x) with at least the `AppId` and `Title` fields completed.
 
 ```C#
 public string AppId = "";
