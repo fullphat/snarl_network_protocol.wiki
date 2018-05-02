@@ -184,4 +184,25 @@ UPDATE REQUIRED
 
 * 
 
+#### Example
 
+##### Request
+
+`DELETE` `/v2/apps/foo`
+
+##### Response
+
+```json
+{
+  "Meta": {
+    "Code": 200,
+    "Text": "OK",
+    "Message": "",
+    "Timestamp": "2018-05-02T13:31:58.9020478+01:00",
+    "Host": "cs30",
+    "Platform": "Win32NT",
+    "PlatformVersion": "6.1.7601.65536"
+  },
+  "Data": null
+}
+```
