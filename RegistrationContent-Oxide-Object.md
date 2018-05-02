@@ -3,17 +3,12 @@
 
 * [`POST /v2/apps`](x)
 
-## Required Parameters
+## Parameters
 
 |Name|Type|Description|
 |---------|----|-----------|
-|`AppId`|String|The application identifier|
-|`Title`|String|The name of the application|
-
-## Optional Parameters
-
-|Name|Type|Description|
-|---------|----|-----------|
+|`AppId`|String|**Required.** The application identifier.|
+|`Title`|String|**Required.** The name of the application.|
 |`ConfigurationUrl`|String|URL to the application's configuration page, if it supports this feature.|
 |`Description`|String|Provides more information about the application.|
 |`Events`|List|List of [`EventContent`](x) objects to be added.|
