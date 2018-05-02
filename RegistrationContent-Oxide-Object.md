@@ -1,7 +1,7 @@
 
 ## Used By
 
-* [`POST /v2/apps`](Apps-Endpoints#post-apps)
+* [`POST` `/v2/apps`](Apps-Endpoints#post-apps)
 
 ## Parameters
 
