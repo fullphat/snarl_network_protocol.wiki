@@ -1,11 +1,12 @@
 ## Overview
-These endpoints allow applications to create and delete event classes within a particular application.
+These endpoints allow applications register and unregister themselves.
 
 ### Contents
 
-* [`GET` /apps/{Guid}](#get-eventsguid): Returns the events for a particular application
-* [`POST` /apps](#post-eventsappid): Adds one or more events to an application
-* [`DELETE` /apps/{AppId}](#delete-events): Removes all events from an application
+* [`GET` /apps](#get-eventsguid): Returns all registered applications
+* [`GET` /apps/{Guid}](#get-eventsguid): Returns details for a particular application
+* [`POST` /apps](#post-eventsappid): Registers (or updates) an application
+* [`DELETE` /apps/{AppId}](#delete-events): Unregisters an application
 
 ### Usage
 
@@ -39,4 +40,65 @@ UPDATE REQUIRED
 
 * Unlike other endpoints, this endpoint uses the application's Guid, not it's identifier.
 
+
+### `POST` /apps
+Registers an application.
+
+#### Authentication
+Not required.
+
+#### Request Body
+Not required.
+
+#### Response
+
+UPDATE REQUIRED
+
+|Code|Likely cause|
+|-----------|-----------|
+|`OK`|Specified events were added or updated successfully.|
+|`400`|Incorrectly formatted data or at least one `event` object missing an `event-id` parameter|
+|`401`|Transport authentication or application password protection mismatch|
+|`NotFound`|The application specified in `AppId` isn't registered|
+
+#### Notes
+
+* Unlike other endpoints, this endpoint uses the application's Guid, not it's identifier.
+
+#### Example
+
+##### Request
+
+`POST /apps`
+
+##### Body
+
+```json
+{
+  "AppId": "foo",
+  "title": "App Foo",
+  "icon": "!misc-chair",
+  "description": "This is application Foo",
+  "Version": "6.1.2.3.foo",
+}
+```
+
+##### Response
+
+```json
+{
+  "Meta": {
+    "Code": 200,
+    "Text": "OK",
+    "Message": "",
+    "Timestamp": "2018-05-02T11:56:23.9073312+01:00",
+    "Host": "GANYMEDE",
+    "Platform": "Win32NT",
+    "PlatformVersion": "6.1.7601.65536"
+  },
+  "Data": {
+    "Guid": "c6ce3fcd-043c-4e56-bebe-c407ae0b2bd1"
+  }
+}
+```
 
