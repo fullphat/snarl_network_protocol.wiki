@@ -47,21 +47,11 @@ UPDATE REQUIRED
 Registers an application.
 
 #### Authentication
-Recommended although not mandatory.  If the application has already been registered previously, and a password was supplied, the same password must be included.
+Recommended, although not mandatory.  If the application has already been registered, and a password was supplied at the time, the same password must be included in the `oxide-password` header of the request.
 
 #### Request Body
 
-A [`Registration object`](x) with at least the `AppId` and `Title` fields completed.
-
-```C#
-public string AppId = "";
-public string Title = "";
-public string Icon = "";
-public string Description = "";
-public string Version = "";
-public string ConfigurationUrl = "";
-public List<EventContent> Events = null;
-```
+A [`RegistrationContent`](RegistrationContent-Oxide-Object) object with at least the `AppId` and `Title` fields completed.
 
 #### Response
 
@@ -76,7 +66,7 @@ UPDATE REQUIRED
 
 #### Notes
 
-* Unlike other endpoints, this endpoint uses the application's Guid, not it's identifier.
+* 
 
 #### Example
 
