@@ -19,7 +19,7 @@ These endpoints allow applications register and unregister themselves.
 ### `GET` `/apps`
 ### `GET` `/apps/{Guid}`
 
-Returns details for all registered applications, or just for the application specified by `{Guid}`.  The root endpoint will return a list of [RegistrationInfo](x) objects; the resource-specific version will return a single [RegistrationInfo](x) object for the specified registration.
+Returns details for all registered applications, or just for the application specified by `{Guid}`.  The root endpoint will return a list of [`RegistrationInfo`](x) objects; the resource-specific version will return a single [`RegistrationInfo`](x) object for the specified registration.
 
 #### Authentication
 Not required.
