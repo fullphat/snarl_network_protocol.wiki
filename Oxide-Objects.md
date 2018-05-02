@@ -6,7 +6,8 @@ Oxide defines two types of object: _content_ objects, which are sent in the body
 
 |Object|Description|
 |------|-----------|
-|[`RegistrationContent`](x)|Contains information required to register an application, or update an existing registration|
+|[`EventContent`](EventContent-Oxide-Object)|Contains information required to add a new, or update an existing, event class|
+|[`RegistrationContent`](RegistrationContent-Oxide-Object)|Contains information required to register an application, or update an existing registration|
 
 
 ### Info Objects
