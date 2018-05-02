@@ -46,7 +46,7 @@ UPDATE REQUIRED
 
 ##### Request
 
-`GET /v2/apps/fb4d1dd0-d628-4c42-97d5-9baa45fc77a0`
+`GET` `/v2/apps/fb4d1dd0-d628-4c42-97d5-9baa45fc77a0`
 
 ##### Response
 
@@ -124,7 +124,7 @@ UPDATE REQUIRED
 
 ##### Request
 
-`POST /v2/apps`
+`POST` `/v2/apps`
 
 ##### Body
 
