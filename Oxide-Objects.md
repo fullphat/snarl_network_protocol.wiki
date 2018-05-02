@@ -1,5 +1,16 @@
 ## Contents
 
+Oxide defines two types of object: _content_ objects, which are sent in the body of an HTTP request; and _info_ objects, which are returned in the [data](x) part of the Oxide response.
+
+### Content Objects
+
+|Object|Description|
+|------|-----------|
+|[`RegistrationContent`](x)|Contains information required to register an application, or update an existing registration|
+
+
+### Info Objects
+
 |Object|Description|
 |------|-----------|
 |[`application`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#application)|Describes a particular application registration|
