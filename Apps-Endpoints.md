@@ -5,7 +5,7 @@ These endpoints allow applications register and unregister themselves.
 
 * [`GET` /apps](#get-eventsguid): Returns all registered applications
 * [`GET` /apps/{Guid}](#get-eventsguid): Returns details for a particular application
-* [`POST` /apps](#post-eventsappid): Registers (or updates) an application
+* [`POST` /apps](#post-apps): Registers (or updates) an application
 * [`DELETE` /apps/{AppId}](#delete-events): Unregisters an application
 
 ### Usage
