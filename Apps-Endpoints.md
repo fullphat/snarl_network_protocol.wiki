@@ -40,7 +40,7 @@ UPDATE REQUIRED
 
 * Unlike other endpoints, this endpoint uses the application's Guid, not it's identifier.
 
-
+---
 ### `POST` /apps
 Registers an application.
 
