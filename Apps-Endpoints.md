@@ -3,10 +3,10 @@ These endpoints allow applications register and unregister themselves.
 
 ### Contents
 
-* [`GET` /apps](#get-eventsguid): Returns all registered applications
-* [`GET` /apps/{Guid}](#get-eventsguid): Returns details for a particular application
+* [`GET` /apps](#get-apps): Returns all registered applications
+* [`GET` /apps/{Guid}](#get-appsguid): Returns details for a particular application
 * [`POST` /apps](#post-apps): Registers (or updates) an application
-* [`DELETE` /apps/{AppId}](#delete-events): Unregisters an application
+* [`DELETE` /apps/{AppId}](#delete-appsappid): Unregisters an application
 
 ### Usage
 
@@ -16,8 +16,10 @@ These endpoints allow applications register and unregister themselves.
 
 ## Endpoints
 
-### `GET` /events/{Guid}
-Returns a list of [Event](x) objects associated with the application specified by `Guid`.
+### `GET` `/apps`
+### `GET` /apps/{Guid}
+
+Returns details for all registered applications, or just for the application specified by `{Guid}`.  The root endpoint will return a list of [RegistrationInfo](x) objects; the resource-specific version will return a single [RegistrationInfo](x) object for the specified registration.
 
 #### Authentication
 Not required.
@@ -112,4 +114,32 @@ UPDATE REQUIRED
   }
 }
 ```
+
+
+---
+### `DELETE` /apps/{AppId}
+
+Unregisters the specified application.
+
+#### Authentication
+If a password was specified when the application was first registered, the same password must be included in the `oxide-password` header.
+
+#### Request Body
+Not required.
+
+#### Response
+
+UPDATE REQUIRED
+
+|Code|Likely cause|
+|-----------|-----------|
+|`OK`|Specified events were added or updated successfully.|
+|`400`|Incorrectly formatted data or at least one `event` object missing an `event-id` parameter|
+|`401`|Transport authentication or application password protection mismatch|
+|`NotFound`|The application specified in `AppId` isn't registered|
+
+#### Notes
+
+* 
+
 
