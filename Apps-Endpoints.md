@@ -95,7 +95,7 @@ UPDATE REQUIRED
     "Text": "OK",
     "Message": "",
     "Timestamp": "2018-05-02T11:56:23.9073312+01:00",
-    "Host": "GANYMEDE",
+    "Host": "cs30",
     "Platform": "Win32NT",
     "PlatformVersion": "6.1.7601.65536"
   },
