@@ -48,7 +48,18 @@ Registers an application.
 Not required.
 
 #### Request Body
-Not required.
+
+Must be a Registration Object.
+
+```C#
+public string AppId = "";
+public string Title = "";
+public string Icon = "";
+public string Description = "";
+public string Version = "";
+public string ConfigurationUrl = "";
+public List<EventContent> Events = null;
+```
 
 #### Response
 
