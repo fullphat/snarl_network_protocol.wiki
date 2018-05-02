@@ -3,10 +3,10 @@ These endpoints allow applications register and unregister themselves.
 
 ### Contents
 
-* [`GET` /apps](#get-apps): Returns all registered applications
-* [`GET` /apps/{Guid}](#get-appsguid): Returns details for a particular application
-* [`POST` /apps](#post-apps): Registers (or updates) an application
-* [`DELETE` /apps/{AppId}](#delete-appsappid): Unregisters an application
+* [`GET` `/apps`](#get-apps): Returns all registered applications
+* [`GET` `/apps/{Guid}`](#get-appsguid): Returns details for a particular application
+* [`POST` `/apps](#post-apps`): Registers (or updates) an application
+* [`DELETE` `/apps/{AppId}](#delete-appsappid`): Unregisters an application
 
 ### Usage
 
