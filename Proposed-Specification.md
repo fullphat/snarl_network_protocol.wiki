@@ -164,10 +164,11 @@ There are several approaches here:
 
 * Aligns to most RESTful API approaches
 * Aligns to HTTP principles that the URI path defines the resource being accessed
+* Intuitive, as the same URI can be used with different methods (e.g. `POST` `/v2/registrations/foo`, `GET` `/v2/registrations/foo`, `DELETE` `/v2/registrations/foo`
 
 ##### Challenges
 
-* Possibly not as intuitive as other options
+*
 
 #### Option 2: In the URI query
 
