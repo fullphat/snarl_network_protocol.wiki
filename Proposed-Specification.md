@@ -158,37 +158,19 @@ There are several approaches here:
 * In the URI query, for example: `POST` `/v2/registrations?AppId=foo`
 * In the request body, for example: `POST` `/v2/registrations` `{ "AppId": "foo" }`
 
-#### Option 1: In the URI path (preferred)
-
-##### Benefits
+The preferred approach is to use the URI path.  There are several benefits to this:
 
 * Aligns to most RESTful API approaches
 * Aligns to HTTP principles that the URI path defines the resource being accessed
-* Intuitive, as the same URI can be used with different methods (e.g. `POST` `/v2/registrations/foo`, `GET` `/v2/registrations/foo`, `DELETE` `/v2/registrations/foo`
+* Intuitive, as the same URI can be used with different methods (e.g. `POST` `/v2/registrations/foo`, `GET` `/v2/registrations/foo`, and `DELETE` `/v2/registrations/foo`
 
-##### Challenges
+Additionally, even though sensitive information (e.g. the application identifier) is passed in the URI, this is still encrypted if HTTPS is used.
 
-*
+### Identifying Resources
 
-#### Option 2: In the URI query
+Resources within Snarl can be accessed in two ways: using identifiers specified by the application itself, or by using the guids that Snarl assigns.
 
-##### Benefits
-
-##### Challenges
-
-
-#### Option 3: In the request body 
-
-##### Benefits
-
-* 
-
-
-##### Challenges
-
-* Doesn't align to HTTP standards that state the resource being accessed should be included in the URI
-
-
+It is important to note that, while identifiers are stored in clear text by Snarl, they are not normally visible to the end user thereby providing a slight level of obfuscation.  The approach therefore is for requests that retrieve information (typically those using `GET`) to use the resource's guid as the identifier, and requests that create, update or delete resources to use the resource's identifier.  Additionally, requests which create, update or delete resources must include the registration password if one was used originally.
 
 
 
