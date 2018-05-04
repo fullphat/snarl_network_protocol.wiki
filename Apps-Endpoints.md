@@ -103,7 +103,7 @@ Recommended, although not mandatory.  If the application has already been regist
 
 #### Request Body
 
-A [`RegistrationContent`](RegistrationContent-Oxide-Object) object with at least the `AppId` and `Title` fields completed.
+A [`RegistrationContent`](RegistrationContent) object with at least the `AppId` and `Title` fields completed.
 
 #### Response
 
