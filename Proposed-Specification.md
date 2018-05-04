@@ -115,13 +115,12 @@ A service is the first element in the URI path after the base `v2` element.  Eac
 
 ### Creating New Resources
 
-There are a number of permutations here, with no right answer:
+There are two different approaches here:
 
 #### Option 1: Hierarchical
+This option is the most structured, and the first that springs to mind when defining how resources might be managed, as it follows a traditional root/tree/branch approach.  Resources are structured such that the root contains all application registrations, each application registration contains event classes, and each event class contains notifications.
 
-This option is the most structured, and the first that springs to mind when defining how resources are created.  Resources are structured in a tree-like approach such that the root contains all application registrations, each application registration contains event classes, and each event class contains notifications.
-
-However, this quickly results in a complex request structure.
+While this initially appears to be a sensible approach, it quickly results in a complex request structure, with requests fanning out from a single point, as follows:
 
 To register an application:
 
@@ -135,13 +134,23 @@ To create a notification for application 'foo' and event 'bar':
 
 `POST` `/v2/registrations/foo/events/bar` `{ ... }`
 
+As can be seen, although registering an application is very simple, creating a notification (undoubtedly the more common action) requires a long URI which also loses the context of the request as each request appears to be `POST`ing (creating) something against `registrations`.
 
-#### Option 2: Service-oriented
+#### Option 2: Service-oriented (Preferred)
 
+While less intuitive, a service-oriented approach lends itself better.  This approach defines a number of 'services' which form the root of the URI after the version identifier.  Currently proposed services are:
 
+* Registrations
+* Events
+* Notifications
 
+From here, a logical approach can still be taken - for example, `POST`ing a request to `/registrations` will create a registration; `POST`ing a request to `/notifications` will create a notification.  `POST`ing a request to `/notifications/foo/bar` will create a notification for application 'foo' using event 'bar'.  The following table expands on this:
 
-
+|Service|`POST`|`GET`|`DELETE`|
+|---|---|---|---|
+|Registrations|Creates or updates and existing app registration|Retreives all registered applications, or information about a single application|Unregisters an application|
+|Events||||
+|Notifications|||
 
 
 
