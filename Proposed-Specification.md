@@ -5,62 +5,60 @@
 
 This document is intended to define Version 2 of the Oxide API (previously known as SNP/HTTP).  The intention is to create a more usable and extensible protocol that adheres to industry standards, as defined in Key Principles below.
 
-
 ## Key Principles
 
+* Backwards-compatible with earlier versions of SNP/HTTP
+* Provide the ability to retrieve information from Snarl
 * Adopt a RESTful approach
 * Support authorisation
 * Support secure transmission
 * Define standard request and response objects
-* Use JSON as the mechanism of choice for passing data back and forth
-* Provide the ability to retrieve information from Snarl
+* Error messages will include helper text wherever possible
+* Error messages will use standard HTTP status codes
+* Request and response body content will be formatted as JSON
 
 ## Standards
 
-Oxide enforces a number of standards in order to ensure a consistent approach.  If you've worked with other RESTful APIs, these should be very familiar.
+The following standards are proposed:
 
 ### Base URI
 
-The base URI for SNP/HTTP V2 is `/v2`.  So, if Snarl is running on host `cs30`, and it's listening for Oxide requests on port 4444, a hypothetical URL would look like this:
-
-```HTTP
-http://cs30:4444/v2/notifications
-```
+The base URI for will be `/v2`, which allows for backward compatibility with the original SNP/HTTP (V0), and the hybrid V1 version.
 
 ### Methods
 
-* `POST` methods create or update artefacts
-* `GET` methods retrieve information
-* `DELETE` methods delete or remove artefacts
-* Other methods (e.g. `PUT`) are not currently used
+* `POST` methods will create or update artefacts
+* `GET` methods will retrieve information
+* `DELETE` methods will delete or remove artefacts
+* Other methods (e.g. `PUT`) are reserved for possible future use
 
 ### Content type
 
-* All `POST` methods must use `application/json` as the content type
-* `POST` requests require a request body that is formatted as JSON
-* All responses (except when calling the root endpoint) are formatted as JSON
+* `POST` methods must use `application/json` as the content type
+* Where required, the request body will always be formatted as JSON
+* All responses (except when calling the root endpoint) will be returned as JSON
 
 ### Headers
 
 * If a password is required, it is passed in the `oxide-password` custom header
-* The custom headers `oxide-auth-type`, `oxide-auth-keyhash` and `oxide-auth-salt` will be used to authorise communication with Snarl
+* If authorisation is required, the custom headers `oxide-auth-type`, `oxide-auth-keyhash` and `oxide-auth-salt` will be used
 
 ### Resource Identifiers
 
-* When retrieving information, use the application or event Guid.  This is publicly available (e.g. by calling `GET /apps`).
-* When creating, updating or deleting, you must use the application or event identifier.  This is not publicly available and is usually only known by the application itself.
+* When retrieving information, the resource's guid must be used.  This is publicly available (e.g. by calling `GET /apps`).
+* When creating, updating or deleting, the resource's identifier must be used.  This is not publicly available and is usually only known by the application itself.
 
 ### Authentication
 
 * Retrieving information does not require authentication
-* Modifying or deleting requires authentication - this is achieved by including the password used when registering the application in the `oxide-password` header
+* Modifying or deleting resources requires authentication
 
 ### Responses
 Every request generates the same response, which will contain two objects:
 
-* [`meta`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#meta): indicates whether the request was successful or not, and may contain additional metadata such as the responding server name and response timestamp.  If the request was not successful, the meta object may also contain a human-readable explanation of why it failed;
+* `meta`: indicates whether the request was successful or not, and may contain additional metadata such as the responding server name and response timestamp.  If the request was not successful, the meta object may also contain a human-readable explanation of why it failed;
 
-* [`data`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#data): if the request was successful, information provided in response to the request will be in here.  If the request was not successful, this will be null.
+* `data`: if the request was successful, information provided in response to the request will be in here.  If the request was not successful, this will be `null`.
 
 #### Example Success Response
 
@@ -71,7 +69,7 @@ Every request generates the same response, which will contain two objects:
     "text": "Created"
   },
   "data": {
-    "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
+    "guid": "a7fdb4de-e462-4866-89ce-7b4d28929255"
   }
 }
 ```
