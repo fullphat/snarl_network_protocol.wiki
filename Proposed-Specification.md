@@ -158,7 +158,7 @@ There are several approaches here:
 * In the URI query, for example: `POST` `/v2/registrations?AppId=foo`
 * In the request body, for example: `POST` `/v2/registrations` `{ "AppId": "foo" }`
 
-#### Option 1: In the URI path
+#### Option 1: In the URI path (preferred)
 
 ##### Benefits
 
@@ -176,7 +176,7 @@ There are several approaches here:
 ##### Challenges
 
 
-#### Option 3: In the request body (preferred)
+#### Option 3: In the request body 
 
 ##### Benefits
 
