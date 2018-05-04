@@ -3,7 +3,7 @@ These endpoints allow applications to create, update and remove notifications.
 
 ## Contents
 
-* [`POST` `/notifications/[{AppId}[/{EventId}]]`](#post-eventsappid): Displays a notification
+* [`POST` `/notifications[/{AppId}[/{EventId}]]`](#post-eventsappid): Displays a notification
 
 ## Notes
 
@@ -12,7 +12,7 @@ These endpoints allow applications to create, update and remove notifications.
 * `GET` requests use the application's _guid_, which is assigned by Snarl when the application is first registered; `POST` and `DELETE` requests use the application's _identifier_, which is provided by the developer.
 
 
-## `POST` `/notifications/[{AppId}[/{EventId}]]`
+## `POST` `/notifications[/{AppId}[/{EventId}]]`
 Displays a notification using `{AppId}` and `{EventId}` as the application and event identifiers respectively.  If neither `{AppId}` or `{EventId}` are specified, the notification will be created using Snarl's anonymous notification's event class.
 
 ### Authentication
