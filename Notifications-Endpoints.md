@@ -9,7 +9,6 @@ These endpoints allow applications to create, update and remove notifications.
 
 TBA
 
----
 ## `POST` `/events/{AppId}`
 Adds or updates one or more events to the application specified by `AppId`.  If a particular event already exists, it will be updated with any new information provided.
 
