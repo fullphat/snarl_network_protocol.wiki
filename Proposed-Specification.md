@@ -150,7 +150,43 @@ From here, a logical approach can still be taken, as follows:
 |`Events`|Creates or updates an existing event class|Gets information about all events, or just a single event, for a specific application|Removes an event class|
 |`Notifications`|Creates a new notification|Retrieves information about a notification|Removes a notification from the screen|
 
+### Accessing Resources
 
+There are several approaches here:
+
+* In the URI path, for example: `POST` `/v2/registrations/foo`
+* In the URI query, for example: `POST` `/v2/registrations?AppId=foo`
+* In the request body, for example: `POST` `/v2/registrations` `{ "AppId": "foo" }`
+
+## Option 1: In the URI path
+
+### Benefits
+
+* Aligns to most RESTful API approaches
+* Aligns to HTTP principles that the URI path defines the resource being accessed
+
+### Challenges
+
+* Would mean private information (i.e. the application identifier) is based in cleartext even if HTTPS is used
+* Possibly not as intuitive as other options
+
+## Option 2: In the URI query
+
+### Benefits
+
+### Challenges
+
+
+## Option 3: In the request body (preferred)
+
+### Benefits
+
+* Part of body so would be encrypted when using HTTPS
+
+
+### Challenges
+
+* Doesn't align to HTTP standards that state the resource being accessed should be included in the URI
 
 
 
