@@ -3,7 +3,7 @@ These endpoints allow applications to create, update and remove notifications.
 
 ### Contents
 
-* [`POST` `/events/{AppId}`](#post-eventsappid): Adds one or more events to an application
+* [`POST` `/notifications/[{AppId}[/{EventId}]]`](#post-eventsappid): Displays a notification
 
 ### Notes
 
