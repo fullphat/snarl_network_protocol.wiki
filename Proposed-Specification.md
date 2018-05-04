@@ -158,33 +158,33 @@ There are several approaches here:
 * In the URI query, for example: `POST` `/v2/registrations?AppId=foo`
 * In the request body, for example: `POST` `/v2/registrations` `{ "AppId": "foo" }`
 
-## Option 1: In the URI path
+#### Option 1: In the URI path
 
-### Benefits
+##### Benefits
 
 * Aligns to most RESTful API approaches
 * Aligns to HTTP principles that the URI path defines the resource being accessed
 
-### Challenges
+##### Challenges
 
 * Would mean private information (i.e. the application identifier) is based in cleartext even if HTTPS is used
 * Possibly not as intuitive as other options
 
-## Option 2: In the URI query
+#### Option 2: In the URI query
 
-### Benefits
+##### Benefits
 
-### Challenges
+##### Challenges
 
 
-## Option 3: In the request body (preferred)
+#### Option 3: In the request body (preferred)
 
-### Benefits
+##### Benefits
 
 * Part of body so would be encrypted when using HTTPS
 
 
-### Challenges
+##### Challenges
 
 * Doesn't align to HTTP standards that state the resource being accessed should be included in the URI
 
