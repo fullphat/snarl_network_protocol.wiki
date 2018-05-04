@@ -14,18 +14,16 @@ These endpoints allow applications to create and delete event classes within a p
 
 `POST` and `DELETE` endpoints require the application's password (if one was specified during registration) to be included in the request `oxide-password` header.  These methods also require the application's identifier - as opposed to its Guid - to be used as the resource identifier.
 
-## Endpoints
-
-### `GET` /events/{Guid}
+## `GET` /events/{Guid}
 Returns a list of [Event](x) objects associated with the application specified by `Guid`.
 
-#### Authentication
+### Authentication
 Not required.
 
-#### Request Body
+### Request Body
 Not required.
 
-#### Response
+### Response
 
 UPDATE REQUIRED
 
@@ -36,23 +34,23 @@ UPDATE REQUIRED
 |`401`|Transport authentication or application password protection mismatch|
 |`NotFound`|The application specified in `AppId` isn't registered|
 
-#### Notes
+### Notes
 
 * Unlike other endpoints, this endpoint uses the application's Guid, not it's identifier.
 
 
 ---
-### `POST` /events/{AppId}
+## `POST` /events/{AppId}
 Adds or updates one or more events to the application specified by `AppId`.  If a particular event already exists, it will be updated with any new information provided.
 
-#### Authentication
+### Authentication
 
 If a password was specified when the application was registered, the same password must be included in the `oxide-password` header of the request.
 
-#### Request Body
+### Request Body
 Must be a list of one or more [Event](event) objects contains details of the events to create or update.
 
-#### Response
+### Response
 
 |Code|Likely cause|
 |-----------|-----------|
@@ -61,17 +59,17 @@ Must be a list of one or more [Event](event) objects contains details of the eve
 |`401`|Transport authentication or application password protection mismatch|
 |`NotFound`|The application specified in `AppId` isn't registered|
 
-#### Notes
+### Notes
 
 * For requests containing multiple events, the response `Reason` will contain details of how many events were successfully updated or created.
 
-#### Example
+### Example
 
-##### Request
+#### Request
 
 `POST /v2/events/foo/`
 
-##### Body
+#### Body
 
 ```json
 [
@@ -95,7 +93,7 @@ Must be a list of one or more [Event](event) objects contains details of the eve
 ]
 ```
 
-##### Response
+#### Response
 
 ```json
 {
@@ -120,26 +118,26 @@ Must be a list of one or more [Event](event) objects contains details of the eve
 
 ---
 
-### `DELETE` /events/{AppId}/{EventId}
+## `DELETE` /events/{AppId}/{EventId}
 Removes the event with `{event-id}` from registration `{app-id}`.
 
-#### Required Arguments
+### Required Arguments
 
 |Name|Description|
 |----|-----------|
 |`app-id`|The application identifier to retrieve information on.|
 |`event-id`|The event identifier to retrieve information on.|
 
-#### Optional Arguments
+### Optional Arguments
 None.
 
-#### Response
+### Response
 N.
 
 Possible reasons for failure include:
 * N
 
-#### Example
+### Example
 
 `x`
 
@@ -153,150 +151,3 @@ Possible reasons for failure include:
 ***
 
 
-## `/notifications`
-This endpoint manages notifications.
-
-            // POST    /v2/notifications/:appId[/:eventId]
-            // GET     /v2/notifications/:appId[/:eventId]
-            // GET     /v2/notifications/:guid
-            // DELETE  /v2/notifications/:guid
-
-
-|Method|Function|Description|
-|------|--------|-----------|
-|`POST`|[`/notifications/[:appId[/:eventId]]`](#x)|Displays a notification|
-
-### `POST` `/notifications/[:appId[/:eventId]]`
-Creates a new notification.
-
-#### Path Arguments
-
-|Name|Status|Description|
-|----|------|-----------|
-|`:appId`|Optional|Application identifier.|
-|`:eventId`|Optional|Event identifier.|
-
-#### Data Arguments
-
-|Name|Status|Description|
-|----|------|-----------|
-|`callback-dismissed`|Optional|A (managed callback) to process if the user dismisses the notification|
-|`callback-expired`|Optional|A (managed callback) to process if the notification expires without any user interaction|
-|`callback-invoked`|Optional|A (managed callback) to process if the user invokes the notification|
-|`duration`|Optional|The number of seconds the notification should be displayed on-screen for|
-|`icon`|Optional*|The notification icon - this can be any (standard Snarl icon)|
-|`password`|Optional|Password used during application registration, if one was provided|
-|`priority`|Optional|The notification priority - can be one of `urgent`, `high`, `normal`, `low` or `ad hoc`|
-|`scheduled`|Optional|The date and time when this notification should be displayed|
-|`sound`|Optional|The sound to play|
-|`text`|Optional*|The notification body text|
-|`title`|Optional*|The notification title|
-
-#### Notes
-* One of `title`, `text` or `icon` must be provided.
-* If the application was registered using a password, the same password must be included.  Use of passwords is highly recommended, see the (security) section for more information.
-* Using the default event is not recommended - see the (developer guidelines) for more details|
-
-
-#### Example
-    {
-        "title":"Hello, world!",
-        "text":"Just a test...",
-        "icon":"!misc-chair",
-        "data-misc":"hello word",
-        "data-number":"42",
-        "callback-invoked":"http-post:http://localhost:8080/callback"
-    }
-
-### `GET` `/notifications/{guid}`
-Returns information about a previously created notification
-
-#### Required Arguments
-
-|Name|Description|
-|----|-----------|
-|`a`|A.|
-
-#### Optional Arguments
-None.
-
-#### Response
-N.
-
-Possible reasons for failure include:
-* N
-
-#### Example
-
-`x`
-
-    {
-      "success": {
-        "app-id": "my app"
-      }
-    }
-
-
-### `DELETE` `/notifications/{guid}`
-Removes a notification from the screen
-
-#### Required Arguments
-
-|Name|Description|
-|----|-----------|
-|`a`|A.|
-
-#### Optional Arguments
-None.
-
-#### Response
-N.
-
-Possible reasons for failure include:
-* N
-
-#### Example
-
-`x`
-
-    {
-      "success": {
-        "app-id": "my app"
-      }
-    }
-
-***
-
-## `/info`
-This endpoint provides information about Snarl itself.
-
-### `GET` `/info/version`
-Returns Snarl version information.
-
-#### Required Arguments
-None.
-
-#### Optional Arguments
-None.
-
-#### Response
-So long as Snarl is running, the following will be returned:
-
-|Name|Type|Description|
-|----|----|-----------|
-|`api_version`|Integer|The (API version) of Snarl|
-|`beta_release`|String|Details of the beta release of Snarl, or `""` if a general release version is running|
-|`release_number`|String|The release of Snarl as a string|
-|`snp_http_version`|String|The maximum version of SNP/HTTP supported by the running instance of Snarl|
-
-#### Example
-`curl http://host:4444/v2/info/version?access_token=00000001`
-
-    {
-      "success": {
-        "release_number": "5.0",
-        "beta_release": "Beta 2",
-        "api_version": 47,
-        "snp_http_version": "2.1"
-      }
-    }
