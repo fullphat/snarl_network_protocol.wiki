@@ -5,7 +5,7 @@
 | [`/apps`](#apps)|Manages application registrations|
 | [`/authorise`](#authorise)|Generates an `access_token` that allows access to the rest of the API|
 | [`/events`](Events-Endpoints)|Manages application event creations and deletions|
-| [`/notifications`](#notifications-endpoints)|Manages notifications|
+| [`/notifications`](notifications-endpoints)|Manages notifications|
 | [`/info`](#info)|Returns information about the running instance of Snarl|
 
 
