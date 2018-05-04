@@ -13,56 +13,42 @@ These endpoints allow applications to create, update and remove notifications.
 
 
 ## `POST` `/notifications/[{AppId}[/{EventId}]]`
-Adds or updates one or more events to the application specified by `AppId`.  If a particular event already exists, it will be updated with any new information provided.
+Displays a notification using `{AppId}` and `{EventId}` as the application and event identifiers respectively.  If neither `{AppId}` or `{EventId}` are specified, the notification will be created using Snarl's anonymous notification's event class.
 
 ### Authentication
 
 If a password was specified when the application was registered, the same password must be included in the `oxide-password` header of the request.
 
 ### Request Body
-Must be a list of one or more [Event](event) objects contains details of the events to create or update.
+Must be a [`NotificationContent`](NotificationContent) objects that contains details of the notification.
 
 ### Response
 
 |Code|Likely cause|
 |-----------|-----------|
-|`OK`|Specified events were added or updated successfully.|
-|`400`|Incorrectly formatted data or at least one `event` object missing an `event-id` parameter|
-|`401`|Transport authentication or application password protection mismatch|
-|`NotFound`|The application specified in `AppId` isn't registered|
+|`Created`|The notification was created successfully.|
 
 ### Notes
 
-* For requests containing multiple events, the response `Reason` will contain details of how many events were successfully updated or created.
+* Using the Snarl anonymous notification event class is only recommended for testing purposes.  In a production environment, it's likely the user (or system administrator) will disable these class.
+* Receiving a `Created` response does not guarantee that the notification was actually _displayed_.  For example, the user may have configured Snarl to re-route notifications of the specified class elsewhere, or the user may be away, or have Do Not Disturb mode enabled.
 
 ### Example
 
+The following creates a simple notification using application 'Foo' and event 'Bar':
+
 #### Request
 
-`POST /v2/events/foo/`
+`POST /v2/notifications/foo/bar`
 
 #### Body
 
 ```json
-[
-  {
-    "Id": "bar",
-    "Name": "Bar",
-    "Enabled": false,
-  },
-  {
-    "Id": "bar2",
-    "Name": "Bar2",
-    "Enabled": true,
-  },
-  {
-    "Id": "foo",
-    "Name": "Foo",
-  },
-  {
-    "Id": "foo2",
-  },
-]
+{
+  "title":"Hello, world!",
+  "text":"Just a test...",
+  "icon":"!misc-chair",
+}
 ```
 
 #### Response
@@ -70,21 +56,16 @@ Must be a list of one or more [Event](event) objects contains details of the eve
 ```json
 {
   "Meta": {
-    "Code": 200,
-    "Text": "OK",
-    "Reason": "4 of 4 event(s) created or updated",
-    "Timestamp": "2018-05-01T17:07:16.9044786+01:00",
+    "Code": 201,
+    "Text": "Created",
+    "Message": "",
+    "Timestamp": "2018-05-04T09:13:52.1049763+01:00",
     "Host": "cs30",
     "Platform": "Win32NT",
     "PlatformVersion": "6.1.7601.65536"
   },
-  "Data": null
+  "Data": {
+    "Guid": "79200e2f-aa43-4bb9-aab6-32fffa4e19bc"
+  }
 }
 ```
-
-
-
-
-
-
-
