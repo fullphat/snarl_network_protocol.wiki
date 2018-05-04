@@ -1,29 +1,28 @@
-### Overview
+## Overview
 These endpoints allow applications to create, update and remove notifications.
 
-### Contents
+## Contents
 
 * [`POST` `/notifications/[{AppId}[/{EventId}]]`](#post-eventsappid): Displays a notification
 
-### Notes
+## Notes
 
 * `GET` requests do not require authentication
 * `POST` and `DELETE` requests must include the application's password (if one was specified)
 * `GET` requests use the application's _guid_, which is assigned by Snarl when the application is first registered; `POST` and `DELETE` requests use the application's _identifier_, which is provided by the developer.
 
----
 
 ## `POST` `/notifications/[{AppId}[/{EventId}]]`
 Adds or updates one or more events to the application specified by `AppId`.  If a particular event already exists, it will be updated with any new information provided.
 
-#### Authentication
+### Authentication
 
 If a password was specified when the application was registered, the same password must be included in the `oxide-password` header of the request.
 
-#### Request Body
+### Request Body
 Must be a list of one or more [Event](event) objects contains details of the events to create or update.
 
-#### Response
+### Response
 
 |Code|Likely cause|
 |-----------|-----------|
@@ -32,17 +31,17 @@ Must be a list of one or more [Event](event) objects contains details of the eve
 |`401`|Transport authentication or application password protection mismatch|
 |`NotFound`|The application specified in `AppId` isn't registered|
 
-#### Notes
+### Notes
 
 * For requests containing multiple events, the response `Reason` will contain details of how many events were successfully updated or created.
 
-#### Example
+### Example
 
-##### Request
+#### Request
 
 `POST /v2/events/foo/`
 
-##### Body
+#### Body
 
 ```json
 [
@@ -66,7 +65,7 @@ Must be a list of one or more [Event](event) objects contains details of the eve
 ]
 ```
 
-##### Response
+#### Response
 
 ```json
 {
