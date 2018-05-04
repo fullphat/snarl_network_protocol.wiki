@@ -11,7 +11,7 @@ There is no unified view on how RESTful APIs should present themselves, although
 
 An Oxide endpoint is a URI path without any query parameters:
 
-`/this/is/an/endpoint`
+`/this/is/an/endpoint`  
 `/this/is/also/an/endpoint`
 
 #### Services
@@ -20,8 +20,8 @@ The Oxide API provides access to a number of services that handle certain featur
 
 A service is the first element in the URI path after the base `v2` element.  Each endpoint has a service as its root; an endpoint may also just be a service.  These are hypothetical endpoints of the 'foo' service:
 
-`/foo/resources/23`
-`/foo/targets/today`
+`/foo/resources/23`  
+`/foo/targets/today`  
 `/foo`
 
 
