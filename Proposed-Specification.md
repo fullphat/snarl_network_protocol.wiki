@@ -167,7 +167,6 @@ There are several approaches here:
 
 ##### Challenges
 
-* Would mean private information (i.e. the application identifier) is based in cleartext even if HTTPS is used
 * Possibly not as intuitive as other options
 
 #### Option 2: In the URI query
@@ -181,7 +180,7 @@ There are several approaches here:
 
 ##### Benefits
 
-* Part of body so would be encrypted when using HTTPS
+* 
 
 
 ##### Challenges
