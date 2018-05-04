@@ -11,6 +11,8 @@ These endpoints allow applications to create, update and remove notifications.
 * `POST` and `DELETE` requests must include the application's password (if one was specified)
 * `GET` requests use the application's _guid_, which is assigned by Snarl when the application is first registered; `POST` and `DELETE` requests use the application's _identifier_, which is provided by the developer.
 
+---
+
 ### `POST` `/notifications/[{AppId}[/{EventId}]]`
 Adds or updates one or more events to the application specified by `AppId`.  If a particular event already exists, it will be updated with any new information provided.
 
