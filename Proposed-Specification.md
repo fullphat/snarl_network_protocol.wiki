@@ -3,17 +3,17 @@
 
 ## Purpose
 
+This document is intended to define Version 2 of the Oxide API (previously known as SNP/HTTP).  The intention is to create a more usable and extensible protocol that adheres to industry standards, as defined in Key Principles below.
+
+
 ## Key Principles
 
-Compared to previous versions of SNP/HTTP, Oxide v2:
-
-* Adopts a RESTful approach (more on this below)
-* Will support authorisation
-* Will support secure transmission (via HTTPS)
-* Defines a small number of structured endpoints
-* Defines standard request and response objects
-* Uses JSON as the mechanism of choice for passing data back and forth
-* Provides a greater level of access to Snarl metadata than other transports (including Win32)
+* Adopt a RESTful approach
+* Support authorisation
+* Support secure transmission
+* Define standard request and response objects
+* Use JSON as the mechanism of choice for passing data back and forth
+* Provide the ability to retrieve information from Snarl
 
 ## Standards
 
