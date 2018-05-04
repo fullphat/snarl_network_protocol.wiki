@@ -116,7 +116,7 @@ A service is the first element in the URI path after the base `v2` element.  Eac
 There are two different approaches here:
 
 #### Option 1: Hierarchical
-This option is the most structured, and the first that springs to mind when defining how resources might be managed, as it follows a traditional root/tree/branch approach.  Resources are structured such that the root contains all application registrations, each application registration contains event classes, and each event class contains notifications.
+This option is the most structured, and the first that springs to mind when defining how resources might be managed, as it follows a traditional root/tree/branch approach with resources structured such that the root contains all application registrations, each application registration contains event classes, and each event class contains notifications.
 
 While this initially appears to be a sensible approach, it quickly results in a complex request structure, with requests fanning out from a single point, as follows:
 
@@ -132,7 +132,7 @@ To create a notification for application 'foo' and event 'bar':
 
 `POST` `/v2/registrations/foo/events/bar` `{ ... }`
 
-As can be seen, although registering an application is very simple, creating a notification (undoubtedly the more common action) requires a long URI which also loses the context of the request as each request appears to be `POST`ing (creating) something against `registrations`.
+As can be seen, although registering an application is very simple, creating a notification (undoubtedly the more common action) requires a long URI which also loses the context of the request as each request appears to be creating something against `registrations` whereas it's actually creating a notification.
 
 #### Option 2: Service-oriented (Preferred)
 
