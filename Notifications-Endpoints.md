@@ -1,9 +1,10 @@
 ## Overview
-These endpoints allow applications to create, update and remove notifications.
+These endpoints allow applications to create and remove notifications.
 
 ## Contents
 
 * [`POST` `/notifications[/{AppId}[/{EventId}]]`](#post-eventsappid): Displays a notification
+* [`DELETE` `/notifications[/{AppId}[/{Uid}]]`](#post-eventsappid): Removes a notification from the screen
 
 ## Notes
 
