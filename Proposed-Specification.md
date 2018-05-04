@@ -142,13 +142,13 @@ While less intuitive, a service-oriented approach lends itself better.  This app
 * Events
 * Notifications
 
-From here, a logical approach can still be taken - for example, `POST`ing a request to `/registrations` will create a registration; `POST`ing a request to `/notifications` will create a notification.  `POST`ing a request to `/notifications/foo/bar` will create a notification for application 'foo' using event 'bar'.  The following table expands on this:
+From here, a logical approach can still be taken, as follows:
 
 |Service|`POST`|`GET`|`DELETE`|
 |---|:---:|:---:|:---:|
-|Registrations|Creates or updates an existing app registration|Retreives all registered applications, or information about a single application|Unregisters an application|
-|Events|Creates or updates an existing event class|Gets information about all events, or just a single event, for a specific application|Removes an event class|
-|Notifications|Creates a new notification|Retrieves information about a notification|Removes a notification from the screen|
+|`Registrations`|Creates or updates an existing app registration|Retreives all registered applications, or information about a single application|Unregisters an application|
+|`Events`|Creates or updates an existing event class|Gets information about all events, or just a single event, for a specific application|Removes an event class|
+|`Notifications`|Creates a new notification|Retrieves information about a notification|Removes a notification from the screen|
 
 
 
