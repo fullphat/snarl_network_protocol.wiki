@@ -1,4 +1,4 @@
-## Overview
+### Overview
 These endpoints allow applications to create, update and remove notifications.
 
 ### Contents
@@ -9,17 +9,17 @@ These endpoints allow applications to create, update and remove notifications.
 
 TBA
 
-## `POST` `/events/{AppId}`
+### `POST` `/events/{AppId}`
 Adds or updates one or more events to the application specified by `AppId`.  If a particular event already exists, it will be updated with any new information provided.
 
-### Authentication
+#### Authentication
 
 If a password was specified when the application was registered, the same password must be included in the `oxide-password` header of the request.
 
-### Request Body
+#### Request Body
 Must be a list of one or more [Event](event) objects contains details of the events to create or update.
 
-### Response
+#### Response
 
 |Code|Likely cause|
 |-----------|-----------|
@@ -28,17 +28,17 @@ Must be a list of one or more [Event](event) objects contains details of the eve
 |`401`|Transport authentication or application password protection mismatch|
 |`NotFound`|The application specified in `AppId` isn't registered|
 
-### Notes
+#### Notes
 
 * For requests containing multiple events, the response `Reason` will contain details of how many events were successfully updated or created.
 
-### Example
+#### Example
 
-#### Request
+##### Request
 
 `POST /v2/events/foo/`
 
-#### Body
+##### Body
 
 ```json
 [
@@ -62,7 +62,7 @@ Must be a list of one or more [Event](event) objects contains details of the eve
 ]
 ```
 
-#### Response
+##### Response
 
 ```json
 {
@@ -81,40 +81,6 @@ Must be a list of one or more [Event](event) objects contains details of the eve
 
 
 
-
-
-
-
----
-
-## `DELETE` `/events/{AppId}/{EventId}`
-Removes the event with `{event-id}` from registration `{app-id}`.
-
-### Required Arguments
-
-|Name|Description|
-|----|-----------|
-|`app-id`|The application identifier to retrieve information on.|
-|`event-id`|The event identifier to retrieve information on.|
-
-### Optional Arguments
-None.
-
-### Response
-N.
-
-Possible reasons for failure include:
-* N
-
-### Example
-
-`x`
-
-    {
-      "success": {
-        "app-id": "my app"
-      }
-    }
 
 
 
