@@ -3,7 +3,91 @@
 
 ## Purpose
 
-Oxide V2 represents 
+## Key Principles
+
+Compared to previous versions of SNP/HTTP, Oxide v2:
+
+* Adopts a RESTful approach (more on this below)
+* Will support authorisation
+* Will support secure transmission (via HTTPS)
+* Defines a small number of structured endpoints
+* Defines standard request and response objects
+* Uses JSON as the mechanism of choice for passing data back and forth
+* Provides a greater level of access to Snarl metadata than other transports (including Win32)
+
+## Standards
+
+Oxide enforces a number of standards in order to ensure a consistent approach.  If you've worked with other RESTful APIs, these should be very familiar.
+
+### Base URI
+
+The base URI for SNP/HTTP V2 is `/v2`.  So, if Snarl is running on host `cs30`, and it's listening for Oxide requests on port 4444, a hypothetical URL would look like this:
+
+```HTTP
+http://cs30:4444/v2/notifications
+```
+
+### Methods
+
+* `POST` methods create or update artefacts
+* `GET` methods retrieve information
+* `DELETE` methods delete or remove artefacts
+* Other methods (e.g. `PUT`) are not currently used
+
+### Content type
+
+* All `POST` methods must use `application/json` as the content type
+* `POST` requests require a request body that is formatted as JSON
+* All responses (except when calling the root endpoint) are formatted as JSON
+
+### Headers
+
+* If a password is required, it is passed in the `oxide-password` custom header
+* The custom headers `oxide-auth-type`, `oxide-auth-keyhash` and `oxide-auth-salt` will be used to authorise communication with Snarl
+
+### Resource Identifiers
+
+* When retrieving information, use the application or event Guid.  This is publicly available (e.g. by calling `GET /apps`).
+* When creating, updating or deleting, you must use the application or event identifier.  This is not publicly available and is usually only known by the application itself.
+
+### Authentication
+
+* Retrieving information does not require authentication
+* Modifying or deleting requires authentication - this is achieved by including the password used when registering the application in the `oxide-password` header
+
+### Responses
+Every request generates the same response, which will contain two objects:
+
+* [`meta`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#meta): indicates whether the request was successful or not, and may contain additional metadata such as the responding server name and response timestamp.  If the request was not successful, the meta object may also contain a human-readable explanation of why it failed;
+
+* [`data`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Objects#data): if the request was successful, information provided in response to the request will be in here.  If the request was not successful, this will be null.
+
+#### Example Success Response
+
+```JSON
+{
+  "meta": {
+    "code": 201,
+    "text": "Created"
+  },
+  "data": {
+    "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
+  }
+}
+```
+
+#### Example Failure Response
+
+```json
+{
+ "meta": {
+   "code": 404,
+   "text": "NotFound",
+   "reason": "Application 'foo.bar' isn't registered."
+  },
+  "data": null
+}
+```
 
 ## Definitions
 
