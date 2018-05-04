@@ -25,6 +25,36 @@ A service is the first element in the URI path after the base `v2` element.  Eac
 `/foo`
 
 
+### Managing Resources
+
+#### Creating New Resources
+
+There are a number of permutations here, with no right answer:
+
+##### Option 1: Hierarchical
+
+This option is the most structured, and the first that springs to mind when defining how resources are created.  Resources are structured in a tree-like approach such that the root contains all application registrations, each application registration contains event classes, and each event class contains notifications.
+
+However, this quickly results in a complex request structure.
+
+To register an application:
+
+`POST` `/v2/registrations/` `{ ... }`
+
+To add an event class to application 'foo':
+
+`POST` `/v2/registrations/foo` `{ ... }`
+
+To create a notification for application 'foo' and event 'bar':
+
+`POST` `/v2/registrations/foo/events/bar` `{ ... }`
+
+
+##### Option 2: Service-oriented
+
+
+
+
 
 
 
