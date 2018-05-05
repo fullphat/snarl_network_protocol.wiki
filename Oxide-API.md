@@ -1,5 +1,5 @@
 
-Oxide provides a series of services that manage particular components of Snarl.  Each service forms the root of a specific endpoint after the `/v2/` version identifier.  The following services are defined:
+Oxide provides a series of services that manage individual features of Snarl.  Each service forms the root of a specific endpoint after the `/v2/` version identifier.  The following services are defined:
 
 | Service|Description|
 | ------------- |-------------|
