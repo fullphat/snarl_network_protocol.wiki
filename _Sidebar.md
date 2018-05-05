@@ -9,9 +9,7 @@ SNP 3.1
 Oxide (SNP/HTTP)
 * [Proposed Specification](Proposed-Specification)
 * [Using Oxide](Using-Oxide)
-* [Registrations](Registrations)
-* [Events](Events)
-* [Notifications](Notifications)
+* [Oxide API](Oxide-API)
 
 Tools
 * [Clients](SNP-Clients)
