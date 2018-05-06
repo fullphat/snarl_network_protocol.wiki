@@ -25,4 +25,8 @@ Info objects are returned in the response body.
 
 |Name|Description|
 |---|----|
-|[`EventInfo`](#)|Provides information about |
+|[`EventInfo`](#)|Provides information about a particular event class|
+
+
+
+
