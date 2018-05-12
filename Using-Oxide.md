@@ -1,0 +1,66 @@
+
+## Applications
+
+### Registering
+
+
+### Deleting a registration
+
+
+## Events
+
+### Creating or Updating Events
+
+## Notifications
+
+### Displaying a Notification
+
+Notifications are displayed by `POST`ing a completed `NotificationContent` object to the `\notifications` service.
+
+
+### Updating a Notification
+
+Create a notification with a specific `Uid` by `POST`ing to `/notifications/foo/bar/some_uid_here`.  To update the notification, `POST` again to the same endpoint.  Anything that was changed in the `NotificationContent` object will be updated (note only certain elements can be changed).
+
+### Replacing a Notification
+
+Similar to updating a notification, but include `UidToReplace` in the new `NotificationContent` object.  This will remove the existing notification; then display the new one.
+
+
+### Specifying Icons
+
+Can specify icon to use by setting `NotificationContent->Icon`, by setting specific `NotificationContent->Icons` entries, or by both - however the latter is not recommended.
+
+If specifying via `NotificationContent->Icon`, should use prefix to indicate what type of icon is being provided.  Prefixed icon take the form:
+
+`prefix:data`
+
+Valid prefixes are:
+
+|Prefix|Data|Example
+|---|---|---|
+|File|Path to image file|file:c:\foo\bar\icons\hotdog.png|
+|Stock|Standard Snarl stock icon|stock:misc-cheeseburger|
+|Url|Url to the icon image to use.  Recommended to use PNG icons.|`url:https://cs30.ecorp.net/elliot/backdoor/robot.png`|
+
+If specifying icons using `NotificationContent->Icons` the prefix should not be included.
+
+#### Example
+
+```JSON
+{
+  "icons":
+    {
+      "stock": "misc-chair",
+      "url": "https://cs30.ecorp.net/icons/chair.png"
+    }
+}
+```
+
+
+
+### Callbacks
+
+
+
+
