@@ -39,9 +39,9 @@ Valid prefixes are:
 
 |Prefix|Data|Example
 |---|---|---|
-|File|Path to image file|file:c:\foo\bar\icons\hotdog.png|
-|Stock|Standard Snarl stock icon|stock:misc-cheeseburger|
-|Url|Url to the icon image to use.  Recommended to use PNG icons.|`url:https://cs30.ecorp.net/elliot/backdoor/robot.png`|
+|`File`|Path to image file|`file:c:\foo\bar\icons\hotdog.png`|
+|`Stock`|Standard Snarl stock icon|`stock:misc-cheeseburger`|
+|`Url`|Url to the icon image to use.  Recommended to use PNG icons.|`url:https://cs30.ecorp.net/elliot/backdoor/robot.png`|
 
 If specifying icons using `NotificationContent->Icons` the prefix should not be included.
 
