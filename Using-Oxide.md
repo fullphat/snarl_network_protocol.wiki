@@ -29,7 +29,9 @@ Similar to updating a notification, but include `UidToReplace` in the new `Notif
 
 ### Specifying Icons
 
-Can specify icon to use by setting `NotificationContent->Icon`, by setting specific `NotificationContent->Icons` entries, or by both - however the latter is not recommended.
+You can specify the icon to use by setting `NotificationContent->Icon`, or by setting specific `NotificationContent->Icons` entries.
+
+[!warning](http://fullphat.net/docs/icons/warning.png)
 
 If specifying via `NotificationContent->Icon`, should use prefix to indicate what type of icon is being provided.  Prefixed icon take the form:
 
