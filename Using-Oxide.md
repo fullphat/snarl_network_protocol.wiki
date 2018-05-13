@@ -45,11 +45,21 @@ You should use a prefix to indicate what type of icon is being provided.  Prefix
 |`Stock`|Standard Snarl stock icon|`stock:misc-cheeseburger`|
 |`Url`|Url to the icon image to use.  Recommended to use PNG icons.|`url:https://cs30.ecorp.net/elliot/backdoor/robot.png`|
 
-> _![info](http://fullphat.net/docs/icons/info.png) The legacy icon formats remain supported but are considered deprecated now._
+If no prefix is provided, Snarl will attempt to infer the correct type from the information provided.  This is provided for backwards compatibility only however; applications should be modified to use the above prefixes.
 
 If specifying icons using `NotificationContent->Icons` the prefix should not be included.
 
-#### Example
+#### Examples
+
+Use the stock `misc-chair` icon:
+
+```JSON
+{
+  "icon": "stock:misc-chair"
+}
+```
+
+Use the `misc-chair` stock icon, but also supply a Url-based icon alternative:
 
 ```JSON
 {
