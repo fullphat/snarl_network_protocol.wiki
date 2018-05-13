@@ -33,7 +33,7 @@ You can specify the icon to use in `NotificationContent->Icon`, or by setting sp
 
 > _![warning](http://fullphat.net/docs/icons/warning.png) Avoid setting both `NotificationContent->Icon` and `NotificationContent->Icons` entries as this can have unpredictable results._
 
-Providing an icon via `NotificationContent->Icon` remains the simplest way to provide an icon and has the added benefit that Snarl will decode the icon type provided and automatically assign other icon types where possible.  
+Providing an icon via `NotificationContent->Icon` remains the simplest way to provide an icon, and has the added benefit that Snarl will decode the icon type provided and automatically assign other icon types where possible.  
 
 You should use a prefix to indicate what type of icon is being provided.  Prefixed icons take the form:
 
