@@ -33,7 +33,9 @@ You can specify the icon to use by setting `NotificationContent->Icon`, or by se
 
 > _![warning](http://fullphat.net/docs/icons/warning.png) Avoid setting both `NotificationContent->Icon` and `NotificationContent->Icons` entries as this can have unpredictable results._
 
-If specifying via `NotificationContent->Icon`, you should use a prefix to indicate what type of icon is being provided.  Prefixed icons take the form:
+Providing an icon via `NotificationContent->Icon` remains the simplest way to provide an icon and has the added benefit that Snarl will decode the icon type provided and automatically assign other icon types where possible.  
+
+You should use a prefix to indicate what type of icon is being provided.  Prefixed icons take the form:
 
 `prefix:data`
 
@@ -41,6 +43,8 @@ With the following being valid prefixes:
 
 |Prefix|Data|Example
 |---|---|---|
+|`Base64`|Base64-encoded image data|`SGVsbG8gTXIgUm9ib3Q=`|
+|`Encoded`|Specially encoded image data|This is retained for compatibility with earlier versions of the Snarl API but is considered deprecated|
 |`File`|Path to image file|`file:c:\foo\bar\icons\hotdog.png`|
 |`Stock`|Standard Snarl stock icon|`stock:misc-cheeseburger`|
 |`Url`|Url to the icon image to use.  Recommended to use PNG icons.|`url:https://cs30.ecorp.net/elliot/backdoor/robot.png`|
