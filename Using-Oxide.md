@@ -31,19 +31,21 @@ Similar to updating a notification, but include `UidToReplace` in the new `Notif
 
 You can specify the icon to use by setting `NotificationContent->Icon`, or by setting specific `NotificationContent->Icons` entries.
 
-![warning](http://fullphat.net/docs/icons/warning.png) > _Avoid setting both `NotificationContent->Icon` and `NotificationContent->Icons` entries as this can have unpredictable results._
+> _![warning](http://fullphat.net/docs/icons/warning.png) Avoid setting both `NotificationContent->Icon` and `NotificationContent->Icons` entries as this can have unpredictable results._
 
-If specifying via `NotificationContent->Icon`, should use prefix to indicate what type of icon is being provided.  Prefixed icon take the form:
+If specifying via `NotificationContent->Icon`, you should use a prefix to indicate what type of icon is being provided.  Prefixed icons take the form:
 
 `prefix:data`
 
-Valid prefixes are:
+With the following being valid prefixes:
 
 |Prefix|Data|Example
 |---|---|---|
 |`File`|Path to image file|`file:c:\foo\bar\icons\hotdog.png`|
 |`Stock`|Standard Snarl stock icon|`stock:misc-cheeseburger`|
 |`Url`|Url to the icon image to use.  Recommended to use PNG icons.|`url:https://cs30.ecorp.net/elliot/backdoor/robot.png`|
+
+> _![info](http://fullphat.net/docs/icons/info.png) The legacy icon formats remain supported but are considered deprecated now._
 
 If specifying icons using `NotificationContent->Icons` the prefix should not be included.
 
