@@ -15,7 +15,7 @@
 
 ### Displaying a Notification
 
-Notifications are displayed by `POST`ing a completed [`NotificationContent`]() object to the `\notifications` service.  The service accepts three optional parameters, as follows:
+Notifications are displayed by `POST`ing a completed [`NotificationContent`] object to the `\notifications` service.  The service accepts three optional parameters, as follows:
 
 `POST` `/v2/notifications/[{AppId}[/{EventId}[/{Uid}]]]`
 
