@@ -17,6 +17,7 @@ Content objects are included in the body of requests.
 |Name|Description|
 |---|----|
 |[`EventContent`](#)|Provides information about a single event to be added or updated|
+|[`NotificationContent`](NotificationContent)||
 
 
 ## Info Objects
