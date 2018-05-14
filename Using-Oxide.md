@@ -25,7 +25,7 @@ Notifications are displayed by `POST`ing a completed `NotificationContent` objec
 
 > _![info](https://fullphat.net/docs/icons/info.png) Only one notification per event class may be displayed on screen at any one time; subsequent notifications within the same event class will cause the existing notification to change indicating there are other notifications._
 
-![BBQ](https://fullphat.net/docs/dev/nest bbq.png)
+![BBQ](https://fullphat.net/docs/dev/nest%20bbq.png)
 
 
 
