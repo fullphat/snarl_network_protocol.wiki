@@ -37,7 +37,28 @@ The first notification is displayed, however it is subsequently followed by anot
 
 An existing notification can be updated so long as it was created with a `Uid`.  To update a notification, `POST` a [`NotificationContent`](NotificationContent) object with the required changes to the `/notifications` service, for example:
 
-`POST` `/v2/notifications/elliot/lanman/rainbow_completed`
+`POST` `/v2/notifications/elliot/lanman/cs30`
+
+```JSON
+{
+  "title": "Creating rainbow tables...",
+  "text": "Target is 'cs30.ecorp.net'"
+}
+```
+
+Creates a notification with a unique identifier of `cs30`.  If we now follow up with:
+
+`POST` `/v2/notifications/elliot/lanman/cs30`
+
+```JSON
+{
+  "title": "Creating rainbow tables...",
+  "text": "Target is 'cs30.ecorp.net'"
+}
+```
+
+![pwnd2](https://fullphat.net/docs/dev/lanman.png)
+
 
 Will update notification with `Uid` `rainbow_completed` belonging to the `lanman` event class owned by the `elliot` application.  Note that the `NotificationContent` should only specify items that need changing; everything else should be omitted, or set to `Null`.
 
