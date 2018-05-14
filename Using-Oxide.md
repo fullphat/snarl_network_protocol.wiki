@@ -17,15 +17,16 @@
 
 Notifications are displayed by `POST`ing a completed `NotificationContent` object to the `\notifications` service using any of the following:
 
-`POST` `/v2/notifications`
+`POST` `/v2/notifications/[{AppId}[/{EventId}[/{Uid}]]]`
 
-`POST` `/v2/notifications/{AppId}`
+`AppId` and `EventId` identify the application and event class to use; `Uid` specifies a unique identifier to use for the notification.  While these are optional, specifying a `Uid` allows the notification to be subsequently updated or removed by the application.  Conversely, not specifying an application, event or unique identifier may prevent the notification from being displayed depending on how the end user has configured Snarl.
 
-`POST` `/v2/notifications/[{AppId}/{EventId}`
+> _![warning](https://fullphat.net/docs/icons/warning.png) Generating a notification using only the service root should only be used for testing purposes._
 
-`POST` `/v2/notifications/[{AppId}[/{EventId}/{Uid}`
+> _![info](https://fullphat.net/docs/icons/info.png) Only one notification per event class may be displayed on screen at any one time; subsequent notifications within the same event class will cause the existing notification to change indicating there are other notifications._
 
-Posting a notification to the service root (`/v2/notifications`) generates 
+![BBQ](https://fullphat.net/docs/dev/nest bbq.png)
+
 
 
 ### Updating a Notification
