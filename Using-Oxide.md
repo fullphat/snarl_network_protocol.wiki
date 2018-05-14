@@ -52,15 +52,14 @@ Creates a notification with a unique identifier of `cs30`.  If we now follow up 
 
 ```JSON
 {
-  "title": "Creating rainbow tables...",
-  "text": "Target is 'cs30.ecorp.net'"
+  "title": "Exploit succeeded!",
+  "text": "cs30.ecorp.net is now pwned..."
 }
 ```
 
-![pwnd2](https://fullphat.net/docs/dev/lanman.png)
+The existing notification is updated to look like this:
 
-
-Will update notification with `Uid` `rainbow_completed` belonging to the `lanman` event class owned by the `elliot` application.  Note that the `NotificationContent` should only specify items that need changing; everything else should be omitted, or set to `Null`.
+![pwnd2](https://fullphat.net/docs/dev/pwned.png)
 
 > _![info](https://fullphat.net/docs/icons/info.png) Items passed as `Null` will be ignored, however items set to `""` (an empty string) will cause that item to be cleared._
 
