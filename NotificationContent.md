@@ -5,6 +5,27 @@
 
 ## Parameters
 
+```JSON
+{
+  string Title = null;
+  string Text = null;
+  string Icon = null;
+  Icons Icons = null;
+  string UidToReplace = null;
+  Nullable<bool> Sticky = null;
+  Nullable<int> Priority = null;
+  string Sound = null;
+  Callbacks Callbacks = null;
+  string CallbackButtonLabel = null;
+  Nullable<int> ReplyPort = null;
+  Nullable<DateTime> ScheduledFor = null;
+  Dictionary<string, string> Data = null;
+  Dictionary<string, string> Headers = null;
+}
+```
+
+
+
 |Name|Type|Description|
 |---------|----|-----------|
 |`AppId`|String|**Required.** The application identifier.|
