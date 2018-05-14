@@ -15,7 +15,7 @@
 
 ### Displaying a Notification
 
-Notifications are displayed by `POST`ing a completed [`NotificationContent`] object to the `\notifications` service.  The service accepts three optional parameters, as follows:
+Notifications are displayed by `POST`ing a completed [`NotificationContent`](NotificationContent) object to the `\notifications` service.  The service accepts three optional parameters, as follows:
 
 `POST` `/v2/notifications/[{AppId}[/{EventId}[/{Uid}]]]`
 
@@ -35,7 +35,7 @@ The first notification is displayed, however it is subsequently followed by anot
 
 ### Updating a Notification
 
-An existing notification can be updated so long as it was created with a `Uid`.  To update a notification, `POST` a [`NotificationContent`]() object with the required changes to the `/notifications` service, for example:
+An existing notification can be updated so long as it was created with a `Uid`.  To update a notification, `POST` a [`NotificationContent`](NotificationContent) object with the required changes to the `/notifications` service, for example:
 
 `POST` `/v2/notifications/elliot/lanman/rainbow_completed`
 
