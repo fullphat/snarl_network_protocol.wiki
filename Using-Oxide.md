@@ -15,7 +15,17 @@
 
 ### Displaying a Notification
 
-Notifications are displayed by `POST`ing a completed `NotificationContent` object to the `\notifications` service.
+Notifications are displayed by `POST`ing a completed `NotificationContent` object to the `\notifications` service using any of the following:
+
+`POST` `/v2/notifications`
+
+`POST` `/v2/notifications/{AppId}`
+
+`POST` `/v2/notifications/[{AppId}/{EventId}`
+
+`POST` `/v2/notifications/[{AppId}[/{EventId}/{Uid}`
+
+Posting a notification to the service root (`/v2/notifications`) generates 
 
 
 ### Updating a Notification
