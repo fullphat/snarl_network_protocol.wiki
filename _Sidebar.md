@@ -6,11 +6,11 @@ SNP 3.1
 * [Message Reference](SNP-3.1-Message-Reference)
 * [Advanced Topics](SNP-3.1-Advanced-Topics)
 
-Oxide (SNP/HTTP)
+Oxide/Web
 * [Proposed Specification](Proposed-Specification)
-* [Introduction to Oxide](Introduction-to-Oxide)
-* [Using Oxide](Using-Oxide)
-* [Oxide API](Oxide-API)
+* [Introduction](Introduction-to-Oxide)
+* [Using Oxide/Web](Using-Oxide)
+* [Oxide/Web API](Oxide-API)
 
 Tools
 * [Clients](SNP-Clients)
