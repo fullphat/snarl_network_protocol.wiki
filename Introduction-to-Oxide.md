@@ -1,25 +1,13 @@
 > ![Warning](http://fullphat.net/docs/icons/warning.png) _**This is provisional documentation.**_
 > _Applications should not attempt to implement any features listed in this document, other than for development or testing purposes.  The documentation is provided for open access to encourage interest in forthcoming features and to solicit feedback and suggestions. It is therefore provided "as is" and is subject to ongoing change and revision._
 
-Oxide is the new name for the SNP/HTTP Snarl network protocol, which allows applications to create notifications using standard web requests.  Advantages of Oxide also include native encryption of requests by using HTTPS.
+Oxide is latest iteration of the Snarl API, following on from the [Hydride]() API introduced in Snarl 2.
 
-> ![Info](http://fullphat.net/docs/icons/info.png) _This guide covers Oxide v2; for earlier versions of SNP/HTTP see [here](http://snarl.fullphat.net/content/developers/snarl-network-protocol-snp/snphttp)._
-
-## Key Principles
-
-Compared to previous versions of SNP/HTTP, Oxide v2:
-
-* Adopts a RESTful approach (more on this below)
-* Will support authorisation
-* Will support secure transmission (via HTTPS)
-* Defines a small number of structured endpoints
-* Defines standard request and response objects
-* Uses JSON as the mechanism of choice for passing data back and forth
-* Provides a greater level of access to Snarl metadata than other transports (including Win32)
+> ![Info](http://fullphat.net/docs/icons/info.png) _This guide covers Oxide/Web; for earlier versions of SNP/HTTP see [here](http://snarl.fullphat.net/content/developers/snarl-network-protocol-snp/snphttp)._
 
 ## Standards
 
-Oxide enforces a number of standards in order to ensure a consistent approach.  If you've worked with other RESTful APIs, these should be very familiar.
+Oxide/Web enforces a number of standards in order to ensure a consistent approach.  If you've worked with other RESTful APIs, these should be very familiar.
 
 ### Base URI
 
