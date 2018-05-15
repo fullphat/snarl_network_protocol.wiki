@@ -18,9 +18,8 @@ To delete a registration, send a `DELETE` request to the `registrations` service
 
 `DELETE` `/v2/registrations/{AppId}`
 
-Note, however that this completely removes the application's registration with Snarl, including any customisation the user may have performed.  Programmatically removing an application's registration may also be blocked by user or administrative settings in force.  Typically, removing a registration would only be done as part of an application's uninstallation process.
+Note, however, that this completely removes the application's registration with Snarl, including any customisation the user may have performed.  Programmatically removing an application's registration may also be blocked by user or administrative settings in force.  Typically, removing a registration would only be done as part of an application's uninstallation process.
 
-> _![warning](https://fullphat.net/docs/icons/warning.png) Once your registration has been deleted, you will need to re-register your application with Snarl in order to be able to generate notifications._
 
 ## Events
 
