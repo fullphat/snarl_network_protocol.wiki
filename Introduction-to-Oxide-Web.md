@@ -2,9 +2,8 @@
 > _Applications should not attempt to implement any features listed in this document, other than for development or testing purposes.  The documentation is provided for open access to encourage interest in forthcoming features and to solicit feedback and suggestions. It is therefore provided "as is" and is subject to ongoing change and revision._
 ---
 
-Oxide is latest iteration of the Snarl API, following on from the [Hydride]() API introduced in Snarl 2.
+Oxide/Web allows applications to communicate with Snarl using the [Oxide API]() over HTTP (and its SSL/TLS sibling).  Oxide is the latest iteration of the Snarl API, following on from the [Hydride]() API introduced in Snarl V42 (R2.4).  You can read more about the Oxide API [here](); and you can find information on the Hydride-based HTTP protocol - SNP/HTTP - [here](http://snarl.fullphat.net/content/developers/snarl-network-protocol-snp/snphttp).
 
-> ![Info](http://fullphat.net/docs/icons/info.png) _This guide covers Oxide/Web; for earlier versions of SNP/HTTP see [here](http://snarl.fullphat.net/content/developers/snarl-network-protocol-snp/snphttp)._
 
 ## Standards
 
