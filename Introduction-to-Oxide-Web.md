@@ -34,7 +34,7 @@ The next thing to note is that we're talking to Snarl running on `localhost`, po
 Now we've proven that Snarl is listening, let's display a notification:
 
 ```
-curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d '{ "title": "Hello, world!" }'
+curl -H "Content-Type: application/json" -d "{ 'title': 'Hello, world!' }" "http://localhost:8080/v2/notifications"
 ```
 
 ```json
