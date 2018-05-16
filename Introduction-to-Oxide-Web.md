@@ -9,13 +9,15 @@ Like any good API, Oxide/Web enforces a number of standards in order to ensure a
 
 While most applications will communicate with Oxide/Web by using a wrapper library in the language of their choice, if you want to get into the detail of Oxide it's important to familiarise yourself with the underlying API  methods first - and there's no easier way to get started than by using Curl.  Assuming you've got Snarl up and running and it's listening on port 8080, open a Command Prompt and try the following:
 
-```http
+```css
 curl "http://localhost:8080/v2/"
 ```
 
 Snarl responds with:
 
-`Welcome to the Oxide version 2 API!  Note that this API is in development and, as such, should only be used for testing purposes.  Find out more about Oxide here: https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Developer-Guide`
+```
+Welcome to the Oxide version 2 API!  Note that this API is in development and, as such, should only be used for testing purposes.  Find out more about Oxide here: https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Developer-Guide
+```
 
 
 The first thing to note is that we're using Curl to talk to Snarl.  Curl usually comes installed by default on OS X and most mainstream Linux distributions.  If you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).  We use Curl in this guide as it's an excellent way to show the raw request and response content.
