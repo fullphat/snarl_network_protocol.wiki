@@ -42,6 +42,8 @@ curl -H "Content-Type: application/json" -d "{ 'title': 'Hello, world!' }" "http
 We should get the following back from Curl:
 
 ```json
+**curl -H "Content-Type: application/json" -d "{ 'title': 'Hello, world!' }" "http://localhost:8080/v2/notifications"**
+
 {
   "Meta": {
     "Code": 901,
@@ -115,7 +117,6 @@ So far we've created _anonymous_ notifications.  These are notifications sent di
 ![not happy brah](http://fullphat.net/docs/dev/hello-world-2-hud.png)
 
 While this is okay for testing and demonstration purposes, applications should register themselves with Snarl and then create notifications using their own registration.  Anonymous notifications may be blocked by the end user or system administrator, and registering with Snarl gives you (and the end user) more control over any notifications you create.
-
 
 
 
