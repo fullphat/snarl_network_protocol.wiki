@@ -43,12 +43,17 @@ We should get the following back from Curl:
 
 ```json
 {
-  "meta": {
-    "code": 201,
-    "text": "Created"
+  "Meta": {
+    "Code": 901,
+    "Text": "Created",
+    "Message": "Notification created",
+    "Timestamp": "2018-05-19T17:10:46.191792+01:00",
+    "Host": "cs30",
+    "Platform": "Win32NT",
+    "PlatformVersion": "6.1.7601.65536"
   },
-  "data": {
-    "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
+  "Data": {
+    "Guid": "bca9fa20-5d46-42f6-9f24-48ec260367fd"
   }
 }
 ```
@@ -82,12 +87,17 @@ Gives us this back from Snarl:
 
 ```json
 {
-  "meta": {
-    "code": 201,
-    "text": "Created"
+  "Meta": {
+    "Code": 901,
+    "Text": "Created",
+    "Message": "Notification created",
+    "Timestamp": "2018-05-19T17:10:48.191792+01:00",
+    "Host": "cs30",
+    "Platform": "Win32NT",
+    "PlatformVersion": "6.1.7601.65536"
   },
-  "data": {
-    "id": "2d381ea2-7002-48f5-8d0f-d25543b97a2d"
+  "Data": {
+    "Guid": "2d381ea2-7002-48f5-8d0f-d25543b97a2d"
   }
 }
 ```
