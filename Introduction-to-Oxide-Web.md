@@ -114,7 +114,7 @@ So far we've created anonymous notifications.  These are notifications sent dire
 
 ![not happy brah](http://fullphat.net/docs/dev/hello-world-2-hud.png)
 
-While this is okay for testing and demonstration purposes, applications should register themselves with Snarl and then create notifications using their own registration.  Anonymous notifications may be blocked by the end user or system administrator, and registering with Snarl gives you (and the end user) more controls over any notifications you create.
+While this is okay for testing and demonstration purposes, applications should register themselves with Snarl and then create notifications using their own registration.  Anonymous notifications may be blocked by the end user or system administrator, and registering with Snarl gives you (and the end user) more control over any notifications you create.
 
 
 
