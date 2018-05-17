@@ -42,8 +42,6 @@ curl -H "Content-Type: application/json" -d "{ 'title': 'Hello, world!' }" "http
 We should get the following back from Curl:
 
 ```json
-**curl -H "Content-Type: application/json" -d "{ 'title': 'Hello, world!' }" "http://localhost:8080/v2/notifications"**
-
 {
   "Meta": {
     "Code": 901,
