@@ -31,7 +31,7 @@ The first thing to note is that we're using Curl to talk to Snarl.  Curl usually
 
 The next thing to note is that we're talking to Snarl running on `localhost`, port 8080 but we could just as well be talking to it on a different server on the local network, or over the Internet.  See (here) for how to configure Oxide to listen on a particular port and [here](Oxide-HTTP-Advanced-Topics#listening-on-more-than-just-localhost) for how to get Windows to listen on more than just `localhost`.
 
-### Next Steps
+### Next steps
 
 Now we've proven that Snarl is listening, let's display a notification:
 
@@ -70,7 +70,7 @@ Firstly: we're talking to the [`notifications`](https://github.com/fullphat/snar
 
 Snarl responds with a bit of JSON back, which indicates the notification was created successfully.  We can get more information about it by using the returned Guid, but more on that later.
 
-### Ramping Up
+### Ramping up
 
 This generates probably one of the most simplest notifications you can create, but it shows just how easy it is to talk to Snarl.  Let's really crank things up a notch and change the icon:
 
