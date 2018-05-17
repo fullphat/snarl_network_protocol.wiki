@@ -37,6 +37,8 @@ Now we've proven that Snarl is listening, let's display a notification:
 curl -H "Content-Type: application/json" -d "{ 'title': 'Hello, world!' }" "http://localhost:8080/v2/notifications"
 ```
 
+We should get the following back from Curl:
+
 ```json
 {
   "meta": {
@@ -48,6 +50,11 @@ curl -H "Content-Type: application/json" -d "{ 'title': 'Hello, world!' }" "http
   }
 }
 ```
+
+And the following appears on-screen:
+
+!(https://fullphat.net/docs/dev/hello-world-2.png)
+
 
 There's a bit going on here, so let's step through it...
 
