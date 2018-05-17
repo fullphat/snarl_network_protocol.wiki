@@ -13,7 +13,7 @@ Like any good API, Oxide/Web enforces a number of standards in order to ensure a
 
 While most applications will likely use an Oxide/Web wrapper library in the language of their choice, if you want to get into the detail of Oxide it's important to familiarise yourself with the underlying API  methods first - and there's no easier way to get started than by using Curl.  Assuming you've got Snarl up and running and it's listening on port 8080, open a Command Prompt and try the following:
 
-```EQ
+```js
 curl "http://localhost:8080/v2/"
 ```
 
@@ -35,13 +35,13 @@ The next thing to note is that we're talking to Snarl running on `localhost:8080
 
 Now we've proven that Snarl is listening, let's display a notification:
 
-```
+```js
 curl -H "Content-Type: application/json" -d "{ 'title': 'Hello, world!' }" "http://localhost:8080/v2/notifications"
 ```
 
 We should get the following back from Curl:
 
-```cpp
+```js
 {
   "Meta": {
     "Code": 901,
