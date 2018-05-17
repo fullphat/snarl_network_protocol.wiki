@@ -58,7 +58,7 @@ And the following appears on-screen:
 
 There's a bit going on here, so let's step through it...
 
-Firstly, we're talking to the [`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-API-Reference#notifications-1) Oxide endpoint and, because we want to create a notification, we need to `POST` the data to Snarl (this is implied using the `-d` Curl switch) and we need to set the `Content-Type` header to `application/json`.  Finally, we pass the following nugget of JSON in the request body to describe the notification we want:
+Firstly: we're talking to the [`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-API-Reference#notifications-1) service, which handles anything to do with notifications.  As we want to create a notification, we need to `POST` the data to Snarl (this is implied using the `-d` Curl switch), and we need to set the `Content-Type` header to `application/json` to comply with Oxide/Web's standards.  Finally, we pass the following nugget of JSON in the request body to describe the notification we want:
 
 ```json
 {
@@ -66,23 +66,9 @@ Firstly, we're talking to the [`notifications`](https://github.com/fullphat/snar
 }
 ```
 
-Snarl responds with:
+Snarl responds with a bit of JSON back, which indicates the notification was created successfully.  We can get more information about it by using the returned Guid, but more on that later.
 
-```json
-{
-  "meta": {
-    "code": 201,
-    "text": "Created"
-  },
-  "data": {
-    "id": "a7fdb4de-e462-4866-89ce-7b4d28929255"
-  }
-}
-```
-
-And the following appears on screen:
-
-![Motz Bazix](http://fullphat.net/docs/snphttp/hello_world_basic.png)
+### Ramping Up
 
 This generates probably one of the most simplest notifications you can create, but it shows just how easy it is to talk to Snarl.  Let's really crank things up a notch and change the icon:
 
