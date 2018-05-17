@@ -110,7 +110,7 @@ Note that Snarl returns a different `Guid` this time.  This is the notification'
 
 ### Registering
 
-So far we've created anonymous notifications.  These are notifications sent directly to Snarl, but without an owning application.  If you move the mouse pointer over the notification, you can see that Snarl displayed the notification, but isn't too happy about it...
+So far we've created _anonymous_ notifications.  These are notifications sent directly to Snarl, but without an owning application.  If you move the mouse pointer over the notification, you can see that Snarl displayed the notification, but isn't too happy about it...
 
 ![not happy brah](http://fullphat.net/docs/dev/hello-world-2-hud.png)
 
