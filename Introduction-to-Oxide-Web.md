@@ -11,7 +11,7 @@ Like any good API, Oxide/Web enforces a number of standards in order to ensure a
 
 ## Trying it out
 
-While most applications will use an Oxide/Web wrapper library in the language of their choice, if you want to get into the detail of Oxide it's important to familiarise yourself with the underlying API  methods first - and there's no easier way to get started than by using Curl.  Assuming you've got Snarl up and running and it's listening on port 8080, open a Command Prompt and try the following:
+While most applications will likely use an Oxide/Web wrapper library in the language of their choice, if you want to get into the detail of Oxide it's important to familiarise yourself with the underlying API  methods first - and there's no easier way to get started than by using Curl.  Assuming you've got Snarl up and running and it's listening on port 8080, open a Command Prompt and try the following:
 
 ```javascript
 curl "http://localhost:8080/v2/"
@@ -29,7 +29,7 @@ Find out more about Oxide here: https://github.com/fullphat/snarl_network_protoc
 
 The first thing to note is that we're using Curl to talk to Snarl.  Curl usually comes installed by default on OS X and most mainstream Linux distributions.  However, if you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).  We use Curl in this guide as it's an excellent way to show the raw request and response content.
 
-The next thing to note is that we're talking to Snarl running on `localhost`, port 8080 but we could just as well be talking to it on a different server on the local network, or over the Internet.  See (here) for how to configure Oxide to listen on a particular port and [here](Oxide-HTTP-Advanced-Topics#listening-on-more-than-just-localhost) for how to get Windows to listen on more than just `localhost`.
+The next thing to note is that we're talking to Snarl running on `localhost:8080`, but we could just as well be talking to it on a different server on the local network, or even over the Internet.  See (here) for how to configure Oxide/Web to listen on a particular port and [here](Oxide-HTTP-Advanced-Topics#listening-on-more-than-just-localhost) for how to get Windows to listen on more than just `localhost`.
 
 ### Next steps
 
@@ -80,7 +80,7 @@ Snarl responds with a bit of JSON back, which indicates the notification was cre
 This generates probably one of the most simplest notifications you can create, but it shows just how easy it is to talk to Snarl.  Let's really crank things up a notch and change the icon:
 
 ```
-curl -H "Content-Type: application/json" "http://localhost:8080/v2/notifications" -d '{ "title": "Hello, world!", "icon": "!misc-hammer" }'
+curl -H "Content-Type: application/json" -d "{ 'title': 'Hello, world!', 'icon': '!misc-hammer' }" "http://localhost:8080/v2/notifications"
 ```
 
 Gives us this back from Snarl:
@@ -106,7 +106,7 @@ And this on screen:
 
 ![L33t iconz](http://fullphat.net/docs/snphttp/hello_world_with_icon.png)
 
-Note that Snarl returns a different `Guid` this time.  This is the notification's unique identifier and, as we just created a new notification, we've got a new identifier.
+Note that Snarl returned a different `Guid` this time.  This is the notification's unique identifier and, as we just created a new notification, we've got a new identifier.
 
 ### Registering
 
