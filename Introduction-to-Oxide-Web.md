@@ -13,7 +13,7 @@ Like any good API, Oxide/Web enforces a number of standards in order to ensure a
 
 While most applications will likely use an Oxide/Web wrapper library in the language of their choice, if you want to get into the detail of Oxide it's important to familiarise yourself with the underlying API  methods first - and there's no easier way to get started than by using Curl.  Assuming you've got Snarl up and running and it's listening on port 8080, open a Command Prompt and try the following:
 
-```Assembly
+```Ada
 curl "http://localhost:8080/v2/"
 ```
 
