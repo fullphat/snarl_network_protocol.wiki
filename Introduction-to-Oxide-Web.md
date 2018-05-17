@@ -112,7 +112,7 @@ Note that Snarl returns a different `Guid` this time.  This is the notification'
 
 So far we've created anonymous notifications.  These are notifications sent directly to Snarl, but without an owning application.  If you move the mouse pointer over the notification, you can see that Snarl displayed the notification, but isn't too happy about it...
 
-![not happy brah](http://fullphat.net/docs/dev/hello-world-2-with-hud.png)
+![not happy brah](http://fullphat.net/docs/dev/hello-world-2-hud.png)
 
 While this is okay for testing and demonstration purposes, applications should register themselves with Snarl and then create notifications using their own registration.  Anonymous notifications may be blocked by the end user or system administrator, and registering with Snarl gives you (and the end user) more controls over any notifications you create.
 
