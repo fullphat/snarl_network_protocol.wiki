@@ -41,7 +41,7 @@ curl -H "Content-Type: application/json" -d "{ 'title': 'Hello, world!' }" "http
 
 We should get the following back from Curl:
 
-```javascript
+```c++
 {
   "Meta": {
     "Code": 901,
