@@ -53,7 +53,7 @@ We should get the following back from Curl:
 
 And the following appears on-screen:
 
-!(https://fullphat.net/docs/dev/hello-world-2.png)
+![Well, bruh](https://fullphat.net/docs/dev/hello-world-2.png)
 
 
 There's a bit going on here, so let's step through it...
