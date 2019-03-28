@@ -30,6 +30,22 @@ SNP/HTTP v1 returns a response formatted as JSON.  An example response looks li
 }
 ```
 
+Every response contains two objects: `Meta` and `Content`.  `Meta` will always be provided and indicates whether the request succeeded or not; `Content` will only be provided if the request succeeded, otherwise it will be `null`.
+
+### Meta Object
+
+a|b|c
+
+
+### Content Object
+
+if the request was successful, the `Content` object will contain a single `Value` integer field.  This field will contain information relevant to the request, for example:
+
+```
+"Content": {
+  "Value": 456
+}
+```
 
 
 ### Success
