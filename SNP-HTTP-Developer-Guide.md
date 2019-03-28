@@ -7,7 +7,7 @@ SNP/HTTP allows for quick and easy access to the Snarl API via standard HTTP req
 There are three varieties of SNP/HTTP:
 
 * V0 - The original version of SNP/HTTP, now considered deprecated.
-* V1 - A hybrid implementation of SNP/HTTP that uses the same request format as V0, but returns responses using the V2 format.  This is the preferred version to use if you already have an application using the V0 variant.
+* V1 - A hybrid implementation of SNP/HTTP that uses the same request format as V0, but returns responses using a richer format similar to that of what is proposed for V2.  This is the preferred version to use if you already have an application using the V0 variant.
 * V2 - A forthcoming RESTFul implementation of SNP/HTTP that uses JSON for both requests and responses.  This is the preferred version to use if you're looking to develop Snarl support for your application.  See the V2 API and Developer Guide for more details.
 
 ## V0
