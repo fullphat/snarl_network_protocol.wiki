@@ -2,7 +2,7 @@ SNP/HTTP v1 is a revised implementation of [v0](SNP-HTTP-V0) which returns a JSO
 
 ## Request Format
 
-The request format of SNP/HTTP v1 is identical to that of v0.  To modify your application to use SNP/HTTP V1, rather than using an endpoint of '/', use the endpoint '/v1/'.  For example:
+The request format of SNP/HTTP v1 is identical to that of v0.  To modify your application to use SNP/HTTP V1, rather than using an endpoint of `/`, use the endpoint `/v1/`.  For example:
 
 v0 request:
 
@@ -10,7 +10,7 @@ v0 request:
 
 Equivalent V1 request:
 
-`/v1/notify?title=Hello%20World%21&text=This%20is%20a%20test`
+`**/v1**/notify?title=Hello%20World%21&text=This%20is%20a%20test`
 
 ## Response Format
 
