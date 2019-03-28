@@ -3,7 +3,10 @@
 
 * [`POST` `/v2/apps`](Apps-Endpoints#post-apps)
 
-## Parameters
+## Syntax
+
+
+## Properties
 
 ```C#
         public string AppId = null;
