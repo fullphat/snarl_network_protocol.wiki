@@ -6,6 +6,9 @@ SNP 3.1
 * [Message Reference](SNP-3.1-Message-Reference)
 * [Advanced Topics](SNP-3.1-Advanced-Topics)
 
+SNP/HTTP
+* [Developer Guide](SNPHTTP-Developer-Guid)
+
 Oxide/Web
 * [Proposed Specification](Proposed-Specification)
 * [Introduction](Introduction-to-Oxide-Web)
