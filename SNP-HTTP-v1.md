@@ -41,9 +41,19 @@ a|b|c
 
 if the request was successful, the `Content` object will contain a single `Value` integer field.  This field will contain information relevant to the request, for example:
 
-```
-"Content": {
-  "Value": 456
+```JSON
+{
+  "Meta": {
+    "Success": true,
+    "Code": 252,
+    "Text": "Created",
+    "Message": "Notification created",
+    "Host": "cs30",
+    "Server": "Snarl 5.1.0"
+  },
+  "Content": {
+    "Value": 456
+  }
 }
 ```
 
