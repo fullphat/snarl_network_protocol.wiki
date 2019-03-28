@@ -16,16 +16,17 @@ Equivalent V1 request:
 
 SNP/HTTP v1 returns a response formatted as JSON.  An example response looks like this:
 
-```json
+```JSON
 {
   "Meta": {
-    "Success": [bool],
-    "Code": [int],
-    "Text": "[string]",
-    "Message": "[string]",
-    "Host": "[string]"
+    "Success": false,
+    "Code": 102,
+    "Text": "UnknownCommand",
+    "Message": "",
+    "Host": "cs30",
+    "Server": "Snarl 5.1.0"
   },
-  "Content": [object]
+  "Content": null
 }
 ```
 
