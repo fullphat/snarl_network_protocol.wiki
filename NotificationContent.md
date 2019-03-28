@@ -5,6 +5,39 @@
 
 ## Parameters
 
+```C#
+        public string AppId = null;
+        public string EventId = null;
+
+        public string Title = null;
+        public string Text = null;
+        public string SubText = null;
+        public readonly Icons Icons = new Icons();
+        public Nullable<NotificationPriority> Priority = null;
+        public Nullable<bool> Sticky = null;
+        public string CallbackButtonLabel = null;
+        public readonly Callbacks Callbacks = new Callbacks();
+        public string Sound = null;
+        public string Uid = null;
+        public NotificationDisplayMode DisplayMode = NotificationDisplayMode.Normal;
+        public DateTime ScheduledFor = DateTime.Now;
+        public MessagePort ReplyPort = null;
+        public readonly List<Option> Options = new List<Option>();
+        public readonly Dictionary<string, string> Headers = new Dictionary<string, string>();
+        public readonly Dictionary<string, string> Data = new Dictionary<string, string>();
+```
+
+```C#
+    public enum NotificationDisplayMode
+    {
+        Normal,
+        Replace,
+        Update,
+        Merge
+    }
+```
+
+
 ```JSON
 {
   string Title = null;
