@@ -38,12 +38,12 @@ The `Meta` object contains information about the response, specifically whether 
 
 | Property| Type | Value  |
 | ------------- |:-------------:| -----|
-| Success | bool | `true` if the request was successful; `false` otherwise |
-| Code | int | The status code in number form |
-| Text | string | The status code in text form |
-| Message | string | Further information relevant to the response |
-| Host | string | The hostname the server is running on |
-| Server | string | The name and version of the server |
+| `Success` | bool | `true` if the request was successful; `false` otherwise |
+| `Code` | int | The status code in number form |
+| `Text` | string | The status code in text form |
+| `Message` | string | Further information relevant to the response |
+| `Host` | string | The hostname the server is running on |
+| `Server` | string | The name and version of the server |
 
 
 ### Content Object
