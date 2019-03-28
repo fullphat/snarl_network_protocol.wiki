@@ -7,7 +7,7 @@ SNP 3.1
 * [Advanced Topics](SNP-3.1-Advanced-Topics)
 
 SNP/HTTP
-* [Developer Guide](SNPHTTP-Developer-Guid)
+* [Developer Guide](SNP-HTTP-Developer-Guide)
 
 Oxide/Web
 * [Proposed Specification](Proposed-Specification)
