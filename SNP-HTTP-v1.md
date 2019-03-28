@@ -66,35 +66,3 @@ if the request was successful, the `Content` object will contain a single `Value
 }
 ```
 
-
-### Success
-
-A successful request returns a single "success" object containing the following parameters:
-
-id: a request-specific identification number, or zero if none exists.
-Example
-
-{
-  "success": {
-    "id": 528
-  }
-}
-
-
-Failure
-A failed request returns a single "failed" object containing the following parameters:
-
-error_number: the error code as an integer
-error_text: the error as human-readable text
-hint: further explanation of what went wrong
-Example
-
-```
-{
-  "failed": {
-    "error_number": 102,
-    "error_text": "UnknownCommand",
-    "hint": ""
-  }
-}
-```
