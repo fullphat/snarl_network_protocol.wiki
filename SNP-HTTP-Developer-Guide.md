@@ -46,7 +46,7 @@ A failed request could return:
 
 ## v1
 
-SNP/HTTP v1 is a revised implementation of v0 which returns a JSON-formatted response, but uses the same request format as v0.  This should make migration from v0 to v1 very straightforward for most applications.  Only those applications which process the response will need some modification.
+SNP/HTTP v1 is a revised implementation of v0 which returns a JSON-formatted response, but uses the same request format as v0.  This should make migration from v0 to v1 very straightforward for most applications: only those applications which process the response will need some modification.
 
 ### Request Format
 
