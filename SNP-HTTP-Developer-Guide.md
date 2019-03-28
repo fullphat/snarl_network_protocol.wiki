@@ -14,7 +14,7 @@ There are three varieties of SNP/HTTP:
 
 This is the original version of SNP/HTTP that was included with Snarl 2.1.  It is a very easy to use protocol and is ideally suited to smaller applications, especially those which only need to create occasional notifications.
 
-V0 is now considered deprecated - being replaced in Snarl 5.0 with SNP/HTTP V1 - and we encourage anyone using V0 to at least move to V1, and to consider moving to V2.
+> _V0 is now considered deprecated - being replaced in Snarl 5.0 with SNP/HTTP V1 - and we encourage anyone using V0 to at least move to V1, and to consider moving to V2._
 
 ### Request Format
 
