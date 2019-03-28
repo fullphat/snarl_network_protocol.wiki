@@ -28,7 +28,7 @@ Note that the `<command>[?args]` query format is identical to the standard Snarl
 
 ### Response Format
 
-All SNP/HTTP V0 responses follow the same pattern:
+All SNP/HTTP v0 responses follow the same pattern:
 
 `SNP/<version>/<result_code>/<result_text>[/<extra_data>]`
 
