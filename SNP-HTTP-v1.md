@@ -34,12 +34,21 @@ Every response contains two objects: `Meta` and `Content`.  `Meta` will always b
 
 ### Meta Object
 
-a|b|c
+The `Meta` object contains information about the response, specifically whether it was successful or not.
+
+| Property| Type | Value  |
+| ------------- |:-------------:| -----|
+| Success | bool | `true` if the request was successful; `false` otherwise |
+| Code | int | The status code in number form |
+| Text | string | The status code in text form |
+| Message | string | Further information relevant to the response |
+| Host | string | The hostname the server is running on |
+| Server | string | The name and version of the server |
 
 
 ### Content Object
 
-if the request was successful, the `Content` object will contain a single `Value` integer field.  This field will contain information relevant to the request, for example:
+if the request was successful, the `Content` object will contain a single `Value` integer field which will contain a value relevant to the request.  If the request was not successful, `Content` will be `null`:
 
 ```JSON
 {
