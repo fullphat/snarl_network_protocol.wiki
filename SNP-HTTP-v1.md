@@ -10,7 +10,7 @@ v0 request:
 
 Equivalent V1 request:
 
-`**/v1**/notify?title=Hello%20World%21&text=This%20is%20a%20test`
+`/v1/notify?title=Hello%20World%21&text=This%20is%20a%20test`
 
 ## Response Format
 
