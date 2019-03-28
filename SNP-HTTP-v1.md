@@ -14,9 +14,9 @@ Equivalent V1 request:
 
 ## Response Format
 
-SNP/HTTP v1 returns responses formatted as JSON.  The response format is:
+SNP/HTTP v1 returns a response formatted as JSON.  An example response looks like this:
 
-```
+```json
 {
   "Meta": {
     "Success": [bool],
