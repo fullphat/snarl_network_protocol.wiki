@@ -14,7 +14,7 @@ Oxide/Web
 * [Introduction](Introduction-to-Oxide-Web)
 * [Using Oxide/Web](Using-Oxide-Web)
 * [API Reference](Oxide-API)
-  * [Oxide-Objects](Objects)
+  * [Objects](Oxide-Objects)
 
 Tools
 * [Clients](SNP-Clients)
