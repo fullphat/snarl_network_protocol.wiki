@@ -1,8 +1,9 @@
-## Contents
+Oxide defines two types of object: 
 
-Oxide defines two types of object: _content_ objects, which are sent in the body of an HTTP request; and _info_ objects, which are returned in the [data](x) part of the Oxide response.
+* Content objects, which are sent in the body of an HTTP request
+* Information objects, which can be returned in the resulting response
 
-### Content Objects
+## Content Objects
 
 |Object|Description|
 |------|-----------|
@@ -11,7 +12,7 @@ Oxide defines two types of object: _content_ objects, which are sent in the body
 |[`RegistrationContent`](RegistrationContent)|Contains information required to register an application, or update an existing registration|
 
 
-### Info Objects
+## Info Objects
 
 |Object|Description|
 |------|-----------|
