@@ -5,8 +5,28 @@
 
 ## Syntax
 
+```JSON
+{
+  "AppId": null,
+  "Icons": {
+    "Stock": null,
+    "File": null,
+    "Encoded": null,
+    "App": null,
+    "Resource": null,
+    "Url": null,
+    "Base64": null
+  },
+  "Events": [],
+  "AppName": null,
+  "Description": null,
+  "Version": null,
+  "ConfigurationUrl": null,
+  "ReplyPort": null
+}
+```
 
-## Parameters
+## Properties
 
 |Name|Type|Description|
 |---------|----|-----------|
