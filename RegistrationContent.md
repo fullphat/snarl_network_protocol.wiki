@@ -3,6 +3,9 @@
 
 * [`POST` `/v2/apps`](Apps-Endpoints#post-apps)
 
+## Syntax
+
+
 ## Parameters
 
 |Name|Type|Description|
