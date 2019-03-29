@@ -13,7 +13,8 @@ Oxide/Web
 * [Proposed Specification](Proposed-Specification)
 * [Introduction](Introduction-to-Oxide-Web)
 * [Using Oxide/Web](Using-Oxide-Web)
-* [Oxide/Web API](Oxide-API)
+* [API Reference](Oxide-API)
+  * [Oxide-Objects](Objects)
 
 Tools
 * [Clients](SNP-Clients)
