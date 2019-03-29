@@ -18,7 +18,7 @@
     "Base64": null
   },
   "Events": [],
-  "AppName": null,
+  "Name": null,
   "Description": null,
   "Version": null,
   "ConfigurationUrl": null,
