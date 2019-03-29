@@ -8,39 +8,39 @@ A `NotificationContent` object describes a notification to be displayed by Snarl
 ## Syntax
 
 ```JSON
-  {
-    "AppId": null,
-    "EventId": null,
-    "Title": null,
-    "Text": null,
-    "SubText": null,
-    "Icons": {
-      "Stock": null,
-      "File": null,
-      "Encoded": null,
-      "App": null,
-      "Resource": null,
-      "Url": null,
-      "Base64": null
-    },
-    "Priority": null,
-    "Sticky": null,
-    "CallbackButtonLabel": null,
-    "Callbacks": {
-      "OnInvoked": null,
-      "OnExpired": null,
-      "OnDismissed": null,
-      "OnSnoozed": null
-    },
-    "Sound": null,
-    "Uid": null,
-    "DisplayMode": 0,
-    "ScheduledFor": "2019-03-29T08:37:30.2142767+00:00",
-    "ReplyPort": null,
-    "Options": [],
-    "Headers": {},
-    "Data": {}
-  }
+{
+  "AppId": null,
+  "EventId": null,
+  "Title": null,
+  "Text": null,
+  "SubText": null,
+  "Icons": {
+    "Stock": null,
+    "File": null,
+    "Encoded": null,
+    "App": null,
+    "Resource": null,
+    "Url": null,
+    "Base64": null
+  },
+  "Priority": null,
+  "Sticky": null,
+  "CallbackButtonLabel": null,
+  "Callbacks": {
+    "OnInvoked": null,
+    "OnExpired": null,
+    "OnDismissed": null,
+    "OnSnoozed": null
+  },
+  "Sound": null,
+  "Uid": null,
+  "DisplayMode": 0,
+  "ScheduledFor": "2019-03-29T08:37:30.2142767+00:00",
+  "ReplyPort": null,
+  "Options": [],
+  "Headers": {},
+  "Data": {}
+}
 ```
 
 ## Properties
