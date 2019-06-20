@@ -37,7 +37,7 @@ The client and server may be on the same physical machine, or they may be on dif
 ## Other Metrics
 
 ### Default Port
-SNP 3.1 does not define a standard port, however convention is to use 9731 for unsecured SNP 3.1 and 9431 for secured SNP 3.1.
+SNP 3.1 does not define a standard port, however convention is to use TCP port 31000.
 
 ### Text Encoding
 Content values should be encoded as UTF-8.
@@ -223,6 +223,8 @@ source: SecureBot
 text:Hello, world!
 END
 ```
+
+> ![note](http://fullphat.net/docs/icons/warning.png)Note that authorisation is not the same as authentication.  Authentication applies to individual application registrations and ensures that one application cannot spoof notifications from another application.
 
 ## Encryption
 Encrypting a message requires both authorisation and a valid encryption algorithm and initialisation value.  The header therefore looks thus:
