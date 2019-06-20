@@ -207,12 +207,12 @@ Security covers two parts: authorisation and _encryption_.  Authorisation ensure
 ## Authorisation
 To authorise a message, the password must be translated into a _key hash_ using a supported _hash algorithm_ and _salt_ (see the [Developer Guide](Snarl-Developer-Guide#authorisation) for details on how to generate these values).  This is all then included in the header, as follows:
 
-**`SNP/3.1 {action} {hash_algorithm}:{key_hash}.{salt}`**
+**`SNP/3.1 {action} {hashAlgorithm}:{keyHash}.{salt}`**
 
 |Item|Description|
 |----|-----------|
-|`hash_algorithm`|The hashing algorithm to use.  Can be one of `MD5`, `SHA1`, `SHA256`, `SHA512`.  It is recommended that only SHA256 and SHA512 are used in practice.|
-|`key_hash`|The hash of the generated key in hex-encoded format.|
+|`hashAlgorithm`|The hashing algorithm to use.  Can be one of `MD5`, `SHA1`, `SHA256`, `SHA512`.  It is recommended that only SHA256 and SHA512 are used in practice.|
+|`keyHash`|The hash of the generated key in hex-encoded format.|
 |`salt`|The cryptographically secure salt created as part of the key hash generation, in hex-encoded format.|
 
 ### Example
@@ -233,7 +233,7 @@ Encrypting a message requires both authorisation and a valid encryption algorith
 
 |Item|Description|
 |----|-----------|
-|`encryption_algorithm`|The encryption algorithm to use.  Only `AES`is currently supported.|
+|`encryptionAlgorithm`|The encryption algorithm to use.  Only `AES`is currently supported.|
 |`iv`|The encryption initialisation value, in hex-encoded format.|
 
 The encrypted message still has a header and terminating line, however the content is encrypted into a byte array which is then hex-encoded as a single line.
