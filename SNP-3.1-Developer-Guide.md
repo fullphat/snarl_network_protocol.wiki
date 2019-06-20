@@ -205,7 +205,7 @@ Security covers two parts: authorisation and _encryption_.  Authorisation ensure
 > ![info](http://fullphat.net/docs/icons/info.png)_Messages can include authorisation without including encryption, however the reverse is not true, as encrypted messages rely on the key created during the authorisation process. So, if you want encryption, you’ll need to also use authorisation._
 
 ## Authorisation
-To authorise a message, the password must be translated into a _key hash_ using a supported _hash algorithm_ and and _salt_ (see the [Developer Guide](Snarl-Developer-Guide#authorisation) for details on how to generate these values).  This is all then included in the header, as follows:
+To authorise a message, the password must be translated into a _key hash_ using a supported _hash algorithm_ and _salt_ (see the [Developer Guide](Snarl-Developer-Guide#authorisation) for details on how to generate these values).  This is all then included in the header, as follows:
 
 **`SNP/3.1 {action} {hash_algorithm}:{key_hash}.{salt}`**
 
