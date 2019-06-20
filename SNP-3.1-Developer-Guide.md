@@ -7,7 +7,7 @@
 1. [Forwarding](#forwarding)
 1. [Subscriptions](#subscriptions)
 1. [Security](#security)  
-   i. [Authentication](#authentication)  
+   i. [Authorisation](#authorisation)  
    ii. [Encryption](#encryption)
 
 # Introduction
@@ -60,13 +60,13 @@ All SNP 3.1 messages are very similar in format, however requests must include a
 ### Header
 The header describes the nature of the request:
 
-**`{id/version} {action} [{authentication} [{encryption}]]`**
+**`{id/version} {action} [{authorisation} [{encryption}]]`**
 
 |Item|Description|
 |----|-----------|
 |`id/version`|Indicates the version of the protocol to be used.  Always `SNP/3.1`.|
 |`action`|Indicates the request type.  There are currently five types of request: `FORWARD`, `NOTIFY`, `REGISTER`, `SUBSCRIBE`, `UNSUBSCRIBE`.|
-|`authentication`|The algorithm, key hash and salt used if authentication is required.|
+|`authorisation `|The algorithm, key hash and salt used if authorisation is required.|
 |`encryption`|The encryption algorithm and initialisation value used to secure the message content if it's encrypted.|
 
 ### Content
@@ -180,7 +180,7 @@ reply-port: 5000
 END
 ```
 
-Same, but using authentication:
+Same, but using authorisation:
 
 ```HTTP
 SNP/3.1 SUBSCRIBE MD5:ABCDEF1234.9876543210
@@ -200,12 +200,12 @@ END
 
 # Security
 
-Security covers two parts: _authentication_ and _encryption_.  Authentication ensures the receiving server trusts incoming messages from a particular client by validating that they both share a common secret (in this case, a password); encryption protects the contents of the message from inspection during it's journey from the client to the server.
+Security covers two parts: authorisation and _encryption_.  Authorisation ensures the receiving server trusts incoming messages from a particular client by validating that they both share a common secret (in this case, a password); encryption protects the contents of the message from inspection during it's journey from the client to the server.
 
-> ![info](http://fullphat.net/docs/icons/info.png)_Messages can include authentication without including encryption, however the reverse is not true, as encrypted messages rely on the key created during the authentication process. So, if you want encryption, you’ll need to also use authentication._
+> ![info](http://fullphat.net/docs/icons/info.png)_Messages can include authorisation without including encryption, however the reverse is not true, as encrypted messages rely on the key created during the authorisation process. So, if you want encryption, you’ll need to also use authorisation._
 
-## Authentication
-To authenticate a message, the password must be translated into a _key hash_ using a supported _hash algorithm_ and and _salt_ (see the [Developer Guide](Snarl-Developer-Guide#authentication) for details on how to generate these values).  This is all then included in the header, as follows:
+## Authorisation
+To authorise a message, the password must be translated into a _key hash_ using a supported _hash algorithm_ and and _salt_ (see the [Developer Guide](Snarl-Developer-Guide#authorisation) for details on how to generate these values).  This is all then included in the header, as follows:
 
 **`SNP/3.1 {action} {hash_algorithm}:{key_hash}.{salt}`**
 
@@ -225,9 +225,9 @@ END
 ```
 
 ## Encryption
-Encrypting a message requires both authentication and a valid encryption algorithm and initialisation value.  The header therefore looks thus:
+Encrypting a message requires both authorisation and a valid encryption algorithm and initialisation value.  The header therefore looks thus:
 
-**`SNP/3.1 {action} {hash_algorithm}:{key_hash}.{salt} {encryption_algorithm}:{iv}`**
+**`SNP/3.1 {action} {hashAlgorithm}:{keyHash}.{salt} {encryptionAlgorithm}:{iv}`**
 
 |Item|Description|
 |----|-----------|
