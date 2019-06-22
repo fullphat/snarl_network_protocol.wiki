@@ -67,7 +67,7 @@ The header describes the nature of the request:
 |----|-----------|
 |`id/version`|Indicates the version of the protocol to be used.  Always `SNP/3.1`.|
 |`action`|Indicates the request type.  There are currently five types of request: `FORWARD`, `NOTIFY`, `REGISTER`, `SUBSCRIBE`, `UNSUBSCRIBE`.|
-|`authorisation `|The algorithm, key hash and salt used if authorisation is required.|
+|`authorisation`|The algorithm, key hash and salt used if authorisation is required.|
 |`encryption`|The encryption algorithm and initialisation value used to secure the message content if it's encrypted.|
 
 ### Content
@@ -95,12 +95,12 @@ END
 ### Header
 The response header is as follows:
 
-**`{id/version} {response_type}`**
+**`{id/version} {responseType}`**
 
 |Item|Description|
 |----|-----------|
 |`id/version`|Returns the highest version of the protocol supported.  Always `SNP/3.1`.|
-|`response_type`|Indicates the response type.  There are two types of response: `FAILED` and `SUCCESS`.|
+|`responseType`|Indicates the response type.  There are two types of response: `FAILED` and `SUCCESS`.|
 
 ### Content
 `SUCCESS` responses typically do not include any additional content, however SNP 3.1 servers are free to include content if they wish; `FAILED` responses include the following content by default:
@@ -132,15 +132,15 @@ END
 ### Header
 The response header is as follows:
 
-**`{id/version} {response_type}`**
+**`{id/version} {signalType}`**
 
 |Item|Description|
 |----|-----------|
 |`id/version`|Returns the highest version of the protocol supported.  Always `SNP/3.1`.|
-|`response_type`|Indicates the response type.  There are two types of signal: `CALLBACK` and `GOODBYE`.|
+|`signalType`|Indicates the signal type.  There are two types of signal: `CALLBACK` and `GOODBYE`.|
 
 ### Content
-`GOODBYE` signals typically do not include any additional content, however SNP 3.1 servers are free to include content if they wish; `CALLBACK` signals include the following content by default:
+`GOODBYE` signals by default do not include any additional content, however SNP 3.1 servers are free to include custom content if they wish; `CALLBACK` signals include the following content by default:
 
 |Item|Description|
 |----|-----------|
@@ -157,10 +157,15 @@ SNP/3.1 CALLBACK
 END
 ```
 
-
-
 # Forwarding
 
+Forwarding acts as a compromise between applications not having to register themselves with Snarl and the end user still being protected from unsolicited notifications.  A forwarded notification follows a very similar structure to a standard `NOTIFY` request; with the following exceptions:
+
+* The request type is set as `FORWARD`
+* The `source:` field must be populated
+* The `app-id:` and `event-id:` fields must not be populated
+
+Forwarded notifications may be blocked by the end user at a global level, or at a receiver level.  The source provided may also be blocked.  Consequently, sending applications must check the response received and cease sending further notifications if required.
 
 # Subscriptions
 
