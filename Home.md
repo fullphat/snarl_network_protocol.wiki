@@ -30,8 +30,6 @@ The most common signal is when Snarl notifies that a user has interacted with a 
 
 There are various versions of SNP available, however only SNP 3.1 and SNP/HTTP are in active development.  Both of these feature in Snarl R5.0.  New applications which target Snarl R5 are strongly encouraged to target [SNP 3.1](SNP-3.1-Developer-Guide) or [SNP/HTTP v1](SNP-HTTP-v1).
 
-> ![Info](http://fullphat.net/docs/icons/info.png) _*Oxide is the new name for SNP/HTTP._
-
 Previous versions of SNP will remain supported for now, however all but SNP 2.0 are deprecated:
 
 |Version|Details|
@@ -40,9 +38,10 @@ Previous versions of SNP will remain supported for now, however all but SNP 2.0 
 |[SNP 2](SNP-2)|This replaced SNP 1 when the Snarl API was revised to use a URL `path?query` format.  SNP 2 simply wraps the raw API with a network protocol.  This has advantages - it allows for full access to the raw Snarl API, making it largely future-proof - but also some challenges - it does not support authorisation or encryption.|
 |SNP 3.0|This variant is considered deprecated (see here for commentary on why we've made this decision).  Applications should target SNP 3.1 once it is released, and SNP 2.0 in the meantime.|
 |[SNP 3.1](SNP-3.1-Developer-Guide)|Introduced in Snarl 5.0 and features a much more structured request/response cycle.  You are strongly advised to target this variant over 3.0.|
-|[Oxide](Oxide-Developer-Guide)|Previously known and SNP/HTTP, Oxide is a HTTP-based variant of SNP.  There are three iterations of Oxide: v0, v1 and v2 with version 2 following a RESTful approach.  **Oxide is considered the platform of choice for applications which work better using HTTP rather than raw TCP/IP sockets**.|
+|[SNP/HTTP](Oxide-Developer-Guide)|There are three iterations of SNP/HTTP: v0, v1 and v2 with version 2 following a RESTful approach.  SNP/HTTP is considered the platform of choice for applications which work better using HTTP rather than raw TCP/IP sockets.|
 
 # Message Structure
+
 Each message contains:
 
 * A header
@@ -52,17 +51,21 @@ Each message contains:
 The header, content and terminator, as well as the layout of the message itself, vary depending on the version of the protocol used.
 
 ## Message Types
-Four types of message are currently defined:
+
+Three types of message are currently defined:
 
 * Request
 * Response
-* Out-of-Cycle (OoC)
+* Signal
 
 ### Request
+
 A request is sent _from_ a client _to_ a server.  A request requires the server to take some of action, however the server may choose to accept or reject it.  Either way, the server sends a _response_ message indicating success or failure.
 
 ### Response
+
 A response is received _by_ a client _from_ a server in response to a previous request.  The response will typically indicate the result (success or failure) of a previous request and may provide further information (for example, extended error information in the case of a failure) depending on the nature of the request.
 
-### Out-of-Cycle
-These messages are just that: they can be received at any time due to the asynchronous nature of when a notification may expire, or when the user may react to a notification.  Out-of-cycle messages may be received on a listening TCP port or `POST`ed to a URL, either of which is specified by the client when the request that created the notification was sent.  Out of cycle messages do not need to be responded to.
+### Signal
+
+These messages can be received at any time due to the asynchronous nature of when a notification may expire, or when the user may react to a notification.  Out-of-cycle messages may be received on a listening TCP port or `POST`ed to a URL, either of which is specified by the client when the request that created the notification was sent.  Out of cycle messages do not need to be responded to.
