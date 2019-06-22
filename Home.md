@@ -18,6 +18,30 @@ SNP/3.1 SUCCESS
 END
 ```
 
+There's also a version which works over HTTP, called SNP/HTTP.  Here's an example SNP/HTTP request:
+
+```HTTP
+GET /notify?title=Hello,%20World!&text=This%20was%20encrypted&icon=!system-info HTTP/1.1
+Host: 192.168.1.16:4444
+Connection: Keep-Alive
+```
+
+And a corresponding response:
+
+```HTTP
+{
+  "Meta": {
+    "Success": true,
+    "Code": 252,
+    "Text": "NotificationCreated",
+    "Message": "",
+    "Host": "cs30",
+    "Server": "Snarl 5.1.0"
+  },
+  "Content": null
+}
+```
+
 ## Communication Overview
 
 Communication takes place between a _client_ and _server_ over TCP and follows the standard approach of a client initiating a connection to a server, sending a request, receiving a response and then closing the connection.
