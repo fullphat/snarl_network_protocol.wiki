@@ -44,29 +44,33 @@ And a corresponding response:
 
 ## Communication Overview
 
-Communication takes place between a _client_ and _server_ over TCP and follows the standard approach of a client initiating a connection to a server, sending a request, receiving a response and then closing the connection.
+Communication is between a _client_ and a _server_ with the client initiating the request, and the server responding to the request appropriately.  The client and server may be on the same host, on different hosts on the same network, or on different hosts on different connected networks.  The process is as follows:
 
-Unlike other client/server communications however, Snarl provides the ability for applications to receive messages sent asynchronously.  These out-of-cycle messages are known as _signals_ and can be received by the client separately, or can be sent to a web server in the form of a standard HTTP `GET` or `POST` request.
+1. The client opens a connection to the server
+1. The client issues a request
+1. The server takes action and issues an appropriate response
+1. The client then closes the connection
+
+A client should wait until it has received a response from the server, even if it does not plan to do anything with it.  However, a client may decide to give up after a period of time should no response be received.
+
+In addition to the above request-response cycle, Snarl provides the ability for applications to receive messages sent asynchronously.  These messages are known as _signals_ and can be received by the client separately.
 
 The most common signal is when Snarl notifies that a user has interacted with a notification in some way.  Other signals include the notification disappearing without user interaction, or a subscribed-to server notifying that it is no longer offering subscriptions.
 
+See the individual protocol documentation for how this is implemented as it typically differs between protocols.
+
+
 ## Variants
 
-The table below lists the different versions.  Previous versions of SNP will remain supported for now, however all but SNP 3.1 and SNP/HTTP v1 are considered deprecated:
+The table below lists the different SNP variants.  In general, previous versions of SNP remain supported, however all but SNP 3.1 and SNP/HTTP v1 are considered deprecated:
 
-|Version|Details|
-|:------:|-------|
-|[SNP/HTTP](SNP-HTTP-v1)|SNP/HTTP is considered the platform of choice for applications which work better using HTTP rather than raw TCP/IP sockets, or for applications intended to work over the Internet, such as our [SnarlStorm](snarlstorm) iOS app.|
-|[SNP 3.1](SNP-3.1-Developer-Guide)|Introduced in Snarl 5.0 and features a much more structured request/response cycle, along with wider access to the Snarl API.|
-|SNP 3.0|This variant is considered deprecated (see here for commentary on why we've made this decision).  Applications should target SNP 3.1.|
-|[SNP 2](SNP-2)|This replaced SNP 1 when the Snarl API was revised to use a URL `path?query` format.  SNP 2 simply wraps the raw API with a network protocol.  This has advantages - it allows for full access to the raw Snarl API, making it largely future-proof - but also some challenges such as that it does not support authorisation or encryption.|
-|[SNP 1](SNP-1)|The original version of the protocol.  Any applications still using SNP 1.x should be migrated to SNP 3.1.|
-
-
-
-
-
-
+|Version|Details|Status
+|:------:|-------|--|
+|[SNP/HTTP](SNP-HTTP-v1)|SNP/HTTP is considered the platform of choice for applications which work better using HTTP rather than raw TCP/IP sockets, or for applications intended to work over the Internet, such as our [SnarlStorm](snarlstorm) iOS app.|Current|
+|[SNP 3.1](SNP-3.1-Developer-Guide)|Introduced in Snarl 5.0 and features a much more structured request/response cycle, along with wider access to the Snarl API.|Current|
+|SNP 3.0|This variant is considered deprecated (see here for commentary on why we've made this decision).  Applications should target SNP 3.1.|Withdrawn|
+|[SNP 2](SNP-2)|This replaced SNP 1 when the Snarl API was revised to use a URL `path?query` format.  SNP 2 simply wraps the raw API with a network protocol.  This has advantages - it allows for full access to the raw Snarl API, making it largely future-proof - but also some challenges such as that it does not support authorisation or encryption.|Deprecated|
+|[SNP 1](SNP-1)|The original version of the protocol.  Any applications still using SNP 1.x should be migrated to SNP 3.1.|Deprecated|
 
 
 # Message Structure
