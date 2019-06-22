@@ -1,5 +1,5 @@
 # Introduction
-The Snarl Network Protocol (abbreviated to "SNP", pronounced as _ess-en-pee_) is a platform-agnostic network protocol used to transmit notifications between computers on the same network, or even across the Internet.  It's highly extensible and is both easy to read and [easy to implement](SNP-Libraries).
+SNP is a platform-agnostic network protocol used to transmit notifications between computers on the same network, or even across the Internet.  It's highly extensible and is both easy to read and [easy to implement](SNP-Libraries).
 
 This is an example SNP 3.1 request:
 
