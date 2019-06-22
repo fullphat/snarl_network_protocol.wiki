@@ -102,3 +102,25 @@ A response is received _by_ a client _from_ a server in response to a previous r
 ### Signal
 
 These messages can be received at any time due to the asynchronous nature of when a notification may expire, or when the user may react to a notification.  Out-of-cycle messages may be received on a listening TCP port or `POST`ed to a URL, either of which is specified by the client when the request that created the notification was sent.  Out of cycle messages do not need to be responded to.
+
+
+
+
+
+
+
+# Security
+
+Security covers two parts: authorisation and _encryption_.  Authorisation ensures the receiving server trusts incoming messages from a particular client by validating that they both share a common secret (typically a password); encryption protects the contents of the message from inspection during its journey from the client to the server.
+
+> ![info](http://fullphat.net/docs/icons/info.png)Messages can include authorisation without including encryption, however the reverse is not true, as encrypted messages rely on the key created during the authorisation process.
+
+## Authorisation
+
+To authorise a message, the password must be translated into a key hash using a supported hash algorithm and salt value.  See the [Developer Guide](Snarl-Developer-Guide#authorisation) for details on how to generate these values.  This information is then included with the request when it is sent to the server.
+
+> ![note](http://fullphat.net/docs/icons/warning.png)Note that authorisation is not the same as authentication.  Authentication applies to individual application registrations and ensures that one application cannot spoof notifications from another application.
+
+## Encryption
+
+Encrypting a message requires both authorisation and a valid encryption algorithm and initialisation value.  These are then used to encrypt the request content itself.  Typically the content is encrypted into a byte array which is then hex-encoded as a single line, however the actual implementation is protocol-specific.
