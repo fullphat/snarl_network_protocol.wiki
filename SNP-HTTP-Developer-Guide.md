@@ -8,6 +8,6 @@ There are three varieties of SNP/HTTP:
 
 * [v0](SNP-HTTP-v0) - The original version of SNP/HTTP, now considered deprecated.
 * [v1](SNP-HTTP-v1) - A hybrid implementation of SNP/HTTP that uses the same request format as v0, but returns responses using a richer format similar to that of what is proposed for v2.  This is the preferred version to use if you already have an application using the v0 variant.
-* v2 - A forthcoming RESTFul implementation of SNP/HTTP that uses JSON for both requests and responses.
+* v2 - A forthcoming RESTful implementation of SNP/HTTP that uses JSON for both requests and responses.
 
 
