@@ -52,17 +52,15 @@ The most common signal is when Snarl notifies that a user has interacted with a 
 
 ## Protocol Versions
 
-There are various versions of SNP available, however only SNP 3.1 and SNP/HTTP are in active development.  Both of these feature in Snarl R5.0.  New applications which target Snarl R5 are strongly encouraged to target [SNP 3.1](SNP-3.1-Developer-Guide) or [SNP/HTTP v1](SNP-HTTP-v1).
-
-Previous versions of SNP will remain supported for now, however all but SNP 2.0 are deprecated:
+The table below lists the different versions.  Previous versions of SNP will remain supported for now, however all but SNP 3.1 and SNP/HTTP v1 are considered deprecated:
 
 |Version|Details|
 |-------|-------|
-|[SNP 1](SNP-1)|The original version of the protocol.  Any applications still using SNP 1.x should be migrated to SNP 3.1 if possible, with an alternative of SNP 2.|
-|[SNP 2](SNP-2)|This replaced SNP 1 when the Snarl API was revised to use a URL `path?query` format.  SNP 2 simply wraps the raw API with a network protocol.  This has advantages - it allows for full access to the raw Snarl API, making it largely future-proof - but also some challenges - it does not support authorisation or encryption.|
-|SNP 3.0|This variant is considered deprecated (see here for commentary on why we've made this decision).  Applications should target SNP 3.1 once it is released, and SNP 2.0 in the meantime.|
-|[SNP 3.1](SNP-3.1-Developer-Guide)|Introduced in Snarl 5.0 and features a much more structured request/response cycle.  You are strongly advised to target this variant over 3.0.|
-|[SNP/HTTP](Oxide-Developer-Guide)|There are three iterations of SNP/HTTP: v0, v1 and v2 with version 2 following a RESTful approach.  SNP/HTTP is considered the platform of choice for applications which work better using HTTP rather than raw TCP/IP sockets.|
+|[SNP 1](SNP-1)|The original version of the protocol.  Any applications still using SNP 1.x should be migrated to SNP 3.1.|
+|[SNP 2](SNP-2)|This replaced SNP 1 when the Snarl API was revised to use a URL `path?query` format.  SNP 2 simply wraps the raw API with a network protocol.  This has advantages - it allows for full access to the raw Snarl API, making it largely future-proof - but also some challenges such as that it does not support authorisation or encryption.|
+|SNP 3.0|This variant is considered deprecated (see here for commentary on why we've made this decision).  Applications should target SNP 3.1.|
+|[SNP 3.1](SNP-3.1-Developer-Guide)|Introduced in Snarl 5.0 and features a much more structured request/response cycle, along with wider access to the Snarl API.|
+|[SNP/HTTP](SNP-HTTP-v1)|SNP/HTTP is considered the platform of choice for applications which work better using HTTP rather than raw TCP/IP sockets.|
 
 # Message Structure
 
