@@ -51,7 +51,7 @@ Communication takes place between a client and a server, with the client initiat
 1. The server takes action and issues an appropriate response
 1. The client then closes the connection
 
-A client should wait until it has received a response from the server, even if it does not plan to do anything with it.  However, a client may decide to give up after a period of time should no response be received.
+> ![info](http://fullphat.net/docs/icons/info.png)A client should wait until it has received a response from the server, even if it does not plan to do anything with it.  However, a client may decide to give up after a period of time should no response be received.
 
 ### Signals
 
