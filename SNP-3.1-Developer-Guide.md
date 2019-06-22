@@ -149,7 +149,7 @@ The response header is as follows:
 |`uid`|The notification's `uid`, if one was provided when it was created.|
 |`data-`|Any custom data items that were provided when the notification was created.  The names of these will be prefixed with `data-`.|
 
-### Signal Types
+### Callback Signal Types
 
 |Number|Name|Description|
 |------|----|-----------|
