@@ -57,7 +57,7 @@ Communication takes place between a client and a server, with the client initiat
 
 In addition to the above request-response cycle, Snarl provides the ability for applications to receive messages sent asynchronously.  These messages are known as _signals_ and can be received by the client separately, and at any time.  The most common signal is when Snarl notifies that a user has interacted with a notification in some way.  Other signals include the notification disappearing without user interaction, or a subscribed-to server notifying that it is no longer offering subscriptions.
 
-See the individual protocol documentation for further details as implementation of signals typically differs between protocols.
+> ![info](http://fullphat.net/docs/icons/info.png)See the individual protocol documentation for further details as implementation of signals typically differs between protocols.
 
 
 ## Variants
