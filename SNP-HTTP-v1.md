@@ -108,3 +108,50 @@ if the request was successful, the `Content` object will contain a single `Value
   }
 }
 ```
+
+
+# Security
+
+Security covers two parts: authorisation and encryption.  Authorisation ensures the receiving server trusts incoming messages from a particular client by validating that they both share a common secret (in this case, a password); encryption protects the contents of the message from inspection during it's journey from the client to the server.
+
+> ![info](http://fullphat.net/docs/icons/info.png)_Messages can include authorisation without including encryption, however the reverse is not true, as encrypted messages rely on the key created during the authorisation process. So, if you want encryption, you’ll need to also use authorisation._
+
+## Authorisation
+To authorise a message, the password must be translated into a _key hash_ using a supported _hash algorithm_ and _salt_ (see the [Developer Guide](Snarl-Developer-Guide#authorisation) for details on how to generate these values).  This is all then included in the HTTP request `Authorisation:` header, as follows:
+
+**`Authorization: SnarlLock {hashAlgorithm}:{keyHash}.{salt}`**
+
+|Item|Description|
+|----|-----------|
+|`hashAlgorithm`|The hashing algorithm to use.  Can be one of `MD5`, `SHA1`, `SHA256`, `SHA512`.  It is recommended that only SHA256 and SHA512 are used in practice.|
+|`keyHash`|The hash of the generated key in hex-encoded format.|
+|`salt`|The cryptographically secure salt created as part of the key hash generation, in hex-encoded format.|
+
+### Example
+
+```HTTP
+S
+```
+
+> ![note](http://fullphat.net/docs/icons/warning.png)Note that authorisation is not the same as authentication.  Authentication applies to individual application registrations and ensures that one application cannot spoof notifications from another application.
+
+## Encryption
+Encrypting a message requires both authorisation and a valid encryption algorithm and initialisation value.  The HTTP request `Authorization:` header therefore looks thus:
+
+**`Authorization: SnarlLock SHA256:xxxxxx.xxxxx AES:xxxxxxxxx`**
+
+|Item|Description|
+|----|-----------|
+|`encryptionAlgorithm`|The encryption algorithm to use.  Only `AES`is currently supported.|
+|`iv`|The encryption initialisation value, in hex-encoded format.|
+
+
+### Example
+
+The following is an encrypted SNP/HTTP request: 
+
+```
+S
+```
+
+> ![info](http://fullphat.net/docs/icons/info.png)Hex-encoding the message content typically doubles the overall size of a message packet compared to the same packet unencrypted.  As notifications are by nature intended to be brief, this should not be a significant issue. However, if a client typically transfers a large amount of meta data along with the notification, consideration should be given to using a different mechanism to transfer the data - especially if network bandwidth is a concern.
