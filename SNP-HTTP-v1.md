@@ -136,9 +136,9 @@ S
 > ![note](http://fullphat.net/docs/icons/warning.png)Note that authorisation is not the same as authentication.  Authentication applies to individual application registrations and ensures that one application cannot spoof notifications from another application.
 
 ## Encryption
-Encrypting a message requires both authorisation and a valid encryption algorithm and initialisation value.  The HTTP request `Authorization:` header therefore looks thus:
+Encrypting a message requires both authorisation and a valid encryption algorithm and initialisation value.  The HTTP request `Authorization:` header is modified to include the encryption metadata as follows:
 
-**`Authorization: SnarlLock SHA256:xxxxxx.xxxxx AES:xxxxxxxxx`**
+**`Authorization: SnarlLock {hashAlgorithm}:{keyHash}.{salt}-{encryptionAlgorithm}:{iv}`**
 
 |Item|Description|
 |----|-----------|
