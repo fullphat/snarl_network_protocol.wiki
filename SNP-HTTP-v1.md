@@ -1,4 +1,47 @@
+1. [Introduction](#introduction)
+1. [Overview](#overview)
+1. [Message Structure](#message-structure)  
+   i. [Requests](#request-structure)  
+   ii. [Responses](#response-structure)  
+   iii. [Signals](#signal-structure)
+1. [Forwarding](#forwarding)
+1. [Subscriptions](#subscriptions)
+1. [Security](#security)  
+   i. [Authorisation](#authorisation)  
+   ii. [Encryption](#encryption)
+
+# Introduction
+
 SNP/HTTP v1 is a revised implementation of [v0](SNP-HTTP-V0) which returns a JSON-formatted response, but uses the same request format as v0.  This should make migration from v0 to v1 very straightforward for most applications: only those applications which process the response will need some modification.
+
+# Overview
+
+## Communication Cycle
+
+A SNP/HTTP conversation is held between a _client_ and a _server_ with the client initiating the request, and the server responding to the request appropriately.  The process is as follows:
+
+1. Client opens a connection to the server
+1. Client issues a request
+1. Server takes action and issues an appropriate response
+1. Client either closes the connection or repeats step 2
+
+The client and server may be on the same physical machine, on different machines, or even split across the Internet.  If a client wishes to send a request and then close, it _must_ wait until it has received the response from the server, even if it does not plan to do anything with it.
+
+## Other Metrics
+
+### Default Port
+SNP/HTTP is not tied to a specific port and there is no defined convention on default port.
+
+### Text Encoding
+Content values should be encoded as UTF-8.
+
+# Messages
+A SNP/HTTP v1 message is the same as a standard HTTP `GET` request.
+
+Three message types are defined:
+
+- **Request:** issued from a client to a server asking the server to do something;
+- **Response:** issued from a server to a client in reply to a request.  The response will indicate whether the previous request succeeded or not;
 
 ## Request Format
 
@@ -65,4 +108,3 @@ if the request was successful, the `Content` object will contain a single `Value
   }
 }
 ```
-
