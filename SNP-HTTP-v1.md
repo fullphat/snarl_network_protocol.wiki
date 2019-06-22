@@ -1,6 +1,6 @@
 1. [Introduction](#introduction)
 1. [Overview](#overview)
-1. [Message Structure](#message-structure)  
+1. [Messages](#messages)  
    i. [Requests](#request-structure)  
    ii. [Responses](#response-structure)  
    iii. [Signals](#signal-structure)
