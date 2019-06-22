@@ -153,11 +153,11 @@ The response header is as follows:
 
 |Number|Name|Description|
 |------|----|-----------|
-|303|`NotificationExpired`|The notification was removed from the display with no user interaction.|
-|304|`NotificationInvoked`|The user clicked on the primary action button, if one was provided.|
-|307|`NotificationDismissed`|The user dismissed the notification.|
-|308|`OptionSelected`|The user selected an option from the list provided.|
-|309|`NotificationSnoozed`|The notification was snoozed by the user.|
+|`303`|`NotificationExpired`|The notification was removed from the display with no user interaction.|
+|`304`|`NotificationInvoked`|The user clicked on the primary action button, if one was provided.|
+|`307`|`NotificationDismissed`|The user dismissed the notification.|
+|`308`|`OptionSelected`|The user selected an option from the list provided.|
+|`309`|`NotificationSnoozed`|The notification was snoozed by the user.|
 
 ### Example Signals
 
