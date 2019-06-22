@@ -65,7 +65,7 @@ In addition to the above request-response cycle, Snarl provides the ability for 
 The table below lists the different SNP variants.  In general, previous versions of SNP remain supported, however all but SNP 3.1 and SNP/HTTP v1 are considered deprecated:
 
 |Version|Details|Status
-|:------:|-------|--|
+|:------:|-------|:--:|
 |[SNP/HTTP](SNP-HTTP-v1)|SNP/HTTP is considered the platform of choice for applications which work better using HTTP rather than raw TCP/IP sockets, or for applications intended to work over the Internet, such as our [SnarlStorm](snarlstorm) iOS app.|Current|
 |[SNP 3.1](SNP-3.1-Developer-Guide)|Introduced in Snarl 5.0 and features a much more structured request/response cycle, along with wider access to the Snarl API.|Current|
 |SNP 3.0|This variant is considered deprecated (see here for commentary on why we've made this decision).  Applications should target SNP 3.1.|Withdrawn|
