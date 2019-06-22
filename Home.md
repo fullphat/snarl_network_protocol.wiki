@@ -1,28 +1,34 @@
 # Introduction
-The Snarl Network Protocol (pronounced as "snap", abbreviated to "SNP") is a platform-agnostic network protocol used to transmit notifications between computers on the same network, or even across the Internet.  It's highly extensible and is both easy to read and [easy to implement](SNP-Libraries).
+The Snarl Network Protocol (abbreviated to "SNP", pronounced as _ess-en-pee_) is a platform-agnostic network protocol used to transmit notifications between computers on the same network, or even across the Internet.  It's highly extensible and is both easy to read and [easy to implement](SNP-Libraries).
 
 This is an example SNP 3.1 request:
 
-    SNP/3.1 NOTIFY
-    title: Hello, world!
-    text: Notifications are easy...
-    icon: !system-info
-    END
+```HTTP
+SNP/3.1 NOTIFY
+title: Hello, world!
+text: Notifications are easy...
+icon: !system-info
+END
+```
 
 And this is an example response:
 
-    SNP/3.1 SUCCESS
-    END
+```HTTP
+SNP/3.1 SUCCESS
+END
+```
 
 ## Communication Overview
+
 Communication takes place between a _client_ and _server_ over TCP and follows the standard approach of a client initiating a connection to a server, sending a request, receiving a response and then closing the connection.
 
-Unlike other client/server communications however, Snarl provides the ability for applications to receive messages sent asynchronously.  These "out-of-cycle" messages can be received by the client separately, or can be sent to a web server in the form of a standard HTTP `POST` request.
+Unlike other client/server communications however, Snarl provides the ability for applications to receive messages sent asynchronously.  These out-of-cycle messages are known as _signals_ and can be received by the client separately, or can be sent to a web server in the form of a standard HTTP `GET` or `POST` request.
 
-The most common out-of-cycle message is notifying when a user acknowledges a notification.  Other messages include the notification being dismissed, or disappearing without user interaction.
+The most common signal is when Snarl notifies that a user has interacted with a notification in some way.  Other signals include the notification disappearing without user interaction, or a subscribed-to server notifying that it is no longer offering subscriptions.
 
 ## Protocol Versions
-There are various versions of SNP available, however only SNP 3.1 and Oxide* v2 are in active development.  Both of these will feature in Snarl R5.0, which itself is currently in Beta release.  New applications which are able to target Snarl R5.0 (that is, those which are suitable for use with beta software) are strongly encouraged to target SNP 3.1 or Oxide v2 if at all possible.
+
+There are various versions of SNP available, however only SNP 3.1 and SNP/HTTP are in active development.  Both of these feature in Snarl R5.0.  New applications which target Snarl R5 are strongly encouraged to target [SNP 3.1](SNP-3.1-Developer-Guide) or [SNP/HTTP v1](SNP-HTTP-v1).
 
 > ![Info](http://fullphat.net/docs/icons/info.png) _*Oxide is the new name for SNP/HTTP._
 
