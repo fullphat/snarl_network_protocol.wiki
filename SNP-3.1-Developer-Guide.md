@@ -165,6 +165,17 @@ Forwarding acts as a compromise between applications not having to register them
 * The `source:` field must be populated
 * The `app-id:` and `event-id:` fields must not be populated
 
+### Example
+
+```HTTP
+SNP/3.1 FORWARD
+source: Weather Alerts
+title: Weather Warning
+text: Strong winds are forecast for the next 48 hours
+icon: !weather-warning
+END
+```
+
 >![note](http://fullphat.net/docs/icons/warning.png)Forwarded notifications may be blocked by the end user at a global level, or at a receiver level.  The source provided may also be blocked.  Consequently, sending applications must check the response received and cease sending further notifications if required.
 
 # Subscriptions
