@@ -44,7 +44,7 @@ And a corresponding response:
 
 ## Communication Overview
 
-Communication is between a _client_ and a _server_ with the client initiating the request, and the server responding to the request appropriately.  The client and server may be on the same host, on different hosts on the same network, or on different hosts on different connected networks.  The process is as follows:
+Communication takes place between a client and a server, with the client initiating the request and the server responding to the request appropriately.  The client and server may be on the same host, on different hosts on the same network, or on different hosts on different connected networks.  The process is as follows:
 
 1. The client opens a connection to the server
 1. The client issues a request
