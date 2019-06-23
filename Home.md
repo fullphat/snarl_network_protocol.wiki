@@ -9,45 +9,17 @@
 # Introduction
 SNP is a platform-agnostic network protocol used to transmit notifications between computers on the same network, or even across the Internet.  It's highly extensible, supports encryption, and is both easy to read and [easy to implement](SNP-Libraries).
 
-This is an example SNP 3.1 request and response:
+There are two current variants of SNP:
 
-```HTTP
-SNP/3.1 NOTIFY
-title: Hello, world!
-text: Notifications are easy...
-icon: !system-info
-END
-```
+* [SNP 3.1](SNP-3.1-Developer-Guide): A simple TCP-based protocol that uses a format similar to HTTP
+* [WebSNP](WebSNP-Introduction): Previously known as SNP/HTTP, this protocol utilises HTTP `GET` requests to communicate with Snarl
 
-```HTTP
-SNP/3.1 SUCCESS
-END
-```
+Both variants support authorisation and encryption, however only SNP 3.1 supports subscriptions.
 
-There's also a version which works over HTTP, called SNP/HTTP:
+WebSNP is considered the protocol of choice for applications which work better using HTTP rather than raw TCP/IP sockets, or for applications intended to work over the Internet, such as [SnarlStorm](snarlstorm).
 
-```HTTP
-GET /v1/notify?title=Hello, World! HTTP/1.1
-Host: 192.168.1.16:8888
-User-Agent: curl/7.54.0
-Accept: */*
-  
-```
 
-```HTTP
-{
-  "Meta": {
-    "Success": true,
-    "Code": 252,
-    "Text": "Created",
-    "Message": "",
-    "Host": "GANYMEDE",
-    "Server": "Snarl 5.1.0"
-  },
-  "Content": {
-    "Value": 452
-  }
-```
+
 
 ## Overview
 
@@ -69,16 +41,9 @@ In addition to the above request-response cycle, Snarl provides the ability for 
 > ![info](http://fullphat.net/docs/icons/info.png)See the individual protocol documentation for further details as implementation of signals typically differs between protocols.
 
 
-## Variants
 
-There are two current variants of SNP:
 
-* [SNP 3.1](SNP-3.1-Developer-Guide): A simple TCP-based protocol that uses a format similar to HTTP
-* [WebSNP](WebSNP-Introduction): Previously known as SNP/HTTP, this protocol utilises HTTP `GET` requests to communicate with Snarl
 
-Both variants support authorisation and encryption, however only SNP 3.1 supports subscriptions.
-
-WebSNP is considered the protocol of choice for applications which work better using HTTP rather than raw TCP/IP sockets, or for applications intended to work over the Internet, such as [SnarlStorm](snarlstorm).
 
 # Messages
 
@@ -88,15 +53,59 @@ Three types of message are currently defined:
 * Response
 * Signal
 
-### Request
+## Request
 
 A Request is sent from a client to a server.  A Request requires the server to take some of action, however the server may choose to accept or reject it.  Either way, the server will reply with a Respons indicating success or failure.  The server may also include additional information and metadata.
 
-### Response
+### Example SNP 3.1 Request:
+
+```HTTP
+SNP/3.1 NOTIFY
+title: Hello, world!
+text: Notifications are easy...
+icon: !system-info
+END
+```
+
+### Example WebSNP Request:
+
+```HTTP
+GET /v1/notify?title=Hello, World! HTTP/1.1
+Host: 192.168.1.16:8888
+User-Agent: curl/7.54.0
+Accept: */*
+```
+
+## Response
 
 A Response is received by a client from a server in reply to a previous Request.  The response will typically indicate the result (success or failure) of a previous Request and may provide further information (for example, extended error information in the case of a failure) depending on the nature of the request.
 
-### Signal
+### Example SNP 3.1 Response:
+
+```HTTP
+SNP/3.1 SUCCESS
+END
+```
+
+### Example WebSNP Response:
+
+```HTTP
+{
+  "Meta": {
+    "Success": true,
+    "Code": 252,
+    "Text": "Created",
+    "Message": "",
+    "Host": "GANYMEDE",
+    "Server": "Snarl 5.1.0"
+  },
+  "Content": {
+    "Value": 452
+  }
+```
+
+
+## Signal
 
 These messages can be received at any time due to the asynchronous nature of when a notification may expire, or when the user may react to a notification.  Signals may be received on a listening TCP port or `POST`ed to a URL, either of which is specified by the client when the request that created the notification was sent.  Out of cycle messages do not need to be responded to.
 
@@ -121,4 +130,3 @@ To authorise a message, the password must be translated into a key hash using a 
 ## Encryption
 
 Encrypting a message requires both authorisation and a valid encryption algorithm and initialisation value.  These are then used to encrypt the request content itself.  Typically the content is encrypted into a byte array which is then hex-encoded as a single line, however the actual implementation is protocol-specific.
-
