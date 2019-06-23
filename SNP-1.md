@@ -4,10 +4,18 @@
 # Overview
 SNP 1 provides very basic access to the Snarl API.  There are two variations: 1.0 and 1.1.  SNP 1.0 was introduced in Snarl 2.0 and SNP 1.1 added further functionality in Snarl 2.3.
 
-> ![Warning](http://fullphat.net/docs/icons/warning.png)Development on SNP 1 has now ceased and both versions are considered deprecated, applications should be migrated to use SNP 2 wherever possible.
+## Other Metrics
+
+### Default Port
+SNP 1 utilises TCP 9887.  While some applications may allow other ports to be used, older applications may be restricted to this port.
+
+### Text Encoding
+Content values should be encoded as plan ASCII.  Characters outside of the standard ASCII range should not be used.
+
+> ![Warning](http://fullphat.net/docs/icons/warning.png)Development on SNP 1 has now ceased and both versions are considered deprecated, applications should be migrated to use the latest iteration of the protocol wherever possible.
 
 ## Message Structure
-SNP 1 defines two types of message: a _request_ and a _response_.
+SNP 1 only defines Request and Response messages.  Signals are not supported.
 
 ### Request
 An SNP 1 request is a single line terminated by a `\r\n` pair.  The request consists of one or more _entries_, separated using a `#?` pair of characters.  Each entry is then split into a _key/value_ pair using a single `=`, as follows:
@@ -129,5 +137,8 @@ Queries the version of Snarl running.  If successful, returns the API version of
 
 `type=SNP#?version=1.1#?action=version`
 
- 
+# Security
+
+SNP 1 does not support authorisation or encryption.
+
 
