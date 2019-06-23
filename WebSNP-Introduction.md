@@ -1,5 +1,3 @@
-# Introduction
-
 WebSNP (previously known as SNP/HTTP) allows for quick and easy access to the Snarl API via standard HTTP requests.  Many requests can be run directly from a browser, making WebSNP very easy to learn and troubleshoot.  It's also platform and location agnostic: so long as you can send an HTTP request, you can use it to access Snarl.
 
 ## Background
