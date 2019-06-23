@@ -24,7 +24,7 @@ This assumes that Snarl is running on the same computer you're using for this tu
 If everything is set up correctly, you should get the following back:
 
 ```HTTP
-<html><body><h2>Welcome to SNP/HTTP!</h2><p>You can access the classic API here, or the more advanced V1 and V2 APIs by using the <code>v1</code> and <code>v2</code> prefixes respectively, and you can find more about SNP/HTTP <a href='http://snarl.fullphat.net/content/developers/snarl-network-protocol-snp/snphttp/'>here</a>.</p><p>Seeing as you're here, why not <a href='/v0/notify?title=Hello, word!&text=SNP%2FHTTP test'>try out a simple notification</a>?</p></body></html>
+<html><body><h2>Welcome to WebSNP!</h2><p>You can access the classic API here, or the more advanced V1 and V2 APIs by using the <code>v1</code> and <code>v2</code> prefixes respectively, and you can find more about WebSNP <a href='http://snarl.fullphat.net/content/developers/snarl-network-protocol-snp/snphttp/'>here</a>.</p><p>Seeing as you're here, why not <a href='/v0/notify?title=Hello, word!&text=WebSNP test'>try out a simple notification</a>?</p></body></html>
 ```
 
 What actually appears may look slightly different depending on the version of Snarl you are using.
@@ -161,4 +161,3 @@ So far we've created _anonymous_ notifications.  These are notifications sent di
 ![not happy brah](http://fullphat.net/docs/dev/hello-world-2-hud.png)
 
 While this is okay for testing and demonstration purposes, applications should register themselves with Snarl and then create notifications using their own registration.  Anonymous notifications may be blocked by the end user or system administrator, and registering with Snarl gives you (and the end user) more control over any notifications you create.
-
