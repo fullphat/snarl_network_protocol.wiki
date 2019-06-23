@@ -41,7 +41,7 @@ curl "http://localhost:8080/v1/notify?title=WebSNP Test&text=Just a test...&icon
 
 With luck you should see the following returned in the console:
 
-```JSON
+```JS
 {
   "Meta": {
     "Success": true,
@@ -81,47 +81,9 @@ You will also notices that the request follows a traditional URI structure:
 
 ----------------------------------
 
-
-> ![Warning](http://fullphat.net/docs/icons/warning.png) _**This is provisional documentation.**_
-> _Applications should not attempt to implement any features listed in this document, other than for development or testing purposes.  The documentation is provided for open access to encourage interest in forthcoming features and to solicit feedback and suggestions. It is therefore provided "as is" and is subject to ongoing change and revision._
-
-Oxide/Web allows applications to communicate with Snarl using the [Oxide API]() over HTTP (and its SSL/TLS sibling).  Oxide is the latest iteration of the Snarl API, following on from the [Hydride]() API introduced in Snarl V42 (R2.4).
-
-You can read more about the Oxide API [here](), and you can find information on the Hydride-based HTTP protocol - SNP/HTTP - [here](http://snarl.fullphat.net/content/developers/snarl-network-protocol-snp/snphttp).
-
-Like any good API, Oxide/Web enforces a number of standards in order to ensure a consistent approach.  If you've worked with other RESTful APIs, these should be very familiar.  You can read about the standards in the [Proposed Specification](Proposed-Specification).
-
-> ![Note](http://fullphat.net/docs/icons/info.png) Oxide/Web is available in Snarl 5.0 Beta 10.
-
-## Trying it out
-
-While most applications will likely use an Oxide/Web wrapper library in the language of their choice, if you want to get into the detail of Oxide it's important to familiarise yourself with the underlying API  methods first - and there's no easier way to get started than by using Curl.  Assuming you've got Snarl up and running and it's listening on port 8080, open a Command Prompt and try the following:
-
-```js
-curl "http://localhost:8080/v2/"
-```
-
-Snarl responds with:
-
-```
-Welcome to the Oxide/Web API!
-
-Note that this API is in development and, as such, should only be used for testing purposes.
-
-Find out more about Oxide here: https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-Developer-Guide
-```
-
 The first thing to note is that we're using Curl to talk to Snarl.  Curl usually comes installed by default on OS X and most mainstream Linux distributions.  However, if you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).  We use Curl in this guide as it's an excellent way to show the raw request and response content.
 
 The next thing to note is that we're talking to Snarl running on `localhost:8080`, but we could just as well be talking to it on a different server on the local network, or even over the Internet.  See (here) for how to configure Oxide/Web to listen on a particular port and [here](Oxide-HTTP-Advanced-Topics#listening-on-more-than-just-localhost) for how to get Windows to listen on more than just `localhost`.
-
-### Next steps
-
-Now we've proven that Snarl is listening, let's display a notification:
-
-```js
-curl -H "Content-Type: application/json" -d "{ 'title': 'Hello, world!' }" "http://localhost:8080/v2/notifications"
-```
 
 We should get the following back from Curl:
 
