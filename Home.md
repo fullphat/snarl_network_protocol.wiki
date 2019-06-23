@@ -75,7 +75,7 @@ In addition to the above request-response cycle, Snarl provides the ability for 
 There are two current variants of SNP:
 
 * [SNP 3.1](SNP-3.1-Developer-Guide): A simple TCP-based protocol that uses a format similar to HTTP
-* [WebSNP](SNP-HTTP-v1)|SNP/HTTP]: Previously known as SNP/HTTP, this protocol utilises HTTP `GET` requests to communicate with Snarl
+* [WebSNP](WebSNP-Introduction): Previously known as SNP/HTTP, this protocol utilises HTTP `GET` requests to communicate with Snarl
 
 Both variants support authorisation and encryption, however only SNP 3.1 supports subscriptions.
 
@@ -134,4 +134,3 @@ Some error conditions occur at the client end rather than at the server.  Some e
 * Timed out sending the request or receiving the response
 
 It is the client's responsibility to handle these error conditions accordingly.  The SNP specification defines standard error codes for these conditions, and client libraries should use these error codes when handling client-side errors.
-
