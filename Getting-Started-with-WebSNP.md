@@ -59,8 +59,14 @@ And the following appear on the machine running Snarl:
 
 ![WebSNP](https://fullphat.net/docs/tutorial/websnp-tutorial-1.png)
 
+There's quite a bit going on here, so let's break it down:
 
+`v1/` signifies that you're wanting to use the Version 1 API, which is the second - and current - iteration of WebSNP; `notify` indicates that you're wanting to display a notification; and `title=WebSNP Test&text=Just a test...&icon=!misc-alien` defines the content to be used.
 
+You will also notices that the request follows a traditional URI structure:
+
+`/v1/notify` - the endpoint we're using
+`?title=WebSNP Test&text=Just a test...&icon=!misc-alien` - the query
 
 
 
