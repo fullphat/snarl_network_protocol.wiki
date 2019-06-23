@@ -6,8 +6,8 @@ SNP 3.1
 * [Message Reference](SNP-3.1-Message-Reference)
 * [Advanced Topics](SNP-3.1-Advanced-Topics)
 
-SNP/HTTP
-* [Developer Guide](SNP-HTTP-Developer-Guide)
+WebSNP (SNP/HTTP)
+* [Developer Guide](WebSNP-Developer-Guide)
 
 Tools
 * [Clients](SNP-Clients)
