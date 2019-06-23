@@ -74,89 +74,17 @@ You will also notice that the request follows a traditional URI structure:
 
 From a RESTful perspective, `/notify` could be considered as the endpoint.
 
+# Step 3: There is no Step 3
+
+It's possible that this tutorial has given you enough information to progress with WebSNP, however creating notifications is just the tip of the iceberg in terms of what WebSNP can do.
+
+WebSNP also supports registering your application with Snarl, creating different event classes for different types of notification, and - starting with Snarl 5.1 - also includes the ability to sign and encrypt requests.
+
+To find out more, take a look at the WebSNP Guide, and the WebSNP Reference pages.
 
 
 ----------------------------------
-
-
 ----------------------------------
-
-
-
-----------------------------------
-
-The first thing to note is that we're using Curl to talk to Snarl.  Curl usually comes installed by default on OS X and most mainstream Linux distributions.  However, if you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).  We use Curl in this guide as it's an excellent way to show the raw request and response content.
-
-The next thing to note is that we're talking to Snarl running on `localhost:8080`, but we could just as well be talking to it on a different server on the local network, or even over the Internet.  See (here) for how to configure Oxide/Web to listen on a particular port and [here](Oxide-HTTP-Advanced-Topics#listening-on-more-than-just-localhost) for how to get Windows to listen on more than just `localhost`.
-
-We should get the following back from Curl:
-
-```js
-{
-  "Meta": {
-    "Code": 901,
-    "Text": "Created",
-    "Message": "Notification created",
-    "Timestamp": "2018-05-19T17:10:46.191792+01:00",
-    "Host": "cs30",
-    "Platform": "Win32NT",
-    "PlatformVersion": "6.1.7601.65536"
-  },
-  "Data": {
-    "Guid": "bca9fa20-5d46-42f6-9f24-48ec260367fd"
-  }
-}
-```
-
-And the following appears on-screen:
-
-![Well, bruh](https://fullphat.net/docs/dev/hello-world-2.png)
-
-
-There's a bit going on here, so let's step through it...
-
-Firstly: we're talking to the [`notifications`](https://github.com/fullphat/snarl_network_protocol/wiki/Oxide-API-Reference#notifications-1) service, which handles anything to do with notifications.  As we want to create a notification, we need to `POST` the data to Snarl (this is implied using the `-d` Curl switch), and we need to set the `Content-Type` header to `application/json` to comply with Oxide/Web's standards.  Finally, we pass the following nugget of JSON in the request body to describe the notification we want:
-
-```json
-{
-  "title": "Hello, world!"
-}
-```
-
-Snarl responds with a bit of JSON back, which indicates the notification was created successfully.  We can get more information about it by using the returned Guid, but more on that later.
-
-### Ramping up
-
-This generates probably one of the most simplest notifications you can create, but it shows just how easy it is to talk to Snarl.  Let's really crank things up a notch and change the icon:
-
-```
-curl -H "Content-Type: application/json" -d "{ 'title': 'Hello, world!', 'icon': '!misc-hammer' }" "http://localhost:8080/v2/notifications"
-```
-
-Gives us this back from Snarl:
-
-```json
-{
-  "Meta": {
-    "Code": 901,
-    "Text": "Created",
-    "Message": "Notification created",
-    "Timestamp": "2018-05-19T17:10:48.191792+01:00",
-    "Host": "cs30",
-    "Platform": "Win32NT",
-    "PlatformVersion": "6.1.7601.65536"
-  },
-  "Data": {
-    "Guid": "2d381ea2-7002-48f5-8d0f-d25543b97a2d"
-  }
-}
-```
-
-And this on screen:
-
-![L33t iconz](http://fullphat.net/docs/snphttp/hello_world_with_icon.png)
-
-Note that Snarl returned a different `Guid` this time.  This is the notification's unique identifier and, as we just created a new notification, we've got a new identifier.
 
 ### Registering
 
