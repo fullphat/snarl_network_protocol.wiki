@@ -9,12 +9,21 @@
 # Introduction
 SNP is a platform-agnostic network protocol used to transmit notifications between computers on the same network, or even across the Internet.  It's highly extensible, supports encryption, and is both easy to read and [easy to implement](SNP-Libraries).
 
+## Key Features
+
+* TCP-based
+* No complex client or server infrastructure required
+* Support signing (authorisation) and encryption
+* Easy to understand and troubleshoot
+* Can use standard tools to test
+* Wide platform and language support
+
+## Variants
+
 There are two variants of SNP:
 
 * [SNP](SNP-3.1-Developer-Guide): A simple TCP-based protocol
 * [WebSNP](WebSNP-Introduction): Previously known as SNP/HTTP, this protocol utilises HTTP `GET` requests to communicate with Snarl
-
-Both variants support authorisation and encryption, however only SNP 3.1 supports subscriptions.
 
 WebSNP is probably the more suitable to use if you're starting out given how easy it is to implement a client that uses HTTP, for example:
 
@@ -33,9 +42,6 @@ curl 'http://192.168.1.16:8888/v1/notify?title=WebSNP Test&text=Just a test...&i
 The above both generate the following notification using C# and curl respectively:
 
 ![Demo](https://fullphat.net/docs/tutorial/websnp-tutorial-1.png)
-
-
-
 
 
 ## Overview
