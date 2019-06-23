@@ -14,7 +14,7 @@ There is also v2, a forthcoming RESTful implementation of WebSNP.
 ## Notable Features
 
 * HTTP based so no special client or server infrastructure required
-* Easy to read protocol
+* Provides full access to the Snarl API
 * Easy to learn and troubleshoot using a standard browser or (for example) [curl](https://curl.haxx.se)
 * Supports encryption (requires Snarl R5.1 or later)
 
