@@ -31,7 +31,9 @@ What actually appears may look slightly different depending on the version of Sn
 
 # Step 2: Displaying a Notification
 
-Next, let's have Snarl display a notification.  Enter the following:
+Next, let's have Snarl display a notification.
+
+Enter the following:
 
 ```JS
 curl "http://localhost:8080/v1/notify?title=WebSNP Test&text=Just a test...&icon=!misc-alien"
