@@ -1,7 +1,7 @@
 1. [Introduction](#introduction)
 1. [Overview](#overview)  
    i. [Metrics](#metrics)  
-1. [Message Structure](#messages)  
+1. [Messages](#messages)  
    i. [Request](#request)  
    ii. [Response](#response)  
    iii. [Signal](#signal)
@@ -90,17 +90,7 @@ The table below lists the different SNP variants.  In general, previous versions
 |[SNP 1](SNP-1)|The original version of the protocol.  Any applications still using SNP 1.x should be migrated to SNP 3.1.|Deprecated|
 
 
-# Message Structure
-
-Each message contains:
-
-* A header
-* Some content (optional for some messages)
-* A terminator
-
-The header, content and terminator, as well as the layout of the message itself, vary depending on the version of the protocol used.
-
-## Message Types
+# Messages
 
 Three types of message are currently defined:
 
@@ -110,15 +100,15 @@ Three types of message are currently defined:
 
 ### Request
 
-A request is sent _from_ a client _to_ a server.  A request requires the server to take some of action, however the server may choose to accept or reject it.  Either way, the server sends a _response_ message indicating success or failure.
+A Request is sent from a client to a server.  A Request requires the server to take some of action, however the server may choose to accept or reject it.  Either way, the server will reply with a Respons indicating success or failure.  The server may also include additional information and metadata.
 
 ### Response
 
-A response is received _by_ a client _from_ a server in response to a previous request.  The response will typically indicate the result (success or failure) of a previous request and may provide further information (for example, extended error information in the case of a failure) depending on the nature of the request.
+A Response is received by a client from a server in reply to a previous Request.  The response will typically indicate the result (success or failure) of a previous Request and may provide further information (for example, extended error information in the case of a failure) depending on the nature of the request.
 
 ### Signal
 
-These messages can be received at any time due to the asynchronous nature of when a notification may expire, or when the user may react to a notification.  Out-of-cycle messages may be received on a listening TCP port or `POST`ed to a URL, either of which is specified by the client when the request that created the notification was sent.  Out of cycle messages do not need to be responded to.
+These messages can be received at any time due to the asynchronous nature of when a notification may expire, or when the user may react to a notification.  Signals may be received on a listening TCP port or `POST`ed to a URL, either of which is specified by the client when the request that created the notification was sent.  Out of cycle messages do not need to be responded to.
 
 
 
