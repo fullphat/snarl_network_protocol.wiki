@@ -1,3 +1,19 @@
+1. [Introduction](#introduction)
+1. [Overview](#overview)  
+   i. [Metrics](#metrics)  
+1. [Message Structure](#messages)  
+   i. [Request](#request)  
+   ii. [Response](#response)  
+   iii. [Signal](#signal)
+1. [Forwarding](#forwarding)
+1. [Subscriptions](#subscriptions)
+1. [Security](#security)  
+   i. [Authorisation](#authorisation)  
+   ii. [Encryption](#encryption)
+1. [Advanced Topics](#advanced)  
+   i. [Handling Client Errors](#handling-client-side-errors)  
+
+
 # Introduction
 SNP is a platform-agnostic network protocol used to transmit notifications between computers on the same network, or even across the Internet.  It's highly extensible and is both easy to read and [easy to implement](SNP-Libraries).
 
@@ -128,7 +144,7 @@ Encrypting a message requires both authorisation and a valid encryption algorith
 
 # Advanced
 
-## Handling client-based errors
+## Handling Client-Side Errors
 
 Some error conditions occur at the client end rather than at the server.  Some examples include:
 
@@ -137,6 +153,5 @@ Some error conditions occur at the client end rather than at the server.  Some e
 * Timed out sending the request or receiving the response
 
 It is the client's responsibility to handle these error conditions accordingly.  The SNP specification defines standard error codes for these conditions, and client libraries should use these error codes when handling client-side errors.
-
 
 
