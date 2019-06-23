@@ -7,7 +7,7 @@ WebSNP (previously known as SNP/HTTP) allows for quick and easy access to the Sn
 There are two varieties of WebSNP:
 
 * [v0](SNP-HTTP-v0) - The original version, now considered deprecated;
-* [v1](WebSNP-v1) - Uses the same request format as v0, but returns responses formatted as JSON.  New applications should use this version; older applications should be migrated to V1.
+* [v1](WebSNP-v1-reference) - Uses the same request format as v0, but returns responses formatted as JSON.  New applications should use this version; older applications should be migrated to V1.
 
 There is also v2, a forthcoming RESTful implementation of WebSNP.
 
@@ -18,5 +18,7 @@ There is also v2, a forthcoming RESTful implementation of WebSNP.
 * Easy to learn and troubleshoot using a standard browser or (for example) [curl](https://curl.haxx.se)
 * Supports request signing (authorisation) and encryption (requires Snarl R5.1 or later)
 
+## Next Steps
 
+The [Reference Guide](WebSNP-v1-reference) provides more detail on the features available.
 
