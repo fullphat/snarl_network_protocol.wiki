@@ -1,59 +1,61 @@
 
 # Status Codes
 
+The following status codes are either returned by Snarl itself, or by libraries that conform to the Snarl API standard:
+
 ```C#
 public enum StatusCodes : int
 {
     Success = 0,
-    NotInitialised = 100,           // R5: object not initialised
-    Failed = 101,                    // miscellaneous failure
-    UnknownCommand = 102,           // specified command not recognised
+    NotInitialised = 100,
+    Failed = 101,         
+    UnknownCommand = 102,
     TimedOut = 103,
-    BadSocket = 106,                // invalid socket (or some other socket-related error)
-    BadPacket = 107,                // badly formed request
-    BadRequest = 107,               // note different name, same number...
-    InvalidArg = 108,               // R2.4B4: arg supplied was invalid
-    ArgMissing = 109,               // required argument missing
-    ServerError = 110,              // inner gubbins
-    SchemeNotFound = 111,          // for redirects/services
-    NotImplemented = 112,                  // R5.0
-    NotSupported = 113,                     // requested operation is not supported
-    AccessDenied = 121,                    // 
-    UnknownHost = 122,                     // R5.0
-    ConnectionFailed = 123,                // R5.0
-    ConnectionRefused = 124,               // R5.0
-    ConnectionTimedOut = 125,              // R5.0
-    ReplyTimedOut = 126,                   // R5.0
-    InvalidHeader = 130,                   // general problem with header
-    UnsupportedVersion = 131,              // requested SNP version is not supported
-    NoActionsProvided = 132,               // empty request
-    UnsupportedEncryption = 133,           // requested encryption type is not supported
-    UnsupportedHashing = 134,              // requested message hashing type is not supported
-    HashTypeMismatch = 135,                // something was wrong with salt or key hash
+    BadSocket = 106,     
+    BadPacket = 107,           // note same number: BadRequest is the preferred text
+    BadRequest = 107,          // note same number
+    InvalidArg = 108,       
+    ArgMissing = 109,       
+    ServerError = 110,      
+    SchemeNotFound = 111,     
+    NotImplemented = 112,     
+    NotSupported = 113,       
+    AccessDenied = 121,        
+    UnknownHost = 122,        
+    ConnectionFailed = 123,   
+    ConnectionRefused = 124,  
+    ConnectionTimedOut = 125, 
+    ReplyTimedOut = 126,      
+    InvalidHeader = 130,      
+    UnsupportedVersion = 131, 
+    NoActionsProvided = 132,  
+    UnsupportedEncryption = 133, 
+    UnsupportedHashing = 134,    
+    HashTypeMismatch = 135,   
     UnsupportedProtocol = 136,
-    AuthorisationError = 137,              // password provided when none needed or no password provided when one needed
-    NotRunning = 201,             // Snarl handling window not found
+    AuthorisationError = 137,  
+    NotRunning = 201,           
     NotRegistered = 202,
     AlreadyExists = 204,
     EventMuted = 205,
     EventNotFound = 206,
     NotificationNotFound = 207,
-    AuthenticationFailure = 211,        // password mismatch
-    OldDiscarded = 212,                 // discarded for some reason, e.g. foreground app match
-    NotSubscribed = 213,                // 2.4.2 DR3: subscriber not found
-    AlreadySubscribed = 214,            //
-    NotFound = 215,                     // re-purposed to be generic 
-    OldUserAway = 216,                  // user is away, was logged as missed
-    RequestTypeConflict = 217,          // for libraries to use to indicate a request/metadata conflict
-    NotAllowed = 218,                   // for transports to indicate a request conflict
-    Created = 252,                          // something was created as a result of the request
-    Updated = 253,                          // something was updated as a result of the request
-    NothingToDo = 254,                      // there was no need to take an action as a result of the request
-    Scheduled = 255,                        // notification was queued for processing at a later time
-    CoalescedExisting = 256,                // already displaying a notification from the same app and event
-    Logged = 257,                           // the master 'log only' switch is enabled - notification was written to log only
-    OsdNotRunning = 258,                    // notification couldn't be display because OSD is not running
-    LoggedAsMissed = 259,                   // not displayed, but logged as missed
-    WasDiscarded = 260,                     // user asked for notification to be discarded
+    AuthenticationFailure = 211,  
+    OldDiscarded = 212,            
+    NotSubscribed = 213,            
+    AlreadySubscribed = 214,     
+    NotFound = 215,                
+    OldUserAway = 216,             
+    RequestTypeConflict = 217,     
+    NotAllowed = 218,             
+    Created = 252,                   
+    Updated = 253,                
+    NothingToDo = 254,        
+    Scheduled = 255,              
+    CoalescedExisting = 256,      
+    Logged = 257,               
+    OsdNotRunning = 258,             
+    LoggedAsMissed = 259,               
+    WasDiscarded = 260,                   
 }
 ```
