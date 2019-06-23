@@ -7,7 +7,7 @@ SNP 3.1
 * [Advanced Topics](SNP-3.1-Advanced-Topics)
 
 WebSNP (SNP/HTTP)
-* [Developer Guide](WebSNP-Developer-Guide)
+* [Introduction](WebSNP-Introduction)
 * [Reference](WebSNP-v1-reference)
 
 Tools
