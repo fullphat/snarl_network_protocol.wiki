@@ -8,6 +8,7 @@ SNP 3.1
 
 WebSNP (SNP/HTTP)
 * [Developer Guide](WebSNP-Developer-Guide)
+* [Reference](WebSNP-v1)
 
 Tools
 * [Clients](SNP-Clients)
