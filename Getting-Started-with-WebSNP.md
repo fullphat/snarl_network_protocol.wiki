@@ -45,14 +45,14 @@ With luck you should see the following returned in the console:
 {
   "Meta": {
     "Success": true,
-    "Code": 253,
-    "Text": "Updated",
-    "Message": "Existing notification updated",
+    "Code": 252,
+    "Text": "Created",
+    "Message": "",
     "Host": "GANYMEDE",
     "Server": "Snarl 5.1.0"
   },
   "Content": {
-    "Value": 448
+    "Value": 460
   }
 }
 ```
