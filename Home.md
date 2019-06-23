@@ -80,7 +80,9 @@ Three types of message are currently defined:
 
 ## Request
 
-A Request is sent from a client to a server.  A Request requires the server to take some of action, however the server may choose to accept or reject it.  Either way, the server will reply with a Response indicating success or failure.  The server may also include additional information and metadata.
+A Request is sent from a client to a server and either requires the server to take some sort of action, or provide some information.  The server may choose to accept or reject the request; either way, the server will reply with a Response message indicating success or failure. 
+
+The client may include additional information and metadata in a request. How this is implemented is protocol-specific.
 
 ### Example SNP 3.1 Request:
 
@@ -103,7 +105,7 @@ Accept: */*
 
 ## Response
 
-A Response is received by a client from a server in reply to a previous Request.  The response will typically indicate the result (success or failure) of a previous Request and may provide further information (for example, extended error information in the case of a failure) depending on the nature of the request.
+A Response is received by a client from a server in reply to a previous Request.  The response will typically indicate the result (success or failure) of a previous Request and may provide further information (for example, extended error information in the case of a failure) and metadata depending on the nature of the request.
 
 ### Example SNP 3.1 Response:
 
