@@ -1,17 +1,10 @@
 1. [Introduction](#introduction)
 1. [Overview](#overview)  
-   i. [Metrics](#metrics)  
 1. [Messages](#messages)  
-   i. [Request](#request)  
-   ii. [Response](#response)  
-   iii. [Signal](#signal)
 1. [Forwarding](#forwarding)
 1. [Subscriptions](#subscriptions)
 1. [Security](#security)  
-   i. [Authorisation](#authorisation)  
-   ii. [Encryption](#encryption)
 1. [Advanced Topics](#advanced)  
-   i. [Handling Client Errors](#handling-client-side-errors)  
 
 
 # Introduction
@@ -57,7 +50,7 @@ Accept: */*
   }
 ```
 
-## Communication Overview
+## Overview
 
 Communication takes place between a client and a server, with the client initiating the request and the server responding to the request appropriately.  The client and server may be on the same host, on different hosts on the same network, or on different hosts on different networks.  In all cases, the process is the same:
 
