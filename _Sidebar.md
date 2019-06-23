@@ -8,6 +8,7 @@ SNP 3.1
 
 WebSNP (SNP/HTTP)
 * [Introduction](WebSNP-Introduction)
+* [Getting Started](Getting-Started-with-WebSNP)
 * [Protocol Reference](WebSNP-v1-reference)
 
 Tools
