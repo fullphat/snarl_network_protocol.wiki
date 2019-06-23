@@ -18,5 +18,4 @@ There is also v2, a forthcoming RESTful implementation of WebSNP.
 
 ## Next Steps
 
-The [Reference Guide](WebSNP-v1-reference) provides more detail on the features available.
-
+This [short tutorial](Getting-Started-with-WebSNP) will get you up and running, and the [Reference Guide](WebSNP-v1-reference) provides more detail on the features available.
