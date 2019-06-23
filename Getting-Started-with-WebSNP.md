@@ -11,7 +11,7 @@ Firstly you must be running Snarl 5.0 or later, and you must have a Receiver (Li
 
 We will use `curl` for this tutorial.  Curl might already be installed on your computer, but if not, you can download it [here](https://curl.haxx.se/download.html).
 
-# Step 1 - Checking Everything is Working
+# Step 1: Checking Everything is Working
 
 First off, let's make sure everything is set up correctly.  Enter the following into a Command Prompt or Terminal window:
 
@@ -29,6 +29,13 @@ If everything is set up correctly, you should get the following back:
 
 What actually appears may look slightly different depending on the version of Snarl you are using.
 
+# Step 2: Displaying a Notification
+
+Next, let's have Snarl display a notification.  Enter the following:
+
+```JS
+curl "http://localhost:8080/v1/notify?title=WebSNP Test&text=Just a test...&icon=!misc-alien"
+```
 
 
 
