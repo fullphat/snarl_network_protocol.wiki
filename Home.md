@@ -9,9 +9,9 @@
 # Introduction
 SNP is a platform-agnostic network protocol used to transmit notifications between computers on the same network, or even across the Internet.  It's highly extensible, supports encryption, and is both easy to read and [easy to implement](SNP-Libraries).
 
-There are two current variants of SNP:
+There are two variants of SNP:
 
-* [SNP 3.1](SNP-3.1-Developer-Guide): A simple TCP-based protocol that uses a format similar to HTTP
+* [SNP](SNP-3.1-Developer-Guide): A simple TCP-based protocol
 * [WebSNP](WebSNP-Introduction): Previously known as SNP/HTTP, this protocol utilises HTTP `GET` requests to communicate with Snarl
 
 Both variants support authorisation and encryption, however only SNP 3.1 supports subscriptions.
