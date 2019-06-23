@@ -72,16 +72,14 @@ In addition to the above request-response cycle, Snarl provides the ability for 
 
 ## Variants
 
-The table below lists the different SNP variants.  In general, previous versions of SNP remain supported, however all but SNP 3.1 and SNP/HTTP v1 are considered deprecated:
+There are two current variants of SNP:
 
-|Version|Details|Status
-|:------:|-------|:--:|
-|[SNP/HTTP](SNP-HTTP-v1)|SNP/HTTP is considered the platform of choice for applications which work better using HTTP rather than raw TCP/IP sockets, or for applications intended to work over the Internet, such as our [SnarlStorm](snarlstorm) iOS app.|Current|
-|[SNP 3.1](SNP-3.1-Developer-Guide)|Introduced in Snarl 5.0 and features a much more structured request/response cycle, along with wider access to the Snarl API.|Current|
-|SNP 3.0|This variant is considered deprecated (see here for commentary on why we've made this decision).  Applications should target SNP 3.1.|Withdrawn|
-|[SNP 2](SNP-2)|This replaced SNP 1 when the Snarl API was revised to use a URL `path?query` format.  SNP 2 simply wraps the raw API with a network protocol.  This has advantages - it allows for full access to the raw Snarl API, making it largely future-proof - but also some challenges such as that it does not support authorisation or encryption.|Deprecated|
-|[SNP 1](SNP-1)|The original version of the protocol.  Any applications still using SNP 1.x should be migrated to SNP 3.1.|Deprecated|
+* [SNP 3.1](SNP-3.1-Developer-Guide): A simple TCP-based protocol that uses a format similar to HTTP
+* [WebSNP](SNP-HTTP-v1)|SNP/HTTP]: Previously known as SNP/HTTP, this protocol utilises HTTP `GET` requests to communicate with Snarl
 
+Both variants support authorisation and encryption, however only SNP 3.1 supports subscriptions.
+
+WebSNP is considered the protocol of choice for applications which work better using HTTP rather than raw TCP/IP sockets, or for applications intended to work over the Internet, such as [SnarlStorm](snarlstorm).
 
 # Messages
 
@@ -136,5 +134,4 @@ Some error conditions occur at the client end rather than at the server.  Some e
 * Timed out sending the request or receiving the response
 
 It is the client's responsibility to handle these error conditions accordingly.  The SNP specification defines standard error codes for these conditions, and client libraries should use these error codes when handling client-side errors.
-
 
