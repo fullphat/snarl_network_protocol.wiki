@@ -67,10 +67,10 @@ There's quite a bit going on here, so let's break it down:
 * `notify` indicates that you're wanting to display a notification; 
 * `title=WebSNP Test&text=Just a test...&icon=!misc-alien` defines the content to be used in the notification.
 
-You will also notices that the request follows a traditional URI structure:
+You will also notice that the request follows a traditional URI structure:
 
-`/v1/notify` - the endpoint we're using
-`?title=WebSNP Test&text=Just a test...&icon=!misc-alien` - the query
+* `/v1/notify` - the endpoint we're using
+* `?title=WebSNP Test&text=Just a test...&icon=!misc-alien` - the query
 
 
 
