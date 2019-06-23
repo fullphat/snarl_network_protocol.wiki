@@ -43,14 +43,16 @@ Accept: */*
 
 ## Communication Overview
 
-Communication takes place between a client and a server, with the client initiating the request and the server responding to the request appropriately.  The client and server may be on the same host, on different hosts on the same network, or on different hosts on different connected networks.  The process is as follows:
+Communication takes place between a client and a server, with the client initiating the request and the server responding to the request appropriately.  The client and server may be on the same host, on different hosts on the same network, or on different hosts on different networks.  In all cases, the process is the same:
 
 1. The client opens a connection to the server
 1. The client issues a request
 1. The server takes action and issues an appropriate response
 1. The client then closes the connection
 
-> ![info](http://fullphat.net/docs/icons/info.png)A client should wait until it has received a response from the server, even if it does not plan to do anything with it.  However, a client may decide to give up after a period of time should no response be received.
+A client should always receive its response from the server and act accordingly based on the response received to each request, as they may differ even if the request remains the same.  For example: a client may generate a series of notifications, which the end user eventually mutes.  Once the client detects subsequent notifications have been muted, it should cease to send further notifications, or at least respond accordingly.
+
+A client may decide to give up after a period of time should no response be received, in which case it should end its wait cycle and return a `TimedOut` response code itself.
 
 ### Signals
 
@@ -123,3 +125,18 @@ To authorise a message, the password must be translated into a key hash using a 
 ## Encryption
 
 Encrypting a message requires both authorisation and a valid encryption algorithm and initialisation value.  These are then used to encrypt the request content itself.  Typically the content is encrypted into a byte array which is then hex-encoded as a single line, however the actual implementation is protocol-specific.
+
+# Advanced
+
+## Handling client-based errors
+
+Some error conditions occur at the client end rather than at the server.  Some examples include:
+
+* Server host can't be found
+* Server host rejected the connection
+* Timed out sending the request or receiving the response
+
+It is the client's responsibility to handle these error conditions accordingly.  The SNP specification defines standard error codes for these conditions, and client libraries should use these error codes when handling client-side errors.
+
+
+
