@@ -62,11 +62,8 @@ A client should always receive its response from the server and act accordingly 
 
 A client may decide to give up after a period of time should no response be received, in which case it should end its wait cycle and return a `TimedOut` response code itself.
 
-### Signals
 
-In addition to the above request-response cycle, Snarl provides the ability for applications to receive messages sent asynchronously.  These messages are known as _signals_ and can be received by the client separately, and at any time.  The most common signal is when Snarl notifies that a user has interacted with a notification in some way.  Other signals include the notification disappearing without user interaction, or a subscribed-to server notifying that it is no longer offering subscriptions.
 
-> ![info](http://fullphat.net/docs/icons/info.png)See the individual protocol documentation for further details as implementation of signals typically differs between protocols.
 
 
 
@@ -83,7 +80,7 @@ Three types of message are currently defined:
 
 ## Request
 
-A Request is sent from a client to a server.  A Request requires the server to take some of action, however the server may choose to accept or reject it.  Either way, the server will reply with a Respons indicating success or failure.  The server may also include additional information and metadata.
+A Request is sent from a client to a server.  A Request requires the server to take some of action, however the server may choose to accept or reject it.  Either way, the server will reply with a Response indicating success or failure.  The server may also include additional information and metadata.
 
 ### Example SNP 3.1 Request:
 
@@ -132,8 +129,12 @@ END
   }
 ```
 
-
 ## Signal
+
+In addition to the above request-response cycle, Snarl provides the ability for applications to receive messages sent asynchronously.  These messages are known as _signals_ and can be received by the client separately, and at any time.  The most common signal is when Snarl notifies that a user has interacted with a notification in some way.  Other signals include the notification disappearing without user interaction, or a subscribed-to server notifying that it is no longer offering subscriptions.
+
+> ![info](http://fullphat.net/docs/icons/info.png)See the individual protocol documentation for further details as implementation of signals typically differs between protocols.
+
 
 These messages can be received at any time due to the asynchronous nature of when a notification may expire, or when the user may react to a notification.  Signals may be received on a listening TCP port or `POST`ed to a URL, either of which is specified by the client when the request that created the notification was sent.  Out of cycle messages do not need to be responded to.
 
