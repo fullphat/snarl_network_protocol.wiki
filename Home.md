@@ -1,7 +1,7 @@
 # Introduction
 SNP is a platform-agnostic network protocol used to transmit notifications between computers on the same network, or even across the Internet.  It's highly extensible and is both easy to read and [easy to implement](SNP-Libraries).
 
-This is an example SNP 3.1 request:
+This is an example SNP 3.1 request and response:
 
 ```HTTP
 SNP/3.1 NOTIFY
@@ -11,35 +11,34 @@ icon: !system-info
 END
 ```
 
-And this is an example response:
-
 ```HTTP
 SNP/3.1 SUCCESS
 END
 ```
 
-There's also a version which works over HTTP, called SNP/HTTP.  Here's an example SNP/HTTP request:
+There's also a version which works over HTTP, called SNP/HTTP:
 
 ```HTTP
-GET /notify?title=Hello,%20World!&text=This%20was%20encrypted&icon=!system-info HTTP/1.1
-Host: 192.168.1.16:4444
-Connection: Keep-Alive
+GET /v1/notify?title=Hello, World! HTTP/1.1
+Host: 192.168.1.16:8888
+User-Agent: curl/7.54.0
+Accept: */*
+  
 ```
-
-And a corresponding response:
 
 ```HTTP
 {
   "Meta": {
     "Success": true,
     "Code": 252,
-    "Text": "NotificationCreated",
+    "Text": "Created",
     "Message": "",
-    "Host": "cs30",
+    "Host": "GANYMEDE",
     "Server": "Snarl 5.1.0"
   },
-  "Content": null
-}
+  "Content": {
+    "Value": 452
+  }
 ```
 
 ## Communication Overview
