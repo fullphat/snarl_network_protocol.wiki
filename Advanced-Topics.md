@@ -1,4 +1,4 @@
-.
+1. [Handling Client-Side Errors](handling-client-side-errors)
 
 # Handling Client-Side Errors
 
