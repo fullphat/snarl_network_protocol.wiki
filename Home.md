@@ -40,7 +40,7 @@ using (WebClient client = new WebClient())
 
 And one using curl:
 
-```js
+```C#
 curl 'http://192.168.1.16:8888/v1/notify?title=WebSNP Test&text=Just a test...&icon=!misc-alien'
 ```
 
