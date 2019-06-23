@@ -9,13 +9,6 @@ SNP 3.1
 SNP/HTTP
 * [Developer Guide](SNP-HTTP-Developer-Guide)
 
-Oxide/Web
-* [Proposed Specification](Proposed-Specification)
-* [Introduction](Introduction-to-Oxide-Web)
-* [Using Oxide/Web](Using-Oxide-Web)
-* [API Reference](Oxide-API)
-  * [Objects](Oxide-Objects)
-
 Tools
 * [Clients](SNP-Clients)
 * [Servers](SNP-Servers)
@@ -30,3 +23,10 @@ Legacy Docs
 * [SNP 1](SNP-1)
 * [SNP 2](SNP-2)
 * [SNP 3](SNP-3)
+
+Oxide/Web
+* [Proposed Specification](Proposed-Specification)
+* [Introduction](Introduction-to-Oxide-Web)
+* [Using Oxide/Web](Using-Oxide-Web)
+* [API Reference](Oxide-API)
+  * [Objects](Oxide-Objects)
