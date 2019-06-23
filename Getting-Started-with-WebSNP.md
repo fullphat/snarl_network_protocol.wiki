@@ -63,7 +63,9 @@ And the following appear on the machine running Snarl:
 
 There's quite a bit going on here, so let's break it down:
 
-`v1/` signifies that you're wanting to use the Version 1 API, which is the second - and current - iteration of WebSNP; `notify` indicates that you're wanting to display a notification; and `title=WebSNP Test&text=Just a test...&icon=!misc-alien` defines the content to be used.
+* `v1/` signifies that you're wanting to use the Version 1 API, which is the second - and current - iteration of WebSNP; 
+* `notify` indicates that you're wanting to display a notification; 
+* `title=WebSNP Test&text=Just a test...&icon=!misc-alien` defines the content to be used in the notification.
 
 You will also notices that the request follows a traditional URI structure:
 
