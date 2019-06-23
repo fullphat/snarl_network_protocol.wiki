@@ -16,7 +16,24 @@ There are two variants of SNP:
 
 Both variants support authorisation and encryption, however only SNP 3.1 supports subscriptions.
 
-WebSNP is considered the protocol of choice for applications which work better using HTTP rather than raw TCP/IP sockets, or for applications intended to work over the Internet, such as [SnarlStorm](snarlstorm).
+WebSNP is probably the more suitable to use if you're starting out given how easy it is to implement a client that uses HTTP, for example:
+
+```C#
+using (WebClient client = new WebClient())
+{
+    client.Encoding = Encoding.UTF8;
+    string reply = client.DownloadString("http://192.168.1.16:8888/v1/notify?title=WebSNP Test&text=Just a test...&icon=!misc-alien");
+}
+```
+
+```js
+curl 'http://192.168.1.16:8888/v1/notify?title=WebSNP Test&text=Just a test...&icon=!misc-alien'
+```
+
+The above both generate the following notification using C# and curl respectively:
+
+![Demo](https://fullphat.net/docs/tutorial/websnp-tutorial-1.png)
+
 
 
 
