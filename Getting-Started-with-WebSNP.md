@@ -69,13 +69,17 @@ There's quite a bit going on here, so let's break it down:
 
 You will also notice that the request follows a traditional URI structure:
 
-* `/v1/notify` - the endpoint we're using
-* `?title=WebSNP Test&text=Just a test...&icon=!misc-alien` - the query
+* Path: `/v1/notify`
+* Query: `title=WebSNP Test&text=Just a test...&icon=!misc-alien`
+
+From a RESTful perspective, `/notify` could be considered as the endpoint.
 
 
 
+----------------------------------
 
 
+----------------------------------
 
 
 
