@@ -4,7 +4,6 @@
 1. [Forwarding](#forwarding)
 1. [Subscriptions](#subscriptions)
 1. [Security](#security)  
-1. [Advanced Topics](#advanced)  
 
 
 # Introduction
@@ -123,14 +122,3 @@ To authorise a message, the password must be translated into a key hash using a 
 
 Encrypting a message requires both authorisation and a valid encryption algorithm and initialisation value.  These are then used to encrypt the request content itself.  Typically the content is encrypted into a byte array which is then hex-encoded as a single line, however the actual implementation is protocol-specific.
 
-# Advanced
-
-## Handling Client-Side Errors
-
-Some error conditions occur at the client end rather than at the server.  Some examples include:
-
-* Server host can't be found
-* Server host rejected the connection
-* Timed out sending the request or receiving the response
-
-It is the client's responsibility to handle these error conditions accordingly.  The SNP specification defines standard error codes for these conditions, and client libraries should use these error codes when handling client-side errors.
