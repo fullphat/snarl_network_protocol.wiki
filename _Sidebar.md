@@ -1,5 +1,6 @@
 Introduction
 * [Overview](https://github.com/fullphat/snarl_network_protocol/wiki)
+* [Advanced Topics](Advanced-Topics)
 
 SNP 3.1
 * [Developer Guide](SNP-3.1-Developer-Guide)
