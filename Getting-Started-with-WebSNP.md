@@ -37,6 +37,27 @@ Next, let's have Snarl display a notification.  Enter the following:
 curl "http://localhost:8080/v1/notify?title=WebSNP Test&text=Just a test...&icon=!misc-alien"
 ```
 
+With luck you should see the following returned in the console:
+
+```JSON
+{
+  "Meta": {
+    "Success": true,
+    "Code": 253,
+    "Text": "Updated",
+    "Message": "Existing notification updated",
+    "Host": "GANYMEDE",
+    "Server": "Snarl 5.1.0"
+  },
+  "Content": {
+    "Value": 448
+  }
+}
+```
+
+And the following appear on the machine running Snarl:
+
+![WebSNP](https://fullphat.net/docs/tutorial/websnp-tutorial-1.png)
 
 
 
