@@ -30,7 +30,7 @@ The client and server may be on the same physical machine, on different machines
 ## Other Metrics
 
 ### Default Port
-SNP/HTTP is not tied to a specific port and there is no defined convention on default port.
+Awaiting allocation - port 8084 requested.
 
 ### Text Encoding
 Content values should be encoded as UTF-8.
