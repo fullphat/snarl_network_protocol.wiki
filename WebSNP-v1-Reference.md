@@ -130,7 +130,10 @@ To authorise a message, the password must be translated into a _key hash_ using 
 ### Example
 
 ```HTTP
-S
+GET /v1/notify?title=Hello%20World%21&text=This%20is%20a%20test HTTP/1.1
+Authorization: SnarlLock SHA256:EB1452C0F7AEF122588A053386658BB8023C484EE136DA79D8E779D9EC90862B.ACAA8464D48BB97D89380F58243F97B1
+Host: 192.168.1.16:4444
+Connection: Keep-Alive
 ```
 
 > ![note](http://fullphat.net/docs/icons/warning.png)Note that authorisation is not the same as authentication.  Authentication applies to individual application registrations and ensures that one application cannot spoof notifications from another application.
@@ -154,7 +157,7 @@ The following is an encrypted SNP/HTTP request:
 GET /06F0313F1B2FB7C03A0ECB8F14C71F7CAE4511846302BFABA48170CE15DB16EB8C9AE513B26F1CCACC2FD25D620C0A2DCA7D67EDC5A04FFC4F62DA1F77B7215CD489AA46B09B5217D30CBA297205BEBE HTTP/1.1
 Authorization: SnarlLock SHA256:EB1452C0F7AEF122588A053386658BB8023C484EE136DA79D8E779D9EC90862B.ACAA8464D48BB97D89380F58243F97B1-AES:D3531772621C382AA483D43455ABF352
 Host: 192.168.1.16:4444
-Connection: Keep-Alive"
+Connection: Keep-Alive
 ```
 
 > ![info](http://fullphat.net/docs/icons/info.png)Hex-encoding the message content typically doubles the overall size of a message packet compared to the same packet unencrypted.  As notifications are by nature intended to be brief, this should not be a significant issue. However, if a client typically transfers a large amount of meta data along with the notification, consideration should be given to using a different mechanism to transfer the data - especially if network bandwidth is a concern.
