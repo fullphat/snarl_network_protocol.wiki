@@ -16,10 +16,10 @@ We will use `curl` for this tutorial.  Curl might already be installed on your c
 First off, let's make sure everything is set up correctly.  Enter the following into a Command Prompt or Terminal window:
 
 ```JS
-curl "http://localhost:8080/v1/"
+curl "http://localhost:8084/v1/"
 ```
 
-This assumes that Snarl is running on the same computer you're using for this tutorial, and the the Receiver you configured is set to use port 8080.  If either of these are different, you can substitute the correct value accordingly.
+This assumes that Snarl is running on the same computer you're using for this tutorial, and the the Receiver you configured is set to use port 8084.  If either of these are different, you can substitute the correct value accordingly.
 
 If everything is set up correctly, you should get the following back:
 
@@ -36,7 +36,7 @@ Next, let's have Snarl display a notification.
 Enter the following:
 
 ```JS
-curl "http://localhost:8080/v1/notify?title=WebSNP Test&text=Just a test...&icon=!misc-alien"
+curl "http://localhost:8084/v1/notify?title=WebSNP Test&text=Just a test...&icon=!misc-alien"
 ```
 
 With luck you should see the following returned in the console:
