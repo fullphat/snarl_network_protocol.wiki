@@ -1,5 +1,5 @@
 1. [Introduction](#introduction)
-1. [Overview](#overview)  
+1. [Overview](#communication-overview)  
 1. [Messages](#messages)  
 1. [Forwarding](#forwarding)
 1. [Subscriptions](#subscriptions)
@@ -49,7 +49,7 @@ The above both generate the following notification:
 ![Demo](https://fullphat.net/docs/tutorial/websnp-tutorial-1.png)
 
 
-## Overview
+## Communication Overview
 
 Communication takes place between a client and a server, with the client initiating the request and the server responding to the request appropriately.  The client and server may be on the same host, on different hosts on the same network, or on different hosts on different networks.  In all cases, the process is the same:
 
