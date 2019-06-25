@@ -58,17 +58,9 @@ Communication takes place between a client and a server, with the client initiat
 1. The server takes action and issues an appropriate response
 1. The client then closes the connection
 
-A client should always receive its response from the server and act accordingly based on the response received to each request, as they may differ even if the request remains the same.  For example: a client may generate a series of notifications, which the end user eventually mutes.  Once the client detects subsequent notifications have been muted, it should cease to send further notifications, or at least respond accordingly.
+A client should always act accordingly based on the response it receives, as the response may differ even if the request remains the same.  For example: a client may generate a series of notifications, which the end user eventually mutes.  Once the client detects subsequent notifications have been muted, it should cease to send further notifications.
 
-A client may decide to give up after a period of time should no response be received, in which case it should end its wait cycle and return a `TimedOut` response code itself.
-
-
-
-
-
-
-
-
+In addition to handling error responses from the server, a client must handle connection and data transfer errors itself as well.  Typically, applications will use a library to handle their notifications, and the library will handle these types of error.
 
 # Messages
 
@@ -111,6 +103,8 @@ A Response is received by a client from a server in reply to a previous Request.
 
 ```HTTP
 SNP/3.1 SUCCESS
+host: cs30
+server: Snarl 5.1.0
 END
 ```
 
@@ -137,13 +131,9 @@ In addition to the above request-response cycle, Snarl provides the ability for 
 
 > ![info](http://fullphat.net/docs/icons/info.png)See the individual protocol documentation for further details as implementation of signals typically differs between protocols.
 
+Note that not all protocols support signals - check the individual protocol information for more details.
 
 These messages can be received at any time due to the asynchronous nature of when a notification may expire, or when the user may react to a notification.  Signals may be received on a listening TCP port or `POST`ed to a URL, either of which is specified by the client when the request that created the notification was sent.  Out of cycle messages do not need to be responded to.
-
-
-
-
-
 
 
 # Security
