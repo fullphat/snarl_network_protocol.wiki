@@ -13,7 +13,7 @@ SNP is a platform-agnostic network protocol used to transmit notifications betwe
 
 * TCP-based
 * No complex client or server infrastructure required
-* Support signing (authorisation) and encryption
+* Supports signing (authorisation) and encryption
 * Easy to understand and troubleshoot
 * Can use standard tools to test
 * Wide platform and language support
